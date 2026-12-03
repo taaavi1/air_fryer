@@ -1,5 +1,26 @@
 {
-  "updatedAt": "2026-12-03T19:50:05.154Z",
+  "updatedAt": "2026-12-03T19:50:57.818Z",
   "unit": "C",
-  "recipes": []
+  "recipes": [
+    {
+      "id": "recipe-1796327456287-cqaw",
+      "title": "awsi",
+      "category": "Quick Bites",
+      "tempC": 55,
+      "minutes": 15,
+      "shakeNote": "as",
+      "ingredients": [
+        "asdasdd2asdasdd2asdasdd2asdasdd2asdasdd2asdasdd2asdasdd2asdasdd2asdasdd2asdasdd2asdasdd2asdasdd2asdasdd2asdasdd2asdasdd2asdasdd2asdasdd",
+        "rf",
+        "f21"
+      ],
+      "steps": [
+        "sdqw",
+        "qwf",
+        "asdasdd2asdasdd2asdasdd2asdasdd2asdasdd2asdasdd2asdasdd2asdasdd2asdasdd2asdasdd2asdasdd2asdasdd2asdasdd2asdasdd2asdasdd2asdasdd2asdasdd\\",
+        "fw"
+      ],
+      "notes": "2"
+    }
+  ]
 }
