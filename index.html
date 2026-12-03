@@ -709,6 +709,51 @@
       color: var(--text-main);
     }
 
+    .step-fade-box {
+      position: relative;
+      max-height: 52px;
+      overflow: hidden;
+    }
+
+    .step-fade-box::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 22px;
+      pointer-events: none;
+      background: linear-gradient(to bottom, rgba(242, 232, 220, 0), var(--bg-elevated));
+    }
+
+    html.dark .step-fade-box::after {
+      background: linear-gradient(to bottom, rgba(42, 34, 29, 0), var(--bg-elevated));
+    }
+
+    .action-badge-shake {
+      border-radius: 12px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      background-color: var(--paprika-soft);
+      color: var(--paprika);
+      border: 1px solid var(--paprika);
+    }
+
+    .action-badge-flip {
+      border-radius: 12px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      background-color: var(--bg-elevated);
+      color: var(--text-main);
+      border: 1px dashed var(--border-strong);
+    }
+
     .cook-cta-btn {
       width: 100%;
     }
@@ -1442,30 +1487,12 @@
         </div>
 
         <div style="min-width:0;">
-          <label for="shakeNoteInput" class="field-label">Shake / Flip Note (optional)</label>
-          <input type="text" id="shakeNoteInput" placeholder="e.g., Shake basket halfway through" class="field-surface" />
-        </div>
-
-        <div style="min-width:0;">
-          <div class="token-label-row">
-            <span class="field-label" style="margin:0;">Labels (select any)</span>
-            <div style="display:flex;align-items:center;gap:10px;">
-              <span id="selectedLabelsSummary" style="font-size:12px;font-weight:600;color:var(--text-muted);">0 selected</span>
-              <button type="button" id="deselectAllLabelsBtn" class="link-btn cursor-pointer" style="color:var(--accent);">Deselect all</button>
-            </div>
-          </div>
-          <div id="labelPresetPicker" style="display:flex;flex-wrap:wrap;gap:8px;">
-            <button type="button" class="pill-btn cursor-pointer label-preset-chip" data-label="SWEET">Sweet</button>
-            <button type="button" class="pill-btn cursor-pointer label-preset-chip" data-label="FAST">Fast</button>
-            <button type="button" class="pill-btn cursor-pointer label-preset-chip" data-label="MEAT">Meat</button>
-            <button type="button" class="pill-btn cursor-pointer label-preset-chip" data-label="FRIES">Fries</button>
-            <button type="button" class="pill-btn cursor-pointer label-preset-chip" data-label="EGG">Egg</button>
-            <button type="button" class="pill-btn cursor-pointer label-preset-chip" data-label="POULTRY">Chicken</button>
-            <button type="button" class="pill-btn cursor-pointer label-preset-chip" data-label="SEAFOOD">Seafood</button>
-            <button type="button" class="pill-btn cursor-pointer label-preset-chip" data-label="VEGGIE">Veggies</button>
-            <button type="button" class="pill-btn cursor-pointer label-preset-chip" data-label="CRISPY">Crispy</button>
-            <button type="button" class="pill-btn cursor-pointer label-preset-chip" data-label="SNACK">Snack</button>
-          </div>
+          <label for="basketActionSelect" class="field-label">Shake or Flip (optional)</label>
+          <select id="basketActionSelect" class="field-surface cursor-pointer">
+            <option value="">None</option>
+            <option value="SHAKE">SHAKE</option>
+            <option value="FLIP">FLIP</option>
+          </select>
         </div>
 
         <div style="min-width:0;">
@@ -1532,7 +1559,7 @@
           <div class="meta-badges">
             <span id="cookTempBadge" class="cook-temp-badge wrap-copy"></span>
             <span id="cookTimeBadge" class="cook-time-badge"></span>
-            <span id="cookShakeBadge" class="hidden cook-shake-badge wrap-copy"></span>
+            <span id="cookActionBadge" class="hidden wrap-copy"></span>
           </div>
 
           <div class="timer-widget">
@@ -1714,7 +1741,7 @@
         categoryInput: document.getElementById('categoryInput'),
         tempInput: document.getElementById('tempInput'),
         minutesInput: document.getElementById('minutesInput'),
-        shakeNoteInput: document.getElementById('shakeNoteInput'),
+        basketActionSelect: document.getElementById('basketActionSelect'),
         labelPresetPicker: document.getElementById('labelPresetPicker'),
         selectedLabelsSummary: document.getElementById('selectedLabelsSummary'),
         deselectAllLabelsBtn: document.getElementById('deselectAllLabelsBtn'),
@@ -1731,7 +1758,7 @@
         cookTitle: document.getElementById('cookTitle'),
         cookTempBadge: document.getElementById('cookTempBadge'),
         cookTimeBadge: document.getElementById('cookTimeBadge'),
-        cookShakeBadge: document.getElementById('cookShakeBadge'),
+        cookActionBadge: document.getElementById('cookActionBadge'),
         cookTimerDisplay: document.getElementById('cookTimerDisplay'),
         cookTimerToggleBtn: document.getElementById('cookTimerToggleBtn'),
         cookTimerAddMinBtn: document.getElementById('cookTimerAddMinBtn'),
@@ -1773,6 +1800,42 @@
           .replace(/>/g, '&gt;')
           .replace(/"/g, '&quot;')
           .replace(/'/g, '&#39;');
+      }
+
+      function stripEmojiChars(value) {
+        return String(value ?? '')
+          .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE00}-\u{FE0F}\u{1F1E6}-\u{1F1FF}]/gu, '')
+          .replace(/\s{2,}/g, ' ')
+          .trim();
+      }
+
+      function getBasketAction(raw) {
+        if (!raw || typeof raw !== 'object') return '';
+        const candidate = String(
+          raw.basketAction !== undefined
+            ? raw.basketAction
+            : raw.actionLabel !== undefined
+            ? raw.actionLabel
+            : raw.shakeNote !== undefined
+            ? raw.shakeNote
+            : ''
+        )
+          .trim()
+          .toUpperCase();
+        if (candidate === 'SHAKE' || candidate.startsWith('SHAKE')) return 'SHAKE';
+        if (candidate === 'FLIP' || candidate.startsWith('FLIP')) return 'FLIP';
+        if (raw.shakeFlip || raw.shakeHalfway) return 'SHAKE';
+        return '';
+      }
+
+      function getActionBadgeHtml(actionType) {
+        if (actionType === 'SHAKE') {
+          return `<span class="action-badge-shake wrap-copy">SHAKE</span>`;
+        }
+        if (actionType === 'FLIP') {
+          return `<span class="action-badge-flip wrap-copy">FLIP</span>`;
+        }
+        return '';
       }
 
       function sanitizeToken(rawToken) {
@@ -1910,14 +1973,12 @@
         applyTheme();
       }
 
+      // Formats temperature with °C / °F label without emojis
       function formatTemperatureDisplay(rawTemp) {
-        const cleaned = String(rawTemp ?? '').trim();
-        if (!cleaned) return '🌡️ 190°C';
+        const cleaned = stripEmojiChars(rawTemp);
+        if (!cleaned) return '190°C';
         const hasUnit = /([°]?\s*[cf])\b/i.test(cleaned);
-        const withUnit = hasUnit ? cleaned : `${cleaned}°C`;
-        return /^[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u.test(withUnit)
-          ? withUnit
-          : `🌡️ ${withUnit}`;
+        return hasUnit ? cleaned : `${cleaned}°C`;
       }
 
       function normalizeRecipe(raw, fallbackId) {
@@ -1925,7 +1986,7 @@
         const title = typeof raw.title === 'string' ? raw.title.trim() : '';
         if (!title) return null;
 
-        let temperature = '🌡️ 190°C';
+        let temperature = '190°C';
         if (raw.temperature !== undefined && raw.temperature !== null && String(raw.temperature).trim() !== '') {
           temperature = formatTemperatureDisplay(raw.temperature);
         } else if (raw.temp !== undefined && raw.temp !== null && String(raw.temp).trim() !== '') {
@@ -1943,12 +2004,7 @@
           ? raw.category
           : 'Quick Bites';
 
-        let shakeNote = '';
-        if (typeof raw.shakeNote === 'string') {
-          shakeNote = raw.shakeNote.trim();
-        } else if (raw.shakeHalfway) {
-          shakeNote = 'Shake / flip halfway';
-        }
+        const basketAction = getBasketAction(raw);
 
         const rawLabels = Array.isArray(raw.labels)
           ? raw.labels
@@ -1976,7 +2032,8 @@
           labels,
           temperature,
           minutes,
-          shakeNote,
+          basketAction,
+          shakeNote: basketAction,
           ingredients: ingredients.length ? ingredients : ['Ingredients not listed'],
           steps: steps.length ? steps : ['Air fry until done to your liking.'],
           notes: typeof raw.notes === 'string' ? raw.notes.trim() : ''
@@ -2515,7 +2572,8 @@
           const previewIngs = recipe.ingredients.slice(0, 3);
           const extraIngs = Math.max(0, recipe.ingredients.length - 3);
           const foodLabels = getRecipeFoodLabels(recipe);
-          const firstStep = recipe.steps && recipe.steps.length ? recipe.steps[0] : '';
+          const stepsList = Array.isArray(recipe.steps) ? recipe.steps : [];
+          const basketAction = getBasketAction(recipe);
 
           card.innerHTML = `
             <div style="display:flex;flex-direction:column;gap:14px;min-width:0;">
@@ -2541,13 +2599,9 @@
 
               <div class="meta-badges">
                 <span class="temp-pill wrap-copy">${escapeHtml(recipe.temperature)}</span>
-                <span class="time-pill">⏱️ ${recipe.minutes} min</span>
-                <span class="cat-tag">${recipe.ingredients.length} ing &middot; ${recipe.steps.length} steps</span>
-                ${
-                  recipe.shakeNote
-                    ? `<span class="shake-pill wrap-copy">${escapeHtml(recipe.shakeNote)}</span>`
-                    : ''
-                }
+                <span class="time-pill">${recipe.minutes} min</span>
+                <span class="cat-tag">${recipe.ingredients.length} ing &middot; ${stepsList.length} ${stepsList.length === 1 ? 'step' : 'steps'}</span>
+                ${getActionBadgeHtml(basketAction)}
               </div>
 
               <div style="min-width:0;">
@@ -2568,8 +2622,15 @@
               </div>
 
               ${
-                firstStep
-                  ? `<div class="tweak-box"><p class="wrap-copy" style="margin:0;"><strong>Step 1:</strong> ${escapeHtml(firstStep)}</p></div>`
+                stepsList.length
+                  ? `<div class="tweak-box step-fade-box" style="display:flex;flex-direction:column;gap:4px;">
+                      <p class="wrap-copy" style="margin:0;"><strong>Step 1:</strong> ${escapeHtml(stepsList[0])}</p>
+                      ${
+                        stepsList.length > 1
+                          ? `<p class="wrap-copy" style="margin:0;"><strong>Step 2:</strong> ${escapeHtml(stepsList[1])}</p>`
+                          : ''
+                      }
+                    </div>`
                   : ''
               }
 
@@ -2684,7 +2745,9 @@
           if (dom.categoryInput) dom.categoryInput.value = found.category;
           if (dom.tempInput) dom.tempInput.value = String(found.temperature || '');
           if (dom.minutesInput) dom.minutesInput.value = String(found.minutes);
-          if (dom.shakeNoteInput) dom.shakeNoteInput.value = found.shakeNote || '';
+          if (dom.basketActionSelect) {
+            dom.basketActionSelect.value = getBasketAction(found);
+          }
           selectedFormLabels = getRecipeFoodLabels(found);
           if (dom.ingredientsInput) dom.ingredientsInput.value = found.ingredients.join('\n');
           if (dom.stepsInput) dom.stepsInput.value = found.steps.join('\n');
@@ -2692,6 +2755,7 @@
         } else {
           if (dom.recipeModalTitle) dom.recipeModalTitle.textContent = 'Add Air Fryer Recipe';
           if (dom.recipeIdInput) dom.recipeIdInput.value = '';
+          if (dom.basketActionSelect) dom.basketActionSelect.value = '';
           selectedFormLabels = [];
           if (dom.categoryInput && activeCategory !== 'All') {
             dom.categoryInput.value = activeCategory;
@@ -2718,7 +2782,7 @@
         const category = dom.categoryInput ? dom.categoryInput.value : 'Quick Bites';
         const rawTemp = dom.tempInput ? dom.tempInput.value.trim() : '';
         const minutes = dom.minutesInput ? Number(dom.minutesInput.value) : NaN;
-        const shakeNote = dom.shakeNoteInput ? dom.shakeNoteInput.value.trim() : '';
+        const basketAction = dom.basketActionSelect ? dom.basketActionSelect.value.trim().toUpperCase() : '';
         const labels = selectedFormLabels.slice();
         const ingredients = parseLines(dom.ingredientsInput ? dom.ingredientsInput.value : '', { stripLeadingNumbers: false });
         const steps = parseLines(dom.stepsInput ? dom.stepsInput.value : '', { stripLeadingNumbers: true });
@@ -2757,7 +2821,8 @@
           icon: labels.join(', '),
           temperature: formatTemperatureDisplay(rawTemp),
           minutes: Math.round(minutes),
-          shakeNote,
+          basketAction: basketAction === 'SHAKE' || basketAction === 'FLIP' ? basketAction : '',
+          shakeNote: basketAction === 'SHAKE' || basketAction === 'FLIP' ? basketAction : '',
           labels,
           ingredients,
           steps,
@@ -2957,15 +3022,19 @@
         if (dom.cookCategory) dom.cookCategory.textContent = recipe.category;
         if (dom.cookTitle) dom.cookTitle.textContent = recipe.title;
         if (dom.cookTempBadge) dom.cookTempBadge.textContent = recipe.temperature;
-        if (dom.cookTimeBadge) dom.cookTimeBadge.textContent = `⏱️ ${recipe.minutes} min`;
+        if (dom.cookTimeBadge) dom.cookTimeBadge.textContent = `${recipe.minutes} min`;
 
-        if (dom.cookShakeBadge) {
-          if (recipe.shakeNote) {
-            dom.cookShakeBadge.textContent = recipe.shakeNote;
-            dom.cookShakeBadge.classList.remove('hidden');
+        if (dom.cookActionBadge) {
+          const basketAction = getBasketAction(recipe);
+          dom.cookActionBadge.className = 'hidden wrap-copy';
+          if (basketAction === 'SHAKE') {
+            dom.cookActionBadge.textContent = 'SHAKE';
+            dom.cookActionBadge.className = 'action-badge-shake wrap-copy';
+          } else if (basketAction === 'FLIP') {
+            dom.cookActionBadge.textContent = 'FLIP';
+            dom.cookActionBadge.className = 'action-badge-flip wrap-copy';
           } else {
-            dom.cookShakeBadge.textContent = '';
-            dom.cookShakeBadge.classList.add('hidden');
+            dom.cookActionBadge.textContent = '';
           }
         }
 
