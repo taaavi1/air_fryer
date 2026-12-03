@@ -1,25 +1,27 @@
 {
-  "updatedAt": "2026-12-03T20:50:28.356Z",
+  "updatedAt": "2026-12-03T20:54:36.285Z",
   "recipes": [
     {
       "id": "recipe-1796328299631-n05f",
-      "title": "wqdqw",
-      "category": "Quick Bites",
-      "icon": "QUICK BITES, FAST, SWEET, VEGGIE",
-      "temperature": "222",
-      "minutes": 1,
-      "shakeNote": "e2",
+      "title": "Friikad",
+      "category": "Sides",
+      "icon": "QUICK BITES, FRIES, CRISPY, SNACK",
+      "temperature": "195",
+      "minutes": 22,
+      "shakeNote": "Kas iga 11m tagant",
       "labels": [
         "QUICK BITES",
-        "FAST",
-        "SWEET",
-        "VEGGIE"
+        "FRIES",
+        "CRISPY",
+        "SNACK"
       ],
       "ingredients": [
-        "d2"
+        "g viilutatud kartulit",
+        "supilusikatäis õli",
+        "/2 supilusikatäis soola"
       ],
       "steps": [
-        "d2"
+        "sega õli ja sool korralikutl kartulitega"
       ],
       "notes": ""
     },
