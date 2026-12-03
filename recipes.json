@@ -1,12 +1,11 @@
 {
-  "updatedAt": "2026-12-03T19:50:57.818Z",
-  "unit": "C",
+  "updatedAt": "2026-12-03T20:03:36.733Z",
   "recipes": [
     {
       "id": "recipe-1796327456287-cqaw",
       "title": "awsi",
       "category": "Quick Bites",
-      "tempC": 55,
+      "temperature": "55°C",
       "minutes": 15,
       "shakeNote": "as",
       "ingredients": [
