@@ -1,10 +1,11 @@
 {
-  "updatedAt": "2026-12-03T20:05:15.454Z",
+  "updatedAt": "2026-12-03T20:29:53.513Z",
   "recipes": [
     {
       "id": "recipe-1796328299631-n05f",
       "title": "wqdqw",
       "category": "Quick Bites",
+      "icon": "",
       "temperature": "222",
       "minutes": 1,
       "shakeNote": "e2",
@@ -20,6 +21,7 @@
       "id": "recipe-1796328266655-ehok",
       "title": "asi",
       "category": "Mains",
+      "icon": "",
       "temperature": "123",
       "minutes": 12,
       "shakeNote": "21e",
@@ -35,6 +37,7 @@
       "id": "recipe-1796327456287-cqaw",
       "title": "teredqw",
       "category": "Quick Bites",
+      "icon": "",
       "temperature": "55°C",
       "minutes": 15,
       "shakeNote": "as",
