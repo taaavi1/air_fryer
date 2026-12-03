@@ -1,6 +1,21 @@
 {
-  "updatedAt": "2026-12-03T20:03:48.457Z",
+  "updatedAt": "2026-12-03T20:04:26.656Z",
   "recipes": [
+    {
+      "id": "recipe-1796328266655-ehok",
+      "title": "asi",
+      "category": "Quick Bites",
+      "temperature": "123",
+      "minutes": 12,
+      "shakeNote": "21e",
+      "ingredients": [
+        "das 21"
+      ],
+      "steps": [
+        "asd 12"
+      ],
+      "notes": "21"
+    },
     {
       "id": "recipe-1796327456287-cqaw",
       "title": "teredqw",
