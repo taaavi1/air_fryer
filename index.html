@@ -3,35 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>tvv air fryer</title>
-  <!-- Tailwind CSS via CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Fraunces & Inter Google Fonts -->
+  <title>air fryer</title>
+  <!-- Favicon using repo logo with inline tvv basket fallback -->
+  <link
+    id="appFavicon"
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 84'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='14' y1='10' x2='104' y2='78' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%23FF9500'/%3E%3Cstop offset='55%25' stop-color='%23FF6600'/%3E%3Cstop offset='100%25' stop-color='%23FF3D00'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M12 10C10.4 10 9.4 11.7 10.2 13.1L56.5 76.4C58.1 78.6 61.4 78.6 63 76.4L109.3 13.1C110.1 11.7 109.1 10 107.5 10H12Z' fill='url(%23g)'/%3E%3Cpath d='M25.5 21.5L51.5 57.5C52.6 59 50.8 60.8 49.4 59.6L22.6 24.4C21.5 23 23.8 20.1 25.5 21.5Z' fill='%23ffffff'/%3E%3Cpath d='M41.5 21.5C40.1 21.5 39.3 23.1 40.1 24.3L53.2 42.3C54.1 43.5 56 43.2 56.5 41.8L60 23.2C60.3 22.1 59.5 21.5 58.4 21.5H41.5Z' fill='%23ffffff'/%3E%3Cpath d='M61.5 21.5C60.4 21.5 59.6 22.1 59.9 23.2L63.4 41.8C63.9 43.2 65.8 43.5 66.7 42.3L79.8 24.3C80.6 23.1 79.8 21.5 78.4 21.5H61.5Z' fill='%23ffffff'/%3E%3Cpath d='M94 21.5L68 57.5C66.9 59 68.7 60.8 70.1 59.6L96.9 24.4C98 23 95.7 20.1 94 21.5Z' fill='%23ffffff'/%3E%3C/svg%3E"
+  />
+  <!-- Editorial & UI fonts with system fallbacks -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-            display: ['Fraunces', 'Georgia', 'serif'],
-          },
-        },
-      },
-    };
-  </script>
-
   <style>
-    /* Warm paper & terracotta design tokens */
     :root {
       --bg-page: #FAF6F0;
       --bg-surface: #FFFFFF;
       --bg-elevated: #F2E8DC;
-      --bg-header: rgba(250, 246, 240, 0.92);
+      --bg-header: rgba(250, 246, 240, 0.96);
       --text-main: #2A1F18;
       --text-muted: #695648;
       --border-soft: #E5D7C6;
@@ -45,13 +35,15 @@
       --paprika: #B8332A;
       --paprika-soft: rgba(184, 51, 42, 0.12);
       --ok: #1E7A4B;
+      --danger: #DC2626;
+      --danger-soft: rgba(220, 38, 38, 0.12);
     }
 
     html.dark {
       --bg-page: #14100E;
       --bg-surface: #1F1915;
       --bg-elevated: #2A221D;
-      --bg-header: rgba(20, 16, 14, 0.92);
+      --bg-header: rgba(20, 16, 14, 0.96);
       --text-main: #F6EFE7;
       --text-muted: #B9A797;
       --border-soft: #362C25;
@@ -65,48 +57,259 @@
       --paprika: #E65C52;
       --paprika-soft: rgba(230, 92, 82, 0.16);
       --ok: #38B273;
+      --danger: #F87171;
+      --danger-soft: rgba(248, 113, 113, 0.14);
     }
 
-    *,
-    *::before,
-    *::after {
+    *, *::before, *::after {
       box-sizing: border-box;
     }
 
-    body {
+    html, body {
       margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100%;
+      min-height: 100vh;
+      overflow-x: hidden;
       background-color: var(--bg-page);
       color: var(--text-main);
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
       background-image:
         radial-gradient(circle at 90% 4%, var(--accent-soft), transparent 38%),
         radial-gradient(circle at 12% 18%, var(--paprika-soft), transparent 34%);
       transition: background-color 200ms ease, color 200ms ease;
-      -webkit-font-smoothing: antialiased;
+    }
+
+    .hidden {
+      display: none !important;
     }
 
     .font-editorial {
       font-family: 'Fraunces', Georgia, serif;
     }
 
-    .recipe-card {
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-soft);
-      box-shadow: var(--shadow-card);
-      transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease, background-color 200ms ease;
+    /* Ensures long ingredient, step, and tweak descriptions wrap cleanly */
+    .wrap-copy {
+      overflow-wrap: anywhere;
+      word-break: break-word;
     }
 
-    .recipe-card:hover {
-      transform: translateY(-2px);
-      box-shadow: var(--shadow-card-hover);
-      border-color: var(--border-strong);
+    .line-through {
+      text-decoration: line-through;
+    }
+
+    .opacity-60 {
+      opacity: 0.6;
+    }
+
+    .cursor-pointer {
+      cursor: pointer;
+    }
+
+    .select-none {
+      user-select: none;
+    }
+
+    .font-mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    .page-shell {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+    }
+
+    .container-inner {
+      width: 100%;
+      max-width: 1152px;
+      margin: 0 auto;
+      padding-left: 16px;
+      padding-right: 16px;
+      min-width: 0;
+    }
+
+    @media (min-width: 640px) {
+      .container-inner {
+        padding-left: 24px;
+        padding-right: 24px;
+      }
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      width: 100%;
+      border-bottom: 1px solid var(--border-soft);
+      background-color: var(--bg-header);
+      backdrop-filter: blur(12px);
+    }
+
+    .header-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding-top: 14px;
+      padding-bottom: 14px;
+    }
+
+    @media (min-width: 1024px) {
+      .header-inner {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .logo-frame {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      padding: 6px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 2px 0 var(--border-soft);
+      overflow: hidden;
+    }
+
+    .logo-frame img,
+    .logo-frame svg {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .brand-title-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+
+    @media (min-width: 640px) {
+      .brand-title {
+        font-size: 26px;
+      }
+    }
+
+    .sync-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid var(--border-soft);
+      background-color: var(--bg-elevated);
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .sync-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background-color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .header-controls {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      width: 100%;
+    }
+
+    @media (min-width: 640px) {
+      .header-controls {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: flex-end;
+        width: auto;
+        gap: 8px;
+      }
+    }
+
+    .theme-group {
+      grid-column: span 2;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      padding: 4px;
+      border-radius: 12px;
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-soft);
+    }
+
+    @media (min-width: 640px) {
+      .theme-group {
+        grid-column: span 1;
+        display: inline-flex;
+      }
+    }
+
+    .theme-btn {
+      border: 0;
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      font-family: inherit;
+      background: transparent;
+      color: var(--text-muted);
+      transition: background-color 150ms ease, color 150ms ease;
+    }
+
+    .span-2-mobile {
+      grid-column: span 2;
+    }
+
+    @media (min-width: 640px) {
+      .span-2-mobile {
+        grid-column: span 1;
+      }
     }
 
     .btn-primary-warm {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 0;
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      font-family: inherit;
       background-color: var(--accent);
       color: #FFFFFF;
       box-shadow: 0 3px 0 var(--accent-shadow);
-      transition: transform 120ms ease, box-shadow 120ms ease, background-color 150ms ease;
+      transition: transform 120ms ease, box-shadow 120ms ease, background-color 150ms ease, opacity 150ms ease;
     }
 
     .btn-primary-warm:hover:not(:disabled) {
@@ -119,11 +322,20 @@
     }
 
     .btn-secondary-warm {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      font-family: inherit;
       background-color: var(--bg-elevated);
       color: var(--text-main);
       border: 1px solid var(--border-soft);
       box-shadow: 0 2px 0 var(--border-soft);
-      transition: transform 120ms ease, box-shadow 120ms ease, border-color 150ms ease;
+      transition: transform 120ms ease, box-shadow 120ms ease, border-color 150ms ease, opacity 150ms ease;
     }
 
     .btn-secondary-warm:hover:not(:disabled) {
@@ -135,11 +347,136 @@
       box-shadow: 0 1px 0 var(--border-soft);
     }
 
+    .btn-danger-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      font-family: inherit;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--danger);
+      transition: background-color 150ms ease, border-color 150ms ease;
+    }
+
+    .btn-danger-ghost:hover {
+      background-color: var(--danger-soft);
+      border-color: var(--danger);
+    }
+
+    .btn-danger-solid {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 0;
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      font-family: inherit;
+      background-color: var(--danger);
+      color: #FFFFFF;
+      transition: opacity 150ms ease, transform 120ms ease;
+    }
+
+    .btn-danger-solid:disabled,
+    .btn-secondary-warm:disabled,
+    .btn-primary-warm:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Toast */
+    .toast-box {
+      margin-top: 16px;
+      border-radius: 16px;
+      padding: 12px 16px;
+      font-size: 14px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-elevated);
+      color: var(--text-main);
+    }
+
+    .toast-dismiss {
+      border: 0;
+      background: transparent;
+      color: inherit;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: underline;
+      padding: 4px;
+      flex-shrink: 0;
+    }
+
+    /* Main */
+    .main-content {
+      flex: 1;
+      padding-top: 24px;
+      padding-bottom: 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      min-width: 0;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    @media (min-width: 768px) {
+      .filter-bar {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1;
+      max-width: 576px;
+      min-width: 0;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 16px;
+      height: 16px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
     .field-surface {
+      width: 100%;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 14px;
+      font-family: inherit;
       background-color: var(--bg-surface);
       border: 1px solid var(--border-soft);
       color: var(--text-main);
-      transition: border-color 150ms ease, box-shadow 150ms ease;
+      transition: border-color 150ms ease, box-shadow 150ms ease, background-color 200ms ease;
+    }
+
+    .search-input {
+      padding-left: 40px;
     }
 
     .field-surface:focus {
@@ -148,562 +485,982 @@
       box-shadow: 0 0 0 3px var(--accent-soft);
     }
 
-    .modal-overlay {
-      background-color: rgba(15, 11, 9, 0.65);
-      backdrop-filter: blur(6px);
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
     }
 
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
+    .category-pills {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
       -ms-overflow-style: none;
       scrollbar-width: none;
     }
 
-    @keyframes spinRefresh {
+    .category-pills::-webkit-scrollbar {
+      display: none;
+    }
+
+    .pill-btn {
+      flex-shrink: 0;
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      font-family: inherit;
+      border: 1px solid var(--border-soft);
+      background-color: var(--bg-surface);
+      color: var(--text-main);
+      transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+    }
+
+    .pill-btn.is-active {
+      background-color: var(--accent);
+      color: #FFFFFF;
+      border-color: var(--accent);
+    }
+
+    .count-label {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    /* Recipe Grid & Cards */
+    .recipe-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 20px;
+    }
+
+    @media (min-width: 640px) {
+      .recipe-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .recipe-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .recipe-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-card);
+      border-radius: 24px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      min-width: 0;
+      transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease, background-color 200ms ease;
+    }
+
+    @media (min-width: 640px) {
+      .recipe-card {
+        padding: 24px;
+      }
+    }
+
+    .recipe-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-card-hover);
+      border-color: var(--border-strong);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .cat-tag {
+      display: inline-block;
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      background-color: var(--bg-elevated);
+      color: var(--text-muted);
+    }
+
+    .card-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .card-mini-btn {
+      border: 0;
+      background: transparent;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      font-family: inherit;
+      color: var(--text-muted);
+    }
+
+    .card-mini-btn.danger {
+      color: var(--danger);
+    }
+
+    .card-mini-btn.danger:hover {
+      background-color: var(--danger-soft);
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .meta-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      min-width: 0;
+    }
+
+    .temp-pill {
+      border-radius: 12px;
+      padding: 6px 12px;
+      background-color: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .time-pill {
+      border-radius: 12px;
+      padding: 6px 12px;
+      background-color: var(--bg-elevated);
+      color: var(--text-main);
+      flex-shrink: 0;
+    }
+
+    .shake-pill {
+      border-radius: 12px;
+      padding: 6px 10px;
+      font-weight: 600;
+      background-color: var(--paprika-soft);
+      color: var(--paprika);
+    }
+
+    .section-eyebrow {
+      margin: 0 0 6px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .ing-preview-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      font-size: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .ing-preview-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .ing-bullet {
+      font-weight: 700;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .tweak-box {
+      border-radius: 16px;
+      border: 1px solid var(--border-soft);
+      background-color: var(--bg-elevated);
+      padding: 10px 14px;
+      font-size: 12px;
+      color: var(--text-muted);
+      min-width: 0;
+    }
+
+    .tweak-box strong {
+      color: var(--text-main);
+    }
+
+    .cook-cta-btn {
+      width: 100%;
+    }
+
+    /* Empty State */
+    .empty-state {
+      border-radius: 24px;
+      border: 1px dashed var(--border-strong);
+      background-color: var(--bg-surface);
+      padding: 40px 24px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    @media (min-width: 640px) {
+      .empty-state {
+        padding: 48px;
+      }
+    }
+
+    .empty-icon-wrap {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .empty-title {
+      margin: 0 0 4px;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .empty-desc {
+      margin: 0;
+      max-width: 420px;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background-color: rgba(0, 0, 0, 0.62);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 0;
+      overflow-y: auto;
+    }
+
+    @media (min-width: 640px) {
+      .modal-backdrop {
+        align-items: center;
+        padding: 20px;
+      }
+    }
+
+    .modal-panel {
+      width: 100%;
+      max-width: 672px;
+      max-height: 92vh;
+      overflow-y: auto;
+      border-radius: 24px 24px 0 0;
+      border: 1px solid var(--border-soft);
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.35);
+      min-width: 0;
+    }
+
+    .modal-panel.wide {
+      max-width: 768px;
+    }
+
+    .modal-panel.narrow {
+      max-width: 448px;
+      border-radius: 24px;
+      margin: auto;
+    }
+
+    @media (min-width: 640px) {
+      .modal-panel {
+        border-radius: 24px;
+        margin: auto;
+      }
+    }
+
+    .modal-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border-soft);
+      background-color: var(--bg-page);
+    }
+
+    @media (min-width: 640px) {
+      .modal-header {
+        padding: 18px 28px;
+      }
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    @media (min-width: 640px) {
+      .modal-title {
+        font-size: 24px;
+      }
+    }
+
+    .modal-subtitle {
+      margin: 4px 0 0;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .close-icon-btn {
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+      padding: 0;
+    }
+
+    .modal-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      min-width: 0;
+    }
+
+    @media (min-width: 640px) {
+      .modal-body {
+        padding: 28px;
+      }
+    }
+
+    .info-callout {
+      border-radius: 16px;
+      border: 1px solid var(--border-soft);
+      background-color: var(--bg-elevated);
+      padding: 14px 16px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .info-callout strong {
+      color: var(--text-main);
+    }
+
+    .info-callout code {
+      padding: 1px 5px;
+      border-radius: 4px;
+      background-color: var(--bg-surface);
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .form-grid-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .field-label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .token-label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .token-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .link-btn {
+      border: 0;
+      background: transparent;
+      padding: 0;
+      font-size: 12px;
+      font-weight: 600;
+      font-family: inherit;
+      text-decoration: underline;
+    }
+
+    .checkbox-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      border-radius: 16px;
+      border: 1px solid var(--border-soft);
+      background-color: var(--bg-surface);
+      padding: 14px;
+      font-size: 14px;
+      min-width: 0;
+    }
+
+    .checkbox-card input[type="checkbox"] {
+      margin-top: 2px;
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      accent-color: var(--accent);
+    }
+
+    .meta-strip {
+      border-radius: 16px;
+      border: 1px solid var(--border-soft);
+      background-color: var(--bg-surface);
+      padding: 12px 16px;
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .feedback-box {
+      border-radius: 16px;
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-elevated);
+      padding: 12px 16px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .modal-footer-split {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .modal-footer-end {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .footer-btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .form-error-box {
+      margin: 0;
+      border-radius: 12px;
+      border: 1px solid var(--danger);
+      background-color: var(--danger-soft);
+      color: var(--danger);
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    /* Cook Mode */
+    .cook-pill {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      background-color: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .cook-cat-pill {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      background-color: var(--bg-elevated);
+      color: var(--text-muted);
+    }
+
+    .cook-title {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    @media (min-width: 640px) {
+      .cook-title {
+        font-size: 30px;
+      }
+    }
+
+    .cook-temp-badge {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 12px;
+      padding: 8px 16px;
+      font-size: 16px;
+      font-weight: 700;
+      background-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .cook-time-badge {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 12px;
+      padding: 8px 16px;
+      font-size: 16px;
+      font-weight: 700;
+      border: 1px solid var(--border-soft);
+      background-color: var(--bg-surface);
+    }
+
+    .cook-shake-badge {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 12px;
+      padding: 8px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      background-color: var(--paprika-soft);
+      color: var(--paprika);
+    }
+
+    .cook-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 20px;
+    }
+
+    @media (min-width: 768px) {
+      .cook-grid {
+        grid-template-columns: 5fr 7fr;
+        gap: 24px;
+      }
+    }
+
+    .cook-card {
+      border-radius: 16px;
+      border: 1px solid var(--border-soft);
+      background-color: var(--bg-surface);
+      padding: 20px;
+      min-width: 0;
+    }
+
+    .cook-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .cook-card-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .cook-ing-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 15px;
+    }
+
+    .cook-ing-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .cook-ing-label input[type="checkbox"] {
+      margin-top: 3px;
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      accent-color: var(--accent);
+    }
+
+    .cook-steps-col {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      min-width: 0;
+    }
+
+    .cook-steps-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      font-size: 15px;
+      line-height: 1.55;
+    }
+
+    .cook-step-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .cook-step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 2px;
+      background-color: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .cook-notes-card {
+      border-radius: 16px;
+      border: 1px solid var(--border-soft);
+      background-color: var(--bg-elevated);
+      padding: 18px 20px;
+      min-width: 0;
+    }
+
+    .cook-nav-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    @keyframes spinSlow {
       from { transform: rotate(0deg); }
       to { transform: rotate(360deg); }
     }
+
     .spin-refresh {
-      animation: spinRefresh 0.8s linear infinite;
+      animation: spinSlow 0.8s linear infinite;
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col">
+<body>
+  <div class="page-shell">
+    <!-- Sticky Top Header -->
+    <header class="site-header">
+      <div class="container-inner header-inner">
+        <!-- Logo + "airfryer" next to logo -->
+        <div class="brand-row">
+          <div class="logo-frame">
+            <img
+              id="brandLogoImg"
+              src="./logo.png"
+              alt="tvv air fryer logo"
+            />
+            <svg id="brandLogoFallbackSvg" class="hidden" viewBox="0 0 120 84" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <linearGradient id="tvvGrad" x1="14" y1="10" x2="104" y2="78" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#FF9500" />
+                  <stop offset="55%" stop-color="#FF6600" />
+                  <stop offset="100%" stop-color="#FF3D00" />
+                </linearGradient>
+              </defs>
+              <path d="M12 10C10.4 10 9.4 11.7 10.2 13.1L56.5 76.4C58.1 78.6 61.4 78.6 63 76.4L109.3 13.1C110.1 11.7 109.1 10 107.5 10H12Z" fill="url(#tvvGrad)" />
+              <path d="M25.5 21.5L51.5 57.5C52.6 59 50.8 60.8 49.4 59.6L22.6 24.4C21.5 23 23.8 20.1 25.5 21.5Z" fill="#ffffff" />
+              <path d="M41.5 21.5C40.1 21.5 39.3 23.1 40.1 24.3L53.2 42.3C54.1 43.5 56 43.2 56.5 41.8L60 23.2C60.3 22.1 59.5 21.5 58.4 21.5H41.5Z" fill="#ffffff" />
+              <path d="M61.5 21.5C60.4 21.5 59.6 22.1 59.9 23.2L63.4 41.8C63.9 43.2 65.8 43.5 66.7 42.3L79.8 24.3C80.6 23.1 79.8 21.5 78.4 21.5H61.5Z" fill="#ffffff" />
+              <path d="M94 21.5L68 57.5C66.9 59 68.7 60.8 70.1 59.6L96.9 24.4C98 23 95.7 20.1 94 21.5Z" fill="#ffffff" />
+            </svg>
+          </div>
 
-  <!-- Sticky Top Header -->
-  <header
-    class="sticky top-0 z-30 border-b transition-colors"
-    style="background-color: var(--bg-header); border-color: var(--border-soft); backdrop-filter: blur(12px);"
-  >
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3.5">
-      <!-- Brand Logo + "airfryer" Heading + Sync Status -->
-      <div class="flex items-center gap-3.5">
-        <div
-          class="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 border"
-          style="background-color: var(--bg-surface); border-color: var(--border-soft); box-shadow: 0 3px 0 var(--border-soft);"
-          aria-label="tvv air fryer logo"
-        >
-          <svg class="w-9 h-8" viewBox="0 0 120 84" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="tvv air fryer mark">
-            <defs>
-              <linearGradient id="tvvBasketGrad" x1="18" y1="8" x2="96" y2="76" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#FF9500" />
-                <stop offset="55%" stop-color="#FF6600" />
-                <stop offset="100%" stop-color="#FF3D00" />
-              </linearGradient>
-            </defs>
-            <path
-              d="M12 10C10.4 10 9.4 11.7 10.2 13.1L56.5 76.4C58.1 78.6 61.4 78.6 63 76.4L109.3 13.1C110.1 11.7 109.1 10 107.5 10H12Z"
-              fill="url(#tvvBasketGrad)"
-            />
-            <path
-              d="M25.5 21.5L51.5 57.5C52.6 59 50.8 60.8 49.4 59.6L22.6 24.4C21.5 23 23.8 20.1 25.5 21.5Z"
-              fill="var(--bg-surface)"
-            />
-            <path
-              d="M41.5 21.5C40.1 21.5 39.3 23.1 40.1 24.3L53.2 42.3C54.1 43.5 56 43.2 56.5 41.8L60 23.2C60.3 22.1 59.5 21.5 58.4 21.5H41.5Z"
-              fill="var(--bg-surface)"
-            />
-            <path
-              d="M61.5 21.5C60.4 21.5 59.6 22.1 59.9 23.2L63.4 41.8C63.9 43.2 65.8 43.5 66.7 42.3L79.8 24.3C80.6 23.1 79.8 21.5 78.4 21.5H61.5Z"
-              fill="var(--bg-surface)"
-            />
-            <path
-              d="M94 21.5L68 57.5C66.9 59 68.7 60.8 70.1 59.6L96.9 24.4C98 23 95.7 20.1 94 21.5Z"
-              fill="var(--bg-surface)"
-            />
-          </svg>
-        </div>
-
-        <div>
-          <div class="flex flex-wrap items-center gap-2.5">
-            <h1 class="font-editorial text-2xl sm:text-[1.75rem] font-bold tracking-tight leading-none">
-              airfryer
-            </h1>
-            <span
-              id="syncStatusBadge"
-              class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-semibold border"
-              style="background-color: var(--bg-elevated); border-color: var(--border-soft); color: var(--text-muted);"
-            >
-              <span id="syncStatusDot" class="w-2 h-2 rounded-full" style="background-color: var(--text-muted);"></span>
+          <div class="brand-title-wrap">
+            <h1 class="font-editorial brand-title wrap-copy">airfryer</h1>
+            <span id="syncStatusBadge" class="sync-badge">
+              <span id="syncStatusDot" class="sync-dot"></span>
               <span id="syncStatusText">Local Cache</span>
             </span>
           </div>
-          <p class="text-xs sm:text-sm mt-1" style="color: var(--text-muted);">
-            Celsius-only (°C) recipes &bull; taaavi1/air_fryer
-          </p>
-        </div>
-      </div>
-
-      <!-- Theme Switcher + Refresh + GitHub Sync + Add Recipe -->
-      <div class="flex flex-wrap items-center justify-between sm:justify-end gap-2.5">
-        <div
-          class="inline-flex rounded-xl p-1 border"
-          style="background-color: var(--bg-elevated); border-color: var(--border-soft);"
-          role="group"
-          aria-label="Theme mode"
-        >
-          <button
-            type="button"
-            id="themeLightBtn"
-            class="px-3 py-2 rounded-lg text-xs font-semibold transition cursor-pointer"
-          >
-            Light
-          </button>
-          <button
-            type="button"
-            id="themeDarkBtn"
-            class="px-3 py-2 rounded-lg text-xs font-semibold transition cursor-pointer"
-          >
-            Dark
-          </button>
-          <button
-            type="button"
-            id="themeAutoBtn"
-            class="px-3 py-2 rounded-lg text-xs font-semibold transition cursor-pointer"
-          >
-            Auto
-          </button>
         </div>
 
-        <button
-          type="button"
-          id="refreshBtn"
-          class="btn-secondary-warm rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-semibold flex items-center gap-2 cursor-pointer shrink-0"
-          title="Pull latest recipes from GitHub"
-        >
-          <svg id="refreshIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 0 1-15.36 6.36L3 16m0 0v5m0-5h5M3 12a9 9 0 0 1 15.36-6.36L21 8m0 0V3m0 5h-5" />
-          </svg>
-          <span id="refreshBtnText">Refresh</span>
-        </button>
+        <!-- Controls: Theme + Refresh + GitHub Sync + Add Recipe -->
+        <div class="header-controls">
+          <div class="theme-group" role="group" aria-label="Theme mode">
+            <button type="button" id="themeLightBtn" class="theme-btn cursor-pointer">Light</button>
+            <button type="button" id="themeDarkBtn" class="theme-btn cursor-pointer">Dark</button>
+            <button type="button" id="themeAutoBtn" class="theme-btn cursor-pointer">Auto</button>
+          </div>
 
-        <button
-          type="button"
-          id="openGitHubBtn"
-          class="btn-secondary-warm rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-semibold flex items-center gap-2 cursor-pointer shrink-0"
-        >
-          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" />
-          </svg>
-          <span>GitHub Sync</span>
-        </button>
+          <button type="button" id="refreshBtn" class="btn-secondary-warm cursor-pointer" title="Pull latest recipes from GitHub">
+            <svg id="refreshIcon" style="width:16px;height:16px;flex-shrink:0;" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 0 1-15.36 6.36L3 16m0 0v5m0-5h5M3 12a9 9 0 0 1 15.36-6.36L21 8m0 0V3m0 5h-5" />
+            </svg>
+            <span id="refreshBtnText">Refresh</span>
+          </button>
 
-        <button
-          type="button"
-          id="addRecipeBtn"
-          class="btn-primary-warm rounded-xl px-4 py-2.5 text-sm font-semibold flex items-center gap-2 cursor-pointer shrink-0"
-        >
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12h14" />
-          </svg>
-          <span>Add Recipe</span>
-        </button>
+          <button type="button" id="openGitHubBtn" class="btn-secondary-warm cursor-pointer">
+            <svg style="width:16px;height:16px;flex-shrink:0;" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" />
+            </svg>
+            <span>GitHub Sync</span>
+          </button>
+
+          <button type="button" id="addRecipeBtn" class="btn-primary-warm span-2-mobile cursor-pointer">
+            <svg style="width:16px;height:16px;flex-shrink:0;" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12h14" />
+            </svg>
+            <span>Add Recipe</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Notification Banner -->
+    <div id="toastBanner" class="hidden container-inner">
+      <div class="toast-box">
+        <span id="toastMessage" class="wrap-copy" style="min-width:0;"></span>
+        <button type="button" id="toastDismissBtn" class="toast-dismiss cursor-pointer">Dismiss</button>
       </div>
     </div>
-  </header>
 
-  <!-- Inline Notification Banner -->
-  <div id="toastBanner" class="hidden max-w-6xl w-full mx-auto px-4 sm:px-6 pt-4">
-    <div
-      class="rounded-2xl px-4 py-3 text-sm font-medium flex items-center justify-between gap-3 border"
-      style="background-color: var(--bg-elevated); border-color: var(--border-strong); color: var(--text-main);"
-    >
-      <span id="toastMessage"></span>
-      <button
-        type="button"
-        id="toastDismissBtn"
-        class="text-xs font-semibold underline opacity-80 hover:opacity-100 cursor-pointer p-1"
-      >
-        Dismiss
-      </button>
-    </div>
+    <!-- Main Workspace -->
+    <main class="container-inner main-content">
+      <section aria-label="Search and filter recipes" style="display:flex;flex-direction:column;gap:14px;min-width:0;">
+        <div class="filter-bar">
+          <div class="search-wrap">
+            <svg class="search-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.35-4.35M17 10.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0Z" />
+            </svg>
+            <input
+              type="search"
+              id="searchInput"
+              placeholder="Search by dish, ingredient, temperature, or tweak note..."
+              class="field-surface search-input"
+            />
+          </div>
+
+          <div class="action-row">
+            <button type="button" id="quickPushBtn" class="btn-secondary-warm cursor-pointer">Push</button>
+            <button type="button" id="clearAllStep1Btn" class="btn-danger-ghost cursor-pointer">Clear All</button>
+          </div>
+        </div>
+
+        <div id="categoryPills" class="category-pills" role="tablist" aria-label="Recipe categories"></div>
+      </section>
+
+      <section aria-label="Recipes" style="display:flex;flex-direction:column;gap:14px;min-width:0;">
+        <p id="recipeCountText" class="count-label"></p>
+
+        <div id="recipeGrid" class="recipe-grid"></div>
+
+        <div id="emptyState" class="hidden empty-state">
+          <div class="empty-icon-wrap" aria-hidden="true">
+            <svg style="width:24px;height:24px;" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l3.5 2" />
+              <circle cx="12" cy="12" r="9" />
+            </svg>
+          </div>
+          <div style="min-width:0;">
+            <h2 id="emptyTitle" class="font-editorial empty-title wrap-copy">No recipes here</h2>
+            <p id="emptyDesc" class="empty-desc wrap-copy"></p>
+          </div>
+          <div class="footer-btn-group">
+            <button type="button" id="emptyAddBtn" class="btn-primary-warm cursor-pointer">+ Add Recipe</button>
+            <button type="button" id="emptyRefreshBtn" class="btn-secondary-warm cursor-pointer">Refresh</button>
+          </div>
+        </div>
+      </section>
+    </main>
   </div>
 
-  <!-- Main Workspace -->
-  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
-
-    <!-- Search, Quick Push & Clear All -->
-    <section aria-label="Search and filter recipes" class="space-y-4">
-      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
-        <div class="relative flex-1 max-w-xl">
-          <svg
-            class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
-            style="color: var(--text-muted);"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            viewBox="0 0 24 24"
-            aria-hidden="true"
-          >
-            <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.35-4.35M17 10.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0Z" />
-          </svg>
-          <input
-            type="search"
-            id="searchInput"
-            placeholder="Search by dish, ingredient, °C temp, or tweak note..."
-            class="field-surface w-full rounded-xl pl-10 pr-4 py-3 text-sm"
-          />
+  <!-- GitHub Sync Modal -->
+  <div id="githubModal" class="hidden modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="githubModalTitle">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div style="min-width:0;">
+          <h2 id="githubModalTitle" class="font-editorial modal-title wrap-copy">GitHub Repository Sync</h2>
+          <p class="modal-subtitle wrap-copy">Auto-pulls public reads without a token; token only needed when pushing.</p>
         </div>
-
-        <div class="flex flex-wrap items-center gap-2">
-          <button
-            type="button"
-            id="quickPushBtn"
-            class="btn-secondary-warm rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-semibold cursor-pointer"
-          >
-            Push
-          </button>
-          <button
-            type="button"
-            id="clearAllStep1Btn"
-            class="rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-semibold border border-transparent hover:border-red-400/50 hover:bg-red-500/10 text-red-600 dark:text-red-400 transition cursor-pointer"
-          >
-            Clear All
-          </button>
-        </div>
-      </div>
-
-      <!-- Category Filter Pills -->
-      <div
-        id="categoryPills"
-        class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"
-        role="tablist"
-        aria-label="Recipe categories"
-      ></div>
-    </section>
-
-    <!-- Recipe Count & Cards Grid -->
-    <section aria-label="Recipes" class="space-y-4">
-      <p id="recipeCountText" class="text-sm font-medium" style="color: var(--text-muted);"></p>
-
-      <div id="recipeGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6"></div>
-
-      <!-- Empty State (zero starter recipes) -->
-      <div
-        id="emptyState"
-        class="hidden rounded-3xl border border-dashed p-8 sm:p-12 text-center space-y-4"
-        style="background-color: var(--bg-surface); border-color: var(--border-strong);"
-      >
-        <div
-          class="w-12 h-12 rounded-2xl flex items-center justify-center mx-auto"
-          style="background-color: var(--accent-soft); color: var(--accent);"
-          aria-hidden="true"
-        >
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l3.5 2" />
-            <circle cx="12" cy="12" r="9" />
-          </svg>
-        </div>
-        <div class="max-w-md mx-auto space-y-1">
-          <h2 id="emptyTitle" class="font-editorial text-xl font-bold">No recipes here</h2>
-          <p id="emptyDesc" class="text-sm" style="color: var(--text-muted);"></p>
-        </div>
-        <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
-          <button
-            type="button"
-            id="emptyAddBtn"
-            class="btn-primary-warm rounded-xl px-4 py-2.5 text-sm font-semibold cursor-pointer"
-          >
-            + Add Recipe
-          </button>
-          <button
-            type="button"
-            id="emptyRefreshBtn"
-            class="btn-secondary-warm rounded-xl px-4 py-2.5 text-sm font-semibold cursor-pointer"
-          >
-            Refresh
-          </button>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- ===================================================================== -->
-  <!-- GITHUB CONTENTS API SYNC MODAL                                        -->
-  <!-- ===================================================================== -->
-  <div
-    id="githubModal"
-    class="hidden fixed inset-0 z-50 modal-overlay flex items-end sm:items-center justify-center p-0 sm:p-5 overflow-y-auto"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="githubModalTitle"
-  >
-    <div
-      class="border rounded-t-3xl sm:rounded-3xl w-full max-w-2xl max-h-[92vh] overflow-y-auto shadow-2xl my-auto"
-      style="background-color: var(--bg-page); border-color: var(--border-soft);"
-    >
-      <div
-        class="sticky top-0 z-10 border-b px-5 sm:px-7 py-4 flex items-center justify-between"
-        style="background-color: var(--bg-page); border-color: var(--border-soft);"
-      >
-        <div>
-          <h2 id="githubModalTitle" class="font-editorial text-xl sm:text-2xl font-bold">GitHub Repository Sync</h2>
-          <p class="text-xs mt-0.5" style="color: var(--text-muted);">
-            Token-free public auto-pull on load; token needed only for pushing changes.
-          </p>
-        </div>
-        <button
-          type="button"
-          id="closeGitHubModalBtn"
-          class="btn-secondary-warm w-10 h-10 rounded-xl flex items-center justify-center cursor-pointer"
-          aria-label="Close GitHub Sync modal"
-        >
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <button type="button" id="closeGitHubModalBtn" class="btn-secondary-warm close-icon-btn cursor-pointer" aria-label="Close GitHub Sync modal">
+          <svg style="width:20px;height:20px;" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
           </svg>
         </button>
       </div>
 
-      <div class="p-5 sm:p-7 space-y-5">
-        <div
-          class="rounded-2xl border p-4 text-xs sm:text-sm space-y-1"
-          style="background-color: var(--bg-elevated); border-color: var(--border-soft); color: var(--text-muted);"
-        >
-          <p class="font-semibold" style="color: var(--text-main);">Public auto-pull + token-backed push</p>
-          <p>
-            Public reads pull automatically on load and via <strong style="color: var(--text-main);">Refresh</strong> without a token. When pushing updates, your fine-grained token (<strong style="color: var(--text-main);">Contents: Read and write</strong> on <code class="px-1 py-0.5 rounded" style="background-color: var(--bg-surface);">taaavi1/air_fryer</code>) is stored in <code class="px-1 py-0.5 rounded" style="background-color: var(--bg-surface);">localStorage</code> on this device.
+      <div class="modal-body">
+        <div class="info-callout">
+          <div style="font-weight:600;color:var(--text-main);margin-bottom:4px;">Public auto-pull + token-backed push</div>
+          <p class="wrap-copy" style="margin:0;">
+            Pulling from a public repo runs automatically on load and via <strong>Refresh</strong> with no token required. Pushing stores your token in <code>localStorage</code> on this device.
           </p>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label for="ghOwnerInput" class="block text-xs font-semibold uppercase tracking-wider mb-1.5" style="color: var(--text-muted);">
-              Owner / Username *
-            </label>
-            <input
-              type="text"
-              id="ghOwnerInput"
-              autocomplete="off"
-              placeholder="taaavi1"
-              class="field-surface w-full rounded-xl px-3.5 py-3 text-sm"
-            />
+        <div class="form-grid-2">
+          <div style="min-width:0;">
+            <label for="ghOwnerInput" class="field-label">Owner / Username *</label>
+            <input type="text" id="ghOwnerInput" autocomplete="off" placeholder="taaavi1" class="field-surface" />
           </div>
-
-          <div>
-            <label for="ghRepoInput" class="block text-xs font-semibold uppercase tracking-wider mb-1.5" style="color: var(--text-muted);">
-              Repository Name *
-            </label>
-            <input
-              type="text"
-              id="ghRepoInput"
-              autocomplete="off"
-              placeholder="air_fryer"
-              class="field-surface w-full rounded-xl px-3.5 py-3 text-sm"
-            />
+          <div style="min-width:0;">
+            <label for="ghRepoInput" class="field-label">Repository Name *</label>
+            <input type="text" id="ghRepoInput" autocomplete="off" placeholder="air_fryer" class="field-surface" />
           </div>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label for="ghPathInput" class="block text-xs font-semibold uppercase tracking-wider mb-1.5" style="color: var(--text-muted);">
-              File Path *
-            </label>
-            <input
-              type="text"
-              id="ghPathInput"
-              autocomplete="off"
-              placeholder="recipes.json"
-              class="field-surface w-full rounded-xl px-3.5 py-3 text-sm"
-            />
+        <div class="form-grid-2">
+          <div style="min-width:0;">
+            <label for="ghPathInput" class="field-label">File Path *</label>
+            <input type="text" id="ghPathInput" autocomplete="off" placeholder="recipes.json" class="field-surface" />
           </div>
-
-          <div>
-            <label for="ghBranchInput" class="block text-xs font-semibold uppercase tracking-wider mb-1.5" style="color: var(--text-muted);">
-              Branch *
-            </label>
-            <input
-              type="text"
-              id="ghBranchInput"
-              autocomplete="off"
-              placeholder="main"
-              class="field-surface w-full rounded-xl px-3.5 py-3 text-sm"
-            />
+          <div style="min-width:0;">
+            <label for="ghBranchInput" class="field-label">Branch *</label>
+            <input type="text" id="ghBranchInput" autocomplete="off" placeholder="main" class="field-surface" />
           </div>
         </div>
 
-        <div>
-          <div class="flex items-center justify-between gap-2 mb-1.5">
-            <label for="ghTokenInput" class="text-xs font-semibold uppercase tracking-wider" style="color: var(--text-muted);">
-              Personal Access Token (For Pushing)
-            </label>
-            <div class="flex items-center gap-3">
-              <button
-                type="button"
-                id="toggleTokenVisibilityBtn"
-                class="text-xs font-semibold underline cursor-pointer"
-                style="color: var(--accent);"
-              >
-                Show
-              </button>
-              <button
-                type="button"
-                id="clearTokenBtn"
-                class="text-xs font-semibold text-red-600 dark:text-red-400 underline cursor-pointer"
-              >
-                Clear Token
-              </button>
+        <div style="min-width:0;">
+          <div class="token-label-row">
+            <label for="ghTokenInput" class="field-label" style="margin:0;">Personal Access Token (For Pushing)</label>
+            <div class="token-actions">
+              <button type="button" id="toggleTokenVisibilityBtn" class="link-btn cursor-pointer" style="color:var(--accent);">Show</button>
+              <button type="button" id="clearTokenBtn" class="link-btn cursor-pointer" style="color:var(--danger);">Clear Token</button>
             </div>
           </div>
-          <input
-            type="password"
-            id="ghTokenInput"
-            autocomplete="off"
-            placeholder="github_pat_... or ghp_..."
-            class="field-surface w-full rounded-xl px-3.5 py-3 text-sm"
-          />
+          <input type="password" id="ghTokenInput" autocomplete="off" placeholder="github_pat_... or ghp_..." class="field-surface" />
         </div>
 
-        <div>
-          <label for="ghCommitMsgInput" class="block text-xs font-semibold uppercase tracking-wider mb-1.5" style="color: var(--text-muted);">
-            Commit Message
-          </label>
-          <input
-            type="text"
-            id="ghCommitMsgInput"
-            placeholder="Update air fryer recipes"
-            class="field-surface w-full rounded-xl px-3.5 py-3 text-sm"
-          />
+        <div style="min-width:0;">
+          <label for="ghCommitMsgInput" class="field-label">Commit Message</label>
+          <input type="text" id="ghCommitMsgInput" placeholder="Update air fryer recipes" class="field-surface" />
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <label
-            class="flex items-start gap-3 rounded-2xl border p-3.5 text-sm cursor-pointer select-none"
-            style="background-color: var(--bg-surface); border-color: var(--border-soft);"
-          >
-            <input
-              type="checkbox"
-              id="ghAutoPullInput"
-              class="mt-0.5 w-4 h-4 rounded cursor-pointer shrink-0"
-              style="accent-color: var(--accent);"
-            />
-            <span>
-              <span class="font-semibold block">Auto-pull on load</span>
-              <span class="text-xs" style="color: var(--text-muted);">Fetch latest JSON automatically on load/reload</span>
+        <div class="form-grid-2">
+          <label class="checkbox-card cursor-pointer select-none">
+            <input type="checkbox" id="ghAutoPullInput" />
+            <span style="min-width:0;">
+              <span class="wrap-copy" style="font-weight:600;display:block;">Auto-pull on load</span>
+              <span class="wrap-copy" style="font-size:12px;color:var(--text-muted);">Fetch latest JSON on page load</span>
             </span>
           </label>
 
-          <label
-            class="flex items-start gap-3 rounded-2xl border p-3.5 text-sm cursor-pointer select-none"
-            style="background-color: var(--bg-surface); border-color: var(--border-soft);"
-          >
-            <input
-              type="checkbox"
-              id="ghAutoPushInput"
-              class="mt-0.5 w-4 h-4 rounded cursor-pointer shrink-0"
-              style="accent-color: var(--accent);"
-            />
-            <span>
-              <span class="font-semibold block">Auto-push &amp; sync on save</span>
-              <span class="text-xs" style="color: var(--text-muted);">Push &amp; refresh after add, edit, delete, or clear</span>
+          <label class="checkbox-card cursor-pointer select-none">
+            <input type="checkbox" id="ghAutoPushInput" />
+            <span style="min-width:0;">
+              <span class="wrap-copy" style="font-weight:600;display:block;">Auto-push new recipes</span>
+              <span class="wrap-copy" style="font-size:12px;color:var(--text-muted);">Attempt push when adding new recipes</span>
             </span>
           </label>
         </div>
 
-        <div
-          class="rounded-2xl border px-4 py-3 text-xs flex flex-wrap items-center justify-between gap-2"
-          style="background-color: var(--bg-surface); border-color: var(--border-soft); color: var(--text-muted);"
-        >
+        <div class="meta-strip">
           <span>Tracked file SHA: <code id="ghShaDisplay" class="font-mono">none</code></span>
           <span id="ghLastSyncDisplay">Never synced</span>
         </div>
 
-        <div
-          id="ghFeedbackBox"
-          class="hidden rounded-2xl border px-4 py-3 text-sm font-medium"
-          style="background-color: var(--bg-elevated); border-color: var(--border-strong);"
-        ></div>
+        <div id="ghFeedbackBox" class="hidden feedback-box wrap-copy"></div>
 
-        <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t" style="border-color: var(--border-soft);">
-          <button
-            type="button"
-            id="saveGitHubConfigBtn"
-            class="btn-secondary-warm rounded-xl px-4 py-2.5 text-sm font-semibold cursor-pointer"
-          >
-            Save Settings
-          </button>
-
-          <div class="flex flex-wrap items-center gap-2.5">
-            <button
-              type="button"
-              id="pullFromGitHubBtn"
-              class="btn-secondary-warm rounded-xl px-4 py-2.5 text-sm font-semibold cursor-pointer"
-            >
-              Pull from GitHub
-            </button>
-            <button
-              type="button"
-              id="pushToGitHubBtn"
-              class="btn-primary-warm rounded-xl px-5 py-2.5 text-sm font-semibold cursor-pointer"
-            >
-              Push to GitHub
-            </button>
+        <div class="modal-footer-split">
+          <button type="button" id="saveGitHubConfigBtn" class="btn-secondary-warm cursor-pointer">Save Settings</button>
+          <div class="footer-btn-group">
+            <button type="button" id="pullFromGitHubBtn" class="btn-secondary-warm cursor-pointer">Pull from GitHub</button>
+            <button type="button" id="pushToGitHubBtn" class="btn-primary-warm cursor-pointer">Push to GitHub</button>
           </div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- ADD / EDIT RECIPE MODAL                                               -->
-  <!-- ===================================================================== -->
-  <div
-    id="recipeModal"
-    class="hidden fixed inset-0 z-50 modal-overlay flex items-end sm:items-center justify-center p-0 sm:p-5 overflow-y-auto"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="recipeModalTitle"
-  >
-    <div
-      class="border rounded-t-3xl sm:rounded-3xl w-full max-w-2xl max-h-[92vh] overflow-y-auto shadow-2xl my-auto"
-      style="background-color: var(--bg-page); border-color: var(--border-soft);"
-    >
-      <div
-        class="sticky top-0 z-10 border-b px-5 sm:px-7 py-4 flex items-center justify-between"
-        style="background-color: var(--bg-page); border-color: var(--border-soft);"
-      >
-        <div>
-          <h2 id="recipeModalTitle" class="font-editorial text-xl sm:text-2xl font-bold">Add Air Fryer Recipe</h2>
-          <p class="text-xs mt-0.5" style="color: var(--text-muted);">Temperature in °C, cooking time, shake/flip cue, ingredients, steps &amp; tweaks.</p>
+  <!-- Add / Edit Recipe Modal -->
+  <div id="recipeModal" class="hidden modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="recipeModalTitle">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div style="min-width:0;">
+          <h2 id="recipeModalTitle" class="font-editorial modal-title wrap-copy">Add Air Fryer Recipe</h2>
+          <p class="modal-subtitle wrap-copy">Any temperature unit, cooking time, shake/flip cue, ingredients, steps &amp; tweaks.</p>
         </div>
-        <button
-          type="button"
-          id="closeRecipeModalBtn"
-          class="btn-secondary-warm w-10 h-10 rounded-xl flex items-center justify-center cursor-pointer"
-          aria-label="Close recipe form"
-        >
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <button type="button" id="closeRecipeModalBtn" class="btn-secondary-warm close-icon-btn cursor-pointer" aria-label="Close recipe form">
+          <svg style="width:20px;height:20px;" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
           </svg>
         </button>
       </div>
 
-      <form id="recipeForm" class="p-5 sm:p-7 space-y-5" novalidate>
+      <form id="recipeForm" class="modal-body" novalidate>
         <input type="hidden" id="recipeIdInput" />
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label for="titleInput" class="block text-xs font-semibold uppercase tracking-wider mb-1.5" style="color: var(--text-muted);">
-              Recipe Title *
-            </label>
-            <input
-              type="text"
-              id="titleInput"
-              required
-              placeholder="e.g., Crispy Garlic Potato Wedges"
-              class="field-surface w-full rounded-xl px-3.5 py-3 text-sm"
-            />
+        <div class="form-grid-2">
+          <div style="min-width:0;">
+            <label for="titleInput" class="field-label">Recipe Title *</label>
+            <input type="text" id="titleInput" required placeholder="e.g., Crispy Garlic Potato Wedges" class="field-surface" />
           </div>
-
-          <div>
-            <label for="categoryInput" class="block text-xs font-semibold uppercase tracking-wider mb-1.5" style="color: var(--text-muted);">
-              Category
-            </label>
-            <select
-              id="categoryInput"
-              class="field-surface w-full rounded-xl px-3.5 py-3 text-sm cursor-pointer"
-            >
+          <div style="min-width:0;">
+            <label for="categoryInput" class="field-label">Category</label>
+            <select id="categoryInput" class="field-surface cursor-pointer">
               <option value="Quick Bites">Quick Bites</option>
               <option value="Snacks">Snacks</option>
               <option value="Mains">Mains</option>
@@ -713,361 +1470,169 @@
           </div>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label for="tempCInput" class="block text-xs font-semibold uppercase tracking-wider mb-1.5" style="color: var(--text-muted);">
-              Temperature (°C) *
-            </label>
-            <input
-              type="number"
-              id="tempCInput"
-              required
-              min="40"
-              max="260"
-              step="1"
-              placeholder="190"
-              class="field-surface w-full rounded-xl px-3.5 py-3 text-sm"
-            />
+        <div class="form-grid-2">
+          <div style="min-width:0;">
+            <label for="tempInput" class="field-label">Temperature *</label>
+            <input type="text" id="tempInput" required placeholder="e.g., 190°C or 400°F" class="field-surface" />
           </div>
-
-          <div>
-            <label for="minutesInput" class="block text-xs font-semibold uppercase tracking-wider mb-1.5" style="color: var(--text-muted);">
-              Time (Minutes) *
-            </label>
-            <input
-              type="number"
-              id="minutesInput"
-              required
-              min="1"
-              max="180"
-              step="1"
-              placeholder="15"
-              class="field-surface w-full rounded-xl px-3.5 py-3 text-sm"
-            />
+          <div style="min-width:0;">
+            <label for="minutesInput" class="field-label">Time (Minutes) *</label>
+            <input type="number" id="minutesInput" required min="1" max="180" step="1" placeholder="15" class="field-surface" />
           </div>
         </div>
 
-        <div>
-          <label for="shakeNoteInput" class="block text-xs font-semibold uppercase tracking-wider mb-1.5" style="color: var(--text-muted);">
-            Shake / Flip Note (optional)
-          </label>
-          <input
-            type="text"
-            id="shakeNoteInput"
-            placeholder="e.g., Shake basket at 8 min, flip pieces at 12 min"
-            class="field-surface w-full rounded-xl px-3.5 py-3 text-sm"
-          />
+        <div style="min-width:0;">
+          <label for="shakeNoteInput" class="field-label">Shake / Flip Note (optional)</label>
+          <input type="text" id="shakeNoteInput" placeholder="e.g., Shake basket halfway through" class="field-surface" />
         </div>
 
-        <div>
-          <label for="ingredientsInput" class="block text-xs font-semibold uppercase tracking-wider mb-1.5" style="color: var(--text-muted);">
-            Ingredients List (one per line) *
-          </label>
+        <div style="min-width:0;">
+          <label for="ingredientsInput" class="field-label">Ingredients List (one per line) *</label>
           <textarea
             id="ingredientsInput"
             rows="4"
             required
             placeholder="2 medium potatoes, cut into wedges&#10;1 tbsp oil or light spray&#10;1/2 tsp garlic powder &amp; salt"
-            class="field-surface w-full rounded-xl px-3.5 py-3 text-sm"
+            class="field-surface"
           ></textarea>
         </div>
 
-        <div>
-          <label for="stepsInput" class="block text-xs font-semibold uppercase tracking-wider mb-1.5" style="color: var(--text-muted);">
-            Steps (one per line) *
-          </label>
+        <div style="min-width:0;">
+          <label for="stepsInput" class="field-label">Steps (one per line) *</label>
           <textarea
             id="stepsInput"
             rows="4"
             required
             placeholder="Pat dry and toss with oil and seasoning.&#10;Spread in a single layer in the basket.&#10;Air fry until crisp."
-            class="field-surface w-full rounded-xl px-3.5 py-3 text-sm"
+            class="field-surface"
           ></textarea>
         </div>
 
-        <div>
-          <label for="notesInput" class="block text-xs font-semibold uppercase tracking-wider mb-1.5" style="color: var(--text-muted);">
-            Personal Tweak Notes (optional)
-          </label>
+        <div style="min-width:0;">
+          <label for="notesInput" class="field-label">Personal Tweak Notes (optional)</label>
           <textarea
             id="notesInput"
             rows="2"
-            placeholder="e.g., 190°C for 16 mins gave great crunch in my basket."
-            class="field-surface w-full rounded-xl px-3.5 py-3 text-sm"
+            placeholder="e.g., Extra 2 mins gave great crunch in my basket."
+            class="field-surface"
           ></textarea>
         </div>
 
-        <p
-          id="recipeFormError"
-          class="hidden text-sm font-medium text-red-700 dark:text-red-300 bg-red-500/10 border border-red-400/40 rounded-xl px-3.5 py-2.5"
-        ></p>
+        <p id="recipeFormError" class="hidden form-error-box wrap-copy"></p>
 
-        <div class="flex items-center justify-end gap-3 pt-2 border-t" style="border-color: var(--border-soft);">
-          <button
-            type="button"
-            id="cancelRecipeModalBtn"
-            class="btn-secondary-warm rounded-xl px-4 py-2.5 text-sm font-semibold cursor-pointer"
-          >
-            Cancel
-          </button>
-          <button
-            type="submit"
-            class="btn-primary-warm rounded-xl px-5 py-2.5 text-sm font-semibold cursor-pointer"
-          >
-            Save Recipe
-          </button>
+        <div class="modal-footer-end">
+          <button type="button" id="cancelRecipeModalBtn" class="btn-secondary-warm cursor-pointer">Cancel</button>
+          <button type="submit" class="btn-primary-warm cursor-pointer">Save Recipe</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- CALM COOK MODE MODAL (NO TIMER, WITH PREV / NEXT & EXIT)              -->
-  <!-- ===================================================================== -->
-  <div
-    id="cookModal"
-    class="hidden fixed inset-0 z-50 modal-overlay flex items-end sm:items-center justify-center p-0 sm:p-5 overflow-y-auto"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="cookTitle"
-  >
-    <div
-      class="border rounded-t-3xl sm:rounded-3xl w-full max-w-3xl max-h-[92vh] overflow-y-auto shadow-2xl my-auto"
-      style="background-color: var(--bg-page); border-color: var(--border-soft);"
-    >
-      <div
-        class="sticky top-0 z-10 border-b px-5 sm:px-7 py-4 flex items-center justify-between gap-2 flex-wrap"
-        style="background-color: var(--bg-page); border-color: var(--border-soft);"
-      >
-        <div class="flex items-center gap-2">
-          <span
-            class="inline-flex items-center rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wider"
-            style="background-color: var(--accent-soft); color: var(--accent);"
-          >
-            Cook Mode
-          </span>
-          <span
-            id="cookCategory"
-            class="rounded-full px-3 py-1 text-xs font-semibold"
-            style="background-color: var(--bg-elevated); color: var(--text-muted);"
-          ></span>
+  <!-- Cook Mode Modal (No Countdown Timer, Prev / Next & Exit) -->
+  <div id="cookModal" class="hidden modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="cookTitle">
+    <div class="modal-panel wide">
+      <div class="modal-header">
+        <div style="display:flex;align-items:center;gap:8px;min-width:0;flex-wrap:wrap;">
+          <span class="cook-pill">Cook Mode</span>
+          <span id="cookCategory" class="cook-cat-pill wrap-copy"></span>
         </div>
 
-        <div class="flex items-center gap-2">
-          <button
-            type="button"
-            id="cookEditBtn"
-            class="btn-secondary-warm rounded-xl px-3.5 py-2 text-xs sm:text-sm font-semibold cursor-pointer"
-          >
-            Edit
-          </button>
-          <button
-            type="button"
-            id="cookDeleteBtn"
-            class="rounded-xl px-3.5 py-2 text-xs sm:text-sm font-semibold text-red-600 dark:text-red-400 bg-red-500/10 hover:bg-red-500/20 border border-red-400/30 transition cursor-pointer"
-          >
-            Delete
-          </button>
-          <button
-            type="button"
-            id="cookExitBtn"
-            class="btn-secondary-warm rounded-xl px-3.5 py-2 text-xs sm:text-sm font-semibold cursor-pointer"
-          >
-            Exit
-          </button>
+        <div class="footer-btn-group">
+          <button type="button" id="cookEditBtn" class="btn-secondary-warm cursor-pointer">Edit</button>
+          <button type="button" id="cookDeleteBtn" class="btn-danger-ghost cursor-pointer">Delete</button>
+          <button type="button" id="cookExitBtn" class="btn-secondary-warm cursor-pointer">Exit</button>
         </div>
       </div>
 
-      <div class="p-5 sm:p-8 space-y-6">
-        <div class="space-y-3.5">
-          <h2 id="cookTitle" class="font-editorial text-2xl sm:text-3xl font-bold leading-snug"></h2>
-          <div class="flex flex-wrap items-center gap-2.5">
-            <span
-              id="cookTempBadge"
-              class="inline-flex items-center rounded-xl text-white px-4 py-2 text-base font-bold"
-              style="background-color: var(--accent);"
-            ></span>
-            <span
-              id="cookTimeBadge"
-              class="inline-flex items-center rounded-xl border px-4 py-2 text-base font-bold"
-              style="background-color: var(--bg-surface); border-color: var(--border-soft);"
-            ></span>
-            <span
-              id="cookShakeBadge"
-              class="hidden inline-flex items-center rounded-xl px-3.5 py-2 text-sm font-semibold"
-              style="background-color: var(--paprika-soft); color: var(--paprika);"
-            ></span>
+      <div class="modal-body" style="gap:24px;">
+        <div style="display:flex;flex-direction:column;gap:14px;min-width:0;">
+          <h2 id="cookTitle" class="font-editorial cook-title wrap-copy"></h2>
+          <div class="meta-badges">
+            <span id="cookTempBadge" class="cook-temp-badge wrap-copy"></span>
+            <span id="cookTimeBadge" class="cook-time-badge"></span>
+            <span id="cookShakeBadge" class="hidden cook-shake-badge wrap-copy"></span>
           </div>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
-          <div
-            class="md:col-span-5 rounded-2xl border p-5 space-y-3.5"
-            style="background-color: var(--bg-surface); border-color: var(--border-soft);"
-          >
-            <div class="flex items-center justify-between">
-              <h3 class="text-base font-bold">Ingredients</h3>
-              <span id="cookIngCount" class="text-xs font-medium" style="color: var(--text-muted);"></span>
+        <div class="cook-grid">
+          <div class="cook-card">
+            <div class="cook-card-head">
+              <h3 class="cook-card-title">Ingredients</h3>
+              <span id="cookIngCount" style="font-size:12px;font-weight:500;color:var(--text-muted);flex-shrink:0;"></span>
             </div>
-            <ul id="cookIngredients" class="space-y-3 text-base"></ul>
+            <ul id="cookIngredients" class="cook-ing-list"></ul>
           </div>
 
-          <div class="md:col-span-7 space-y-5">
-            <div
-              class="rounded-2xl border p-5 space-y-3.5"
-              style="background-color: var(--bg-surface); border-color: var(--border-soft);"
-            >
-              <h3 class="text-base font-bold">Steps</h3>
-              <ol id="cookSteps" class="space-y-4 text-base leading-relaxed"></ol>
+          <div class="cook-steps-col">
+            <div class="cook-card">
+              <div class="cook-card-head">
+                <h3 class="cook-card-title">Steps</h3>
+              </div>
+              <ol id="cookSteps" class="cook-steps-list"></ol>
             </div>
 
-            <div
-              id="cookNotesCard"
-              class="rounded-2xl border p-5 space-y-1.5"
-              style="background-color: var(--bg-elevated); border-color: var(--border-soft);"
-            >
-              <h3 class="text-xs font-bold uppercase tracking-wider" style="color: var(--accent);">
-                Personal Tweak Notes
-              </h3>
-              <p id="cookNotes" class="text-base leading-relaxed"></p>
+            <div id="cookNotesCard" class="cook-notes-card">
+              <div class="field-label" style="color:var(--accent);margin-bottom:6px;">Personal Tweak Notes</div>
+              <p id="cookNotes" class="wrap-copy" style="margin:0;font-size:15px;line-height:1.55;"></p>
             </div>
           </div>
         </div>
 
-        <div
-          class="pt-4 border-t flex items-center justify-between gap-3"
-          style="border-color: var(--border-soft);"
-        >
-          <button
-            type="button"
-            id="cookPrevBtn"
-            class="btn-secondary-warm rounded-xl px-4 py-2.5 text-sm font-semibold cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
-          >
-            &larr; Prev Recipe
-          </button>
-          <span id="cookPositionLabel" class="text-xs font-medium" style="color: var(--text-muted);"></span>
-          <button
-            type="button"
-            id="cookNextBtn"
-            class="btn-secondary-warm rounded-xl px-4 py-2.5 text-sm font-semibold cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
-          >
-            Next Recipe &rarr;
-          </button>
+        <div class="cook-nav-footer">
+          <button type="button" id="cookPrevBtn" class="btn-secondary-warm cursor-pointer">&larr; Prev Recipe</button>
+          <span id="cookPositionLabel" style="font-size:12px;font-weight:500;color:var(--text-muted);"></span>
+          <button type="button" id="cookNextBtn" class="btn-secondary-warm cursor-pointer">Next Recipe &rarr;</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- SINGLE DELETE CONFIRMATION MODAL                                      -->
-  <!-- ===================================================================== -->
-  <div
-    id="deleteModal"
-    class="hidden fixed inset-0 z-50 modal-overlay flex items-center justify-center p-4"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="deleteModalTitle"
-  >
-    <div
-      class="border rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4"
-      style="background-color: var(--bg-page); border-color: var(--border-soft);"
-    >
-      <h2 id="deleteModalTitle" class="font-editorial text-xl font-bold">Delete recipe?</h2>
-      <p id="deleteModalMessage" class="text-sm leading-relaxed" style="color: var(--text-muted);"></p>
-      <div class="flex items-center justify-end gap-3 pt-2">
-        <button
-          type="button"
-          id="deleteCancelBtn"
-          class="btn-secondary-warm rounded-xl px-4 py-2.5 text-sm font-semibold cursor-pointer"
-        >
-          Cancel
-        </button>
-        <button
-          type="button"
-          id="deleteConfirmBtn"
-          class="rounded-xl px-4 py-2.5 text-sm font-semibold bg-red-600 hover:bg-red-700 text-white transition cursor-pointer"
-        >
-          Delete
-        </button>
+  <!-- Single Delete Confirmation Modal -->
+  <div id="deleteModal" class="hidden modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle">
+    <div class="modal-panel narrow">
+      <div class="modal-body">
+        <h2 id="deleteModalTitle" class="font-editorial modal-title wrap-copy">Delete recipe?</h2>
+        <p id="deleteModalMessage" class="wrap-copy" style="margin:0;font-size:14px;line-height:1.5;color:var(--text-muted);"></p>
+        <div class="modal-footer-end">
+          <button type="button" id="deleteCancelBtn" class="btn-secondary-warm cursor-pointer">Cancel</button>
+          <button type="button" id="deleteConfirmBtn" class="btn-danger-solid cursor-pointer">Delete</button>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- MULTI-STEP CLEAR ALL MODAL (Step 2: Type CLEAR -> Step 3: Confirm Wipe) -->
-  <!-- ===================================================================== -->
-  <div
-    id="clearAllModal"
-    class="hidden fixed inset-0 z-50 modal-overlay flex items-center justify-center p-4"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="clearAllModalTitle"
-  >
-    <div
-      class="border rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4"
-      style="background-color: var(--bg-page); border-color: var(--border-soft);"
-    >
-      <div class="flex items-center gap-2">
-        <span class="rounded-full px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider bg-red-500/15 text-red-600 dark:text-red-400">
-          Step 2 of 3
-        </span>
-      </div>
-      <h2 id="clearAllModalTitle" class="font-editorial text-xl font-bold">Wipe all saved recipes?</h2>
-      <p class="text-sm leading-relaxed" style="color: var(--text-muted);">
-        This removes every recipe from your local cache (and from GitHub if Auto-push is enabled or you Push afterward). To continue, type <strong style="color: var(--text-main);">CLEAR</strong> below.
-      </p>
-
-      <div>
-        <label for="clearPhraseInput" class="block text-xs font-semibold uppercase tracking-wider mb-1.5" style="color: var(--text-muted);">
-          Type CLEAR to unlock final confirmation
-        </label>
-        <input
-          type="text"
-          id="clearPhraseInput"
-          autocomplete="off"
-          placeholder="CLEAR"
-          class="field-surface w-full rounded-xl px-3.5 py-3 text-sm font-semibold tracking-wider"
-        />
-      </div>
-
-      <div class="flex items-center justify-end gap-3 pt-2">
-        <button
-          type="button"
-          id="clearCancelBtn"
-          class="btn-secondary-warm rounded-xl px-4 py-2.5 text-sm font-semibold cursor-pointer"
-        >
-          Cancel
-        </button>
-        <button
-          type="button"
-          id="clearFinalWipeBtn"
-          disabled
-          class="rounded-xl px-4 py-2.5 text-sm font-semibold bg-red-600 hover:bg-red-700 text-white transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
-        >
-          Confirm Wipe
-        </button>
+  <!-- Multi-step Clear All Modal (Click Clear All -> Type CLEAR -> Confirm Wipe) -->
+  <div id="clearAllModal" class="hidden modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="clearAllModalTitle">
+    <div class="modal-panel narrow">
+      <div class="modal-body">
+        <div>
+          <span class="cook-pill" style="background-color:var(--danger-soft);color:var(--danger);">Step 2 of 3</span>
+        </div>
+        <h2 id="clearAllModalTitle" class="font-editorial modal-title wrap-copy">Wipe all saved recipes?</h2>
+        <p class="wrap-copy" style="margin:0;font-size:14px;line-height:1.5;color:var(--text-muted);">
+          This removes every recipe from your local cache (and from GitHub if Auto-push is enabled or you Push afterward). Type <strong style="color:var(--text-main);">CLEAR</strong> below to unlock final confirmation.
+        </p>
+        <div style="min-width:0;">
+          <label for="clearPhraseInput" class="field-label">Type CLEAR to unlock</label>
+          <input type="text" id="clearPhraseInput" autocomplete="off" placeholder="CLEAR" class="field-surface" style="font-weight:600;letter-spacing:0.08em;" />
+        </div>
+        <div class="modal-footer-end">
+          <button type="button" id="clearCancelBtn" class="btn-secondary-warm cursor-pointer">Cancel</button>
+          <button type="button" id="clearFinalWipeBtn" disabled class="btn-danger-solid cursor-pointer">Confirm Wipe</button>
+        </div>
       </div>
     </div>
   </div>
 
   <script>
-    /**
-     * tvv air fryer — Personal Air Fryer Recipe Book (°C)
-     * - Celsius-only (°C)
-     * - Zero starter recipes
-     * - Calm Cook Mode with Prev/Next stepping and NO timer
-     * - Zero footer text
-     * - Light / Dark / Auto theme toggle
-     * - Multi-step CLEAR confirmation wipe
-     * - GitHub Contents API read/write with token-free public auto-pull, Refresh button, and post-mutation sync
-     */
     (function () {
       'use strict';
 
-      const RECIPES_CACHE_KEY = 'tvv_air_fryer_recipes_cache_v1';
-      const THEME_STORAGE_KEY = 'tvv_air_fryer_theme_v1';
-      const GH_CONFIG_KEY = 'tvv_air_fryer_github_config_v1';
+      const RECIPES_CACHE_KEY = 'air_fryer_tvv_recipes_v2';
+      const THEME_STORAGE_KEY = 'air_fryer_tvv_theme_v2';
+      const GH_CONFIG_KEY = 'air_fryer_tvv_gh_v2';
       const CATEGORIES = ['All', 'Quick Bites', 'Snacks', 'Mains', 'Sides', 'Desserts'];
+      const LOGO_CANDIDATES = ['./logo.png', './logo.svg', 'logo.png', 'logo.svg'];
 
       const DEFAULT_GH_CONFIG = {
         owner: 'taaavi1',
@@ -1077,7 +1642,7 @@
         token: '',
         commitMessage: 'Update air fryer recipes',
         autoPullOnLoad: true,
-        autoPushOnSave: false,
+        autoPushOnSave: true,
         sha: '',
         lastSyncAt: ''
       };
@@ -1089,11 +1654,13 @@
       let activeCookId = null;
       let pendingDeleteId = null;
       let isSyncing = false;
-
       let ghConfig = { ...DEFAULT_GH_CONFIG };
       const autoDarkMedia = window.matchMedia('(prefers-color-scheme: dark)');
 
       const dom = {
+        brandLogoImg: document.getElementById('brandLogoImg'),
+        brandLogoFallbackSvg: document.getElementById('brandLogoFallbackSvg'),
+        appFavicon: document.getElementById('appFavicon'),
         syncStatusBadge: document.getElementById('syncStatusBadge'),
         syncStatusDot: document.getElementById('syncStatusDot'),
         syncStatusText: document.getElementById('syncStatusText'),
@@ -1150,7 +1717,7 @@
         recipeIdInput: document.getElementById('recipeIdInput'),
         titleInput: document.getElementById('titleInput'),
         categoryInput: document.getElementById('categoryInput'),
-        tempCInput: document.getElementById('tempCInput'),
+        tempInput: document.getElementById('tempInput'),
         minutesInput: document.getElementById('minutesInput'),
         shakeNoteInput: document.getElementById('shakeNoteInput'),
         ingredientsInput: document.getElementById('ingredientsInput'),
@@ -1197,15 +1764,17 @@
       }
 
       function showToast(msg) {
-        dom.toastMessage.textContent = msg;
+        if (!dom.toastMessage || !dom.toastBanner) return;
+        dom.toastMessage.textContent = String(msg || '');
         dom.toastBanner.classList.remove('hidden');
       }
 
       function hideToast() {
-        dom.toastBanner.classList.add('hidden');
+        if (dom.toastBanner) dom.toastBanner.classList.add('hidden');
       }
 
       function setSyncStatus(label, tone = 'neutral') {
+        if (!dom.syncStatusText || !dom.syncStatusDot || !dom.syncStatusBadge) return;
         dom.syncStatusText.textContent = label;
         if (tone === 'ok') {
           dom.syncStatusDot.style.backgroundColor = 'var(--ok)';
@@ -1223,13 +1792,62 @@
       }
 
       function setRefreshingState(active) {
-        dom.refreshBtn.disabled = active;
-        dom.emptyRefreshBtn.disabled = active;
-        dom.refreshBtnText.textContent = active ? 'Refreshing...' : 'Refresh';
-        dom.refreshIcon.classList.toggle('spin-refresh', active);
+        if (dom.refreshBtn) dom.refreshBtn.disabled = active;
+        if (dom.emptyRefreshBtn) dom.emptyRefreshBtn.disabled = active;
+        if (dom.refreshBtnText) dom.refreshBtnText.textContent = active ? 'Refreshing...' : 'Refresh';
+        if (dom.refreshIcon) dom.refreshIcon.classList.toggle('spin-refresh', active);
       }
 
-      // Theme switching (Light / Dark / Auto)
+      // Loads repo logo (logo.png / logo.svg) for header & browser tab favicon with SVG fallback
+      function initBrandLogoAndFavicon() {
+        let idx = 0;
+
+        function setFavicon(href, mimeType) {
+          if (!dom.appFavicon) return;
+          if (mimeType) {
+            dom.appFavicon.setAttribute('type', mimeType);
+          } else {
+            dom.appFavicon.removeAttribute('type');
+          }
+          dom.appFavicon.setAttribute('href', href);
+        }
+
+        function showInlineFallback() {
+          if (dom.brandLogoImg) dom.brandLogoImg.classList.add('hidden');
+          if (dom.brandLogoFallbackSvg) dom.brandLogoFallbackSvg.classList.remove('hidden');
+          if (dom.brandLogoFallbackSvg) {
+            try {
+              const svgStr = new XMLSerializer().serializeToString(dom.brandLogoFallbackSvg);
+              setFavicon(`data:image/svg+xml;charset=utf-8,${encodeURIComponent(svgStr)}`, 'image/svg+xml');
+            } catch (_) {}
+          }
+        }
+
+        if (!dom.brandLogoImg) {
+          showInlineFallback();
+          return;
+        }
+
+        function tryNext() {
+          if (idx >= LOGO_CANDIDATES.length) {
+            showInlineFallback();
+            return;
+          }
+          dom.brandLogoImg.src = LOGO_CANDIDATES[idx++];
+        }
+
+        dom.brandLogoImg.addEventListener('load', () => {
+          dom.brandLogoImg.classList.remove('hidden');
+          if (dom.brandLogoFallbackSvg) dom.brandLogoFallbackSvg.classList.add('hidden');
+          const src = dom.brandLogoImg.getAttribute('src') || '';
+          const mime = src.endsWith('.svg') ? 'image/svg+xml' : 'image/png';
+          setFavicon(src, mime);
+        });
+
+        dom.brandLogoImg.addEventListener('error', tryNext);
+        tryNext();
+      }
+
       function applyTheme() {
         const useDark = themeMode === 'dark' || (themeMode === 'auto' && autoDarkMedia.matches);
         document.documentElement.classList.toggle('dark', useDark);
@@ -1241,6 +1859,7 @@
         ];
 
         items.forEach(({ mode, btn }) => {
+          if (!btn) return;
           const active = themeMode === mode;
           btn.style.backgroundColor = active ? 'var(--accent)' : 'transparent';
           btn.style.color = active ? '#FFFFFF' : 'var(--text-muted)';
@@ -1252,22 +1871,28 @@
         themeMode = mode;
         try {
           localStorage.setItem(THEME_STORAGE_KEY, mode);
-        } catch (err) {
-          console.warn('Theme storage write failed:', err);
-        }
+        } catch (_) {}
         applyTheme();
       }
 
-      // Recipe normalization (Celsius-only)
+      function formatTemperatureDisplay(rawTemp) {
+        const cleaned = String(rawTemp ?? '').trim();
+        return cleaned || '190°C';
+      }
+
       function normalizeRecipe(raw, fallbackId) {
         if (!raw || typeof raw !== 'object') return null;
         const title = typeof raw.title === 'string' ? raw.title.trim() : '';
         if (!title) return null;
 
-        const tempNum = Number(raw.tempC);
-        const tempC = Number.isFinite(tempNum)
-          ? Math.min(260, Math.max(40, Math.round(tempNum)))
-          : 190;
+        let temperature = '190°C';
+        if (raw.temperature !== undefined && raw.temperature !== null && String(raw.temperature).trim() !== '') {
+          temperature = formatTemperatureDisplay(raw.temperature);
+        } else if (raw.temp !== undefined && raw.temp !== null && String(raw.temp).trim() !== '') {
+          temperature = formatTemperatureDisplay(raw.temp);
+        } else if (raw.tempC !== undefined && raw.tempC !== null && String(raw.tempC).trim() !== '') {
+          temperature = formatTemperatureDisplay(`${raw.tempC}°C`);
+        }
 
         const minNum = Number(raw.minutes);
         const minutes = Number.isFinite(minNum) && minNum >= 1
@@ -1296,7 +1921,7 @@
           id: typeof raw.id === 'string' && raw.id.trim() ? raw.id.trim() : fallbackId,
           title,
           category,
-          tempC,
+          temperature,
           minutes,
           shakeNote,
           ingredients: ingredients.length ? ingredients : ['Ingredients not listed'],
@@ -1309,7 +1934,7 @@
         try {
           localStorage.setItem(RECIPES_CACHE_KEY, JSON.stringify(recipes));
         } catch (err) {
-          console.error('Local cache write error:', err);
+          console.error('Cache write error:', err);
         }
       }
 
@@ -1319,9 +1944,7 @@
           if (savedTheme === 'light' || savedTheme === 'dark' || savedTheme === 'auto') {
             themeMode = savedTheme;
           }
-        } catch (err) {
-          console.warn('Theme read error:', err);
-        }
+        } catch (_) {}
 
         try {
           const rawGh = localStorage.getItem(GH_CONFIG_KEY);
@@ -1332,19 +1955,16 @@
               ...(parsedGh && typeof parsedGh === 'object' ? parsedGh : {})
             };
           }
-        } catch (err) {
-          console.warn('GitHub config read error:', err);
+        } catch (_) {
           ghConfig = { ...DEFAULT_GH_CONFIG };
         }
 
-        if (ghConfig.owner === 'tt') {
-          ghConfig.owner = 'taaavi1';
-        }
         if (!ghConfig.owner) ghConfig.owner = 'taaavi1';
         if (!ghConfig.repo) ghConfig.repo = 'air_fryer';
         if (!ghConfig.path) ghConfig.path = 'recipes.json';
         if (!ghConfig.branch) ghConfig.branch = 'main';
         if (typeof ghConfig.autoPullOnLoad !== 'boolean') ghConfig.autoPullOnLoad = true;
+        if (typeof ghConfig.autoPushOnSave !== 'boolean') ghConfig.autoPushOnSave = true;
 
         try {
           const rawRecipes = localStorage.getItem(RECIPES_CACHE_KEY);
@@ -1356,8 +1976,7 @@
                 .filter(Boolean);
             }
           }
-        } catch (err) {
-          console.warn('Local recipe cache read error:', err);
+        } catch (_) {
           recipes = [];
         }
       }
@@ -1365,13 +1984,9 @@
       function saveGhConfig() {
         try {
           localStorage.setItem(GH_CONFIG_KEY, JSON.stringify(ghConfig));
-        } catch (err) {
-          console.error('GitHub config write error:', err);
-          showToast('Could not save GitHub settings to local storage.');
-        }
+        } catch (_) {}
       }
 
-      // UTF-8 Base64 helpers
       function utf8ToBase64(str) {
         const bytes = new TextEncoder().encode(str);
         let binary = '';
@@ -1388,53 +2003,56 @@
         for (let i = 0; i < binary.length; i += 1) {
           bytes[i] = binary.charCodeAt(i);
         }
-        return new TextDecoder('utf-8').decode(bytes);
+        return new TextDecoder().decode(bytes);
       }
 
-      // GitHub Contents API helpers
       function readFormIntoGhConfig() {
-        ghConfig.owner = dom.ghOwnerInput.value.trim() || 'taaavi1';
-        ghConfig.repo = dom.ghRepoInput.value.trim() || 'air_fryer';
-        ghConfig.path = (dom.ghPathInput.value.trim() || 'recipes.json').replace(/^\/+/, '');
-        ghConfig.branch = dom.ghBranchInput.value.trim() || 'main';
-        ghConfig.token = dom.ghTokenInput.value.trim();
-        ghConfig.commitMessage = dom.ghCommitMsgInput.value.trim() || 'Update air fryer recipes';
-        ghConfig.autoPullOnLoad = dom.ghAutoPullInput.checked;
-        ghConfig.autoPushOnSave = dom.ghAutoPushInput.checked;
+        ghConfig.owner = (dom.ghOwnerInput ? dom.ghOwnerInput.value.trim() : '') || 'taaavi1';
+        ghConfig.repo = (dom.ghRepoInput ? dom.ghRepoInput.value.trim() : '') || 'air_fryer';
+        ghConfig.path = ((dom.ghPathInput ? dom.ghPathInput.value.trim() : '') || 'recipes.json').replace(/^\/+/, '');
+        ghConfig.branch = (dom.ghBranchInput ? dom.ghBranchInput.value.trim() : '') || 'main';
+        ghConfig.token = dom.ghTokenInput ? dom.ghTokenInput.value.trim() : '';
+        ghConfig.commitMessage = (dom.ghCommitMsgInput ? dom.ghCommitMsgInput.value.trim() : '') || 'Update air fryer recipes';
+        ghConfig.autoPullOnLoad = dom.ghAutoPullInput ? Boolean(dom.ghAutoPullInput.checked) : true;
+        ghConfig.autoPushOnSave = dom.ghAutoPushInput ? Boolean(dom.ghAutoPushInput.checked) : true;
       }
 
       function populateGhModalInputs() {
-        dom.ghOwnerInput.value = ghConfig.owner;
-        dom.ghRepoInput.value = ghConfig.repo;
-        dom.ghPathInput.value = ghConfig.path || 'recipes.json';
-        dom.ghBranchInput.value = ghConfig.branch || 'main';
-        dom.ghTokenInput.value = ghConfig.token;
-        dom.ghCommitMsgInput.value = ghConfig.commitMessage || 'Update air fryer recipes';
-        dom.ghAutoPullInput.checked = Boolean(ghConfig.autoPullOnLoad);
-        dom.ghAutoPushInput.checked = Boolean(ghConfig.autoPushOnSave);
-        dom.ghShaDisplay.textContent = ghConfig.sha ? ghConfig.sha.slice(0, 12) : 'none';
-        dom.ghLastSyncDisplay.textContent = ghConfig.lastSyncAt
-          ? `Last synced: ${ghConfig.lastSyncAt}`
-          : 'Never synced';
+        if (dom.ghOwnerInput) dom.ghOwnerInput.value = ghConfig.owner;
+        if (dom.ghRepoInput) dom.ghRepoInput.value = ghConfig.repo;
+        if (dom.ghPathInput) dom.ghPathInput.value = ghConfig.path || 'recipes.json';
+        if (dom.ghBranchInput) dom.ghBranchInput.value = ghConfig.branch || 'main';
+        if (dom.ghTokenInput) dom.ghTokenInput.value = ghConfig.token;
+        if (dom.ghCommitMsgInput) dom.ghCommitMsgInput.value = ghConfig.commitMessage || 'Update air fryer recipes';
+        if (dom.ghAutoPullInput) dom.ghAutoPullInput.checked = Boolean(ghConfig.autoPullOnLoad);
+        if (dom.ghAutoPushInput) dom.ghAutoPushInput.checked = Boolean(ghConfig.autoPushOnSave);
+        if (dom.ghShaDisplay) dom.ghShaDisplay.textContent = ghConfig.sha ? ghConfig.sha.slice(0, 12) : 'none';
+        if (dom.ghLastSyncDisplay) {
+          dom.ghLastSyncDisplay.textContent = ghConfig.lastSyncAt
+            ? `Last synced: ${ghConfig.lastSyncAt}`
+            : 'Never synced';
+        }
       }
 
       function setGhFeedback(message, isError = false) {
+        if (!dom.ghFeedbackBox) return;
         dom.ghFeedbackBox.textContent = message;
         dom.ghFeedbackBox.classList.remove('hidden');
         dom.ghFeedbackBox.style.color = isError ? 'var(--paprika)' : 'var(--text-main)';
       }
 
       function clearGhFeedback() {
+        if (!dom.ghFeedbackBox) return;
         dom.ghFeedbackBox.textContent = '';
         dom.ghFeedbackBox.classList.add('hidden');
       }
 
       function validateGhConfig({ requireToken = false } = {}) {
         if (!ghConfig.owner || !ghConfig.repo || !ghConfig.path) {
-          return 'Please enter GitHub Owner/Username, Repository Name, and File Path.';
+          return 'Please enter GitHub Owner, Repository, and File Path.';
         }
         if (requireToken && !ghConfig.token) {
-          return 'Please enter a GitHub Personal Access Token with Contents read/write permission to push.';
+          return 'Please enter a GitHub Personal Access Token to push changes.';
         }
         return '';
       }
@@ -1462,6 +2080,7 @@
       }
 
       async function pullRecipesFromGitHub({ silent = false } = {}) {
+        if (typeof fetch !== 'function') return false;
         const validationError = validateGhConfig({ requireToken: false });
         if (validationError) {
           if (!silent) {
@@ -1482,7 +2101,7 @@
           const url = `${buildContentsUrl()}?ref=${branchParam}&_t=${Date.now()}`;
           const res = await fetch(url, {
             method: 'GET',
-            headers: buildGhHeaders(false),
+            headers: buildGhHeaders(Boolean(ghConfig.token)),
             cache: 'no-store'
           });
 
@@ -1492,7 +2111,7 @@
             saveGhConfig();
             populateGhModalInputs();
             setSyncStatus('File Not Yet on GitHub', 'neutral');
-            const msg = `"${ghConfig.path}" not found on ${ghConfig.branch}. Add recipes and Push to GitHub to create it.`;
+            const msg = `"${ghConfig.path}" not found on ${ghConfig.branch}. Add a recipe to push it.`;
             if (!silent) {
               setGhFeedback(msg, false);
               showToast(msg);
@@ -1505,9 +2124,7 @@
             try {
               const errJson = await res.json();
               if (errJson && errJson.message) apiMessage = errJson.message;
-            } catch (_) {
-              // Ignore non-JSON error body
-            }
+            } catch (_) {}
             throw new Error(apiMessage);
           }
 
@@ -1537,16 +2154,16 @@
           renderAll();
 
           setSyncStatus('Synced with GitHub', 'ok');
-          const successMsg = `Pulled ${recipes.length} recipe${recipes.length === 1 ? '' : 's'} from ${ghConfig.owner}/${ghConfig.repo}/${ghConfig.path}.`;
+          const msg = `Pulled ${recipes.length} recipe${recipes.length === 1 ? '' : 's'} from ${ghConfig.owner}/${ghConfig.repo}/${ghConfig.path}.`;
           if (!silent) {
-            setGhFeedback(successMsg, false);
-            showToast(successMsg);
+            setGhFeedback(msg, false);
+            showToast(msg);
           }
           return true;
         } catch (err) {
-          console.error('GitHub pull error:', err);
+          console.error('Pull error:', err);
           setSyncStatus('Sync Error (Cached)', 'error');
-          const errMsg = `Pull failed: ${err.message || 'Check repo, path, and network.'}`;
+          const errMsg = `Pull failed: ${err && err.message ? err.message : 'Check repo or path.'}`;
           if (!silent) {
             setGhFeedback(errMsg, true);
             showToast(errMsg);
@@ -1559,6 +2176,7 @@
       }
 
       async function pushRecipesToGitHub({ silent = false } = {}) {
+        if (typeof fetch !== 'function') return false;
         const validationError = validateGhConfig({ requireToken: true });
         if (validationError) {
           if (!silent) {
@@ -1590,20 +2208,16 @@
                   ghConfig.sha = existingFile.sha;
                 }
               }
-            } catch (_) {
-              // Proceed without sha if file does not exist yet
-            }
+            } catch (_) {}
           }
 
           const payloadObj = {
             updatedAt: new Date().toISOString(),
-            unit: 'C',
             recipes
           };
-          const jsonString = JSON.stringify(payloadObj, null, 2);
           const body = {
             message: ghConfig.commitMessage || 'Update air fryer recipes',
-            content: utf8ToBase64(jsonString),
+            content: utf8ToBase64(JSON.stringify(payloadObj, null, 2)),
             branch: ghConfig.branch || 'main'
           };
           if (ghConfig.sha) {
@@ -1624,9 +2238,7 @@
             try {
               const errJson = await putRes.json();
               if (errJson && errJson.message) errMsg = errJson.message;
-            } catch (_) {
-              // Ignore parse error
-            }
+            } catch (_) {}
             if (putRes.status === 409) {
               ghConfig.sha = '';
               saveGhConfig();
@@ -1651,9 +2263,9 @@
           }
           return true;
         } catch (err) {
-          console.error('GitHub push error:', err);
+          console.error('Push error:', err);
           setSyncStatus('Push Error (Cached)', 'error');
-          const msg = `Push failed: ${err.message || 'Check token permissions & repo.'}`;
+          const msg = `Push failed: ${err && err.message ? err.message : 'Check token permissions.'}`;
           if (!silent) {
             setGhFeedback(msg, true);
             showToast(msg);
@@ -1664,12 +2276,20 @@
         }
       }
 
-      async function persistRecipesAfterMutation(toastText) {
+      async function persistRecipesAfterMutation(toastText, { attemptAutoPush = false } = {}) {
         writeLocalCache();
         renderAll();
         if (toastText) showToast(toastText);
 
-        if (ghConfig.autoPushOnSave && ghConfig.owner && ghConfig.repo && ghConfig.token) {
+        const shouldPush =
+          attemptAutoPush || (ghConfig.autoPushOnSave && ghConfig.owner && ghConfig.repo && ghConfig.token);
+
+        if (shouldPush) {
+          if (!ghConfig.token) {
+            setSyncStatus('Token Needed to Push', 'neutral');
+            showToast(`${toastText || 'Saved locally.'} Add a token in GitHub Sync to auto-push.`);
+            return;
+          }
           const pushed = await pushRecipesToGitHub({ silent: false });
           if (pushed) {
             await pullRecipesFromGitHub({ silent: true });
@@ -1681,7 +2301,6 @@
         }
       }
 
-      // Filtering & rendering
       function getVisibleRecipes() {
         const q = searchQuery.trim().toLowerCase();
         return recipes.filter((r) => {
@@ -1692,7 +2311,7 @@
           const hay = [
             r.title,
             r.category,
-            `${r.tempC}°c`,
+            r.temperature,
             `${r.minutes} min`,
             r.shakeNote,
             r.notes,
@@ -1707,6 +2326,7 @@
       }
 
       function renderCategoryPills() {
+        if (!dom.categoryPills) return;
         dom.categoryPills.innerHTML = '';
 
         CATEGORIES.forEach((cat) => {
@@ -1720,18 +2340,7 @@
           btn.type = 'button';
           btn.setAttribute('role', 'tab');
           btn.setAttribute('aria-selected', String(isSelected));
-          btn.className = 'shrink-0 rounded-full px-4 py-2 text-xs sm:text-sm font-semibold border transition cursor-pointer';
-
-          if (isSelected) {
-            btn.style.backgroundColor = 'var(--accent)';
-            btn.style.color = '#FFFFFF';
-            btn.style.borderColor = 'var(--accent)';
-          } else {
-            btn.style.backgroundColor = 'var(--bg-surface)';
-            btn.style.color = 'var(--text-main)';
-            btn.style.borderColor = 'var(--border-soft)';
-          }
-
+          btn.className = `pill-btn cursor-pointer${isSelected ? ' is-active' : ''}`;
           btn.textContent = `${cat} (${count})`;
           btn.addEventListener('click', () => {
             activeCategory = cat;
@@ -1743,6 +2352,7 @@
       }
 
       function renderRecipeCards() {
+        if (!dom.recipeGrid || !dom.recipeCountText || !dom.emptyState) return;
         const visible = getVisibleRecipes();
         dom.recipeGrid.innerHTML = '';
 
@@ -1750,9 +2360,10 @@
           dom.recipeCountText.textContent = '0 recipes saved';
           dom.recipeGrid.classList.add('hidden');
           dom.emptyState.classList.remove('hidden');
-          dom.emptyTitle.textContent = 'Your air fryer book is empty';
-          dom.emptyDesc.textContent =
-            'Tap Add Recipe to log your first recipe in °C, or tap Refresh to pull recipes.json from GitHub.';
+          if (dom.emptyTitle) dom.emptyTitle.textContent = 'Your air fryer book is empty';
+          if (dom.emptyDesc) {
+            dom.emptyDesc.textContent = 'Tap Add Recipe to create your first recipe, or tap Refresh to pull from GitHub.';
+          }
           return;
         }
 
@@ -1760,9 +2371,10 @@
           dom.recipeCountText.textContent = '0 matching recipes';
           dom.recipeGrid.classList.add('hidden');
           dom.emptyState.classList.remove('hidden');
-          dom.emptyTitle.textContent = 'No recipes match that filter';
-          dom.emptyDesc.textContent =
-            'Try clearing your search box or selecting the All category.';
+          if (dom.emptyTitle) dom.emptyTitle.textContent = 'No recipes match that filter';
+          if (dom.emptyDesc) {
+            dom.emptyDesc.textContent = 'Try clearing your search or selecting All.';
+          }
           return;
         }
 
@@ -1773,75 +2385,45 @@
 
         visible.forEach((recipe) => {
           const card = document.createElement('article');
-          card.className = 'recipe-card rounded-3xl p-5 sm:p-6 flex flex-col justify-between gap-5';
+          card.className = 'recipe-card';
 
           const previewIngs = recipe.ingredients.slice(0, 3);
           const extraIngs = Math.max(0, recipe.ingredients.length - 3);
 
           card.innerHTML = `
-            <div class="space-y-3.5">
-              <div class="flex items-center justify-between gap-2">
-                <span
-                  class="inline-block rounded-full px-3 py-1 text-xs font-semibold"
-                  style="background-color: var(--bg-elevated); color: var(--text-muted);"
-                >
-                  ${escapeHtml(recipe.category)}
-                </span>
-                <div class="flex items-center gap-1">
-                  <button
-                    type="button"
-                    class="card-edit-btn rounded-lg px-2.5 py-1.5 text-xs font-semibold transition cursor-pointer hover:opacity-80"
-                    style="color: var(--text-muted);"
-                  >
-                    Edit
-                  </button>
-                  <button
-                    type="button"
-                    class="card-delete-btn rounded-lg px-2.5 py-1.5 text-xs font-semibold text-red-600 dark:text-red-400 hover:bg-red-500/10 transition cursor-pointer"
-                  >
-                    Delete
-                  </button>
+            <div style="display:flex;flex-direction:column;gap:14px;min-width:0;">
+              <div class="card-top">
+                <span class="cat-tag wrap-copy">${escapeHtml(recipe.category)}</span>
+                <div class="card-actions">
+                  <button type="button" class="card-mini-btn cursor-pointer">Edit</button>
+                  <button type="button" class="card-mini-btn danger cursor-pointer">Delete</button>
                 </div>
               </div>
 
-              <h2 class="font-editorial text-xl font-bold leading-snug">
-                ${escapeHtml(recipe.title)}
-              </h2>
+              <h2 class="font-editorial card-title wrap-copy">${escapeHtml(recipe.title)}</h2>
 
-              <div class="flex flex-wrap items-center gap-2 text-xs font-bold">
-                <span
-                  class="rounded-xl px-3 py-1.5"
-                  style="background-color: var(--accent-soft); color: var(--accent);"
-                >
-                  ${recipe.tempC}°C
-                </span>
-                <span
-                  class="rounded-xl px-3 py-1.5"
-                  style="background-color: var(--bg-elevated);"
-                >
-                  ${recipe.minutes} min
-                </span>
+              <div class="meta-badges">
+                <span class="temp-pill wrap-copy">${escapeHtml(recipe.temperature)}</span>
+                <span class="time-pill">${recipe.minutes} min</span>
                 ${
                   recipe.shakeNote
-                    ? `<span class="rounded-xl px-2.5 py-1.5 font-semibold line-clamp-1" style="background-color: var(--paprika-soft); color: var(--paprika);">${escapeHtml(recipe.shakeNote)}</span>`
+                    ? `<span class="shake-pill wrap-copy">${escapeHtml(recipe.shakeNote)}</span>`
                     : ''
                 }
               </div>
 
-              <div class="pt-0.5">
-                <p class="text-xs font-semibold uppercase tracking-wider mb-1.5" style="color: var(--text-muted);">
-                  Ingredients
-                </p>
-                <ul class="text-sm space-y-1.5">
+              <div style="min-width:0;">
+                <p class="section-eyebrow">Ingredients</p>
+                <ul class="ing-preview-list">
                   ${previewIngs
                     .map(
                       (ing) =>
-                        `<li class="flex items-start gap-2"><span class="font-bold" style="color: var(--accent);">&bull;</span><span class="line-clamp-1">${escapeHtml(ing)}</span></li>`
+                        `<li class="ing-preview-item"><span class="ing-bullet">&bull;</span><span class="wrap-copy" style="min-width:0;">${escapeHtml(ing)}</span></li>`
                     )
                     .join('')}
                   ${
                     extraIngs > 0
-                      ? `<li class="text-xs font-medium pl-3.5" style="color: var(--text-muted);">+ ${extraIngs} more</li>`
+                      ? `<li style="font-size:12px;font-weight:500;padding-left:14px;color:var(--text-muted);">+ ${extraIngs} more</li>`
                       : ''
                   }
                 </ul>
@@ -1849,25 +2431,22 @@
 
               ${
                 recipe.notes
-                  ? `<div class="rounded-2xl border px-3.5 py-2.5" style="background-color: var(--bg-elevated); border-color: var(--border-soft);">
-                       <p class="text-xs line-clamp-2" style="color: var(--text-muted);"><strong style="color: var(--text-main);">Tweak:</strong> ${escapeHtml(recipe.notes)}</p>
-                     </div>`
+                  ? `<div class="tweak-box"><p class="wrap-copy" style="margin:0;"><strong>Tweak:</strong> ${escapeHtml(recipe.notes)}</p></div>`
                   : ''
               }
             </div>
 
-            <button
-              type="button"
-              class="card-cook-btn btn-secondary-warm w-full rounded-xl py-2.5 px-4 text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer"
-            >
+            <button type="button" class="btn-secondary-warm cook-cta-btn cursor-pointer">
               <span>Cook Mode</span>
-              <span style="color: var(--accent);">&rarr;</span>
+              <span style="color:var(--accent);">&rarr;</span>
             </button>
           `;
 
-          card.querySelector('.card-edit-btn').addEventListener('click', () => openRecipeForm(recipe.id));
-          card.querySelector('.card-delete-btn').addEventListener('click', () => openDeleteModal(recipe.id));
-          card.querySelector('.card-cook-btn').addEventListener('click', () => openCookMode(recipe.id));
+          const miniBtns = card.querySelectorAll('.card-mini-btn');
+          if (miniBtns[0]) miniBtns[0].addEventListener('click', () => openRecipeForm(recipe.id));
+          if (miniBtns[1]) miniBtns[1].addEventListener('click', () => openDeleteModal(recipe.id));
+          const cookBtn = card.querySelector('.cook-cta-btn');
+          if (cookBtn) cookBtn.addEventListener('click', () => openCookMode(recipe.id));
 
           dom.recipeGrid.appendChild(card);
         });
@@ -1878,7 +2457,6 @@
         renderRecipeCards();
       }
 
-      // Add / Edit Recipe Modal
       function parseLines(text) {
         return String(text || '')
           .split(/\r?\n/)
@@ -1887,82 +2465,86 @@
       }
 
       function showFormError(message) {
+        if (!dom.recipeFormError) return;
         dom.recipeFormError.textContent = message;
         dom.recipeFormError.classList.remove('hidden');
       }
 
       function openRecipeForm(recipeId = null) {
+        if (!dom.recipeForm || !dom.recipeModal) return;
         dom.recipeForm.reset();
-        dom.recipeFormError.classList.add('hidden');
-        dom.recipeFormError.textContent = '';
+        if (dom.recipeFormError) {
+          dom.recipeFormError.classList.add('hidden');
+          dom.recipeFormError.textContent = '';
+        }
 
         if (recipeId) {
           const found = recipes.find((r) => r.id === recipeId);
           if (!found) return;
 
-          dom.recipeModalTitle.textContent = 'Edit Air Fryer Recipe';
-          dom.recipeIdInput.value = found.id;
-          dom.titleInput.value = found.title;
-          dom.categoryInput.value = found.category;
-          dom.tempCInput.value = String(found.tempC);
-          dom.minutesInput.value = String(found.minutes);
-          dom.shakeNoteInput.value = found.shakeNote || '';
-          dom.ingredientsInput.value = found.ingredients.join('\n');
-          dom.stepsInput.value = found.steps.join('\n');
-          dom.notesInput.value = found.notes || '';
+          if (dom.recipeModalTitle) dom.recipeModalTitle.textContent = 'Edit Air Fryer Recipe';
+          if (dom.recipeIdInput) dom.recipeIdInput.value = found.id;
+          if (dom.titleInput) dom.titleInput.value = found.title;
+          if (dom.categoryInput) dom.categoryInput.value = found.category;
+          if (dom.tempInput) dom.tempInput.value = String(found.temperature || '');
+          if (dom.minutesInput) dom.minutesInput.value = String(found.minutes);
+          if (dom.shakeNoteInput) dom.shakeNoteInput.value = found.shakeNote || '';
+          if (dom.ingredientsInput) dom.ingredientsInput.value = found.ingredients.join('\n');
+          if (dom.stepsInput) dom.stepsInput.value = found.steps.join('\n');
+          if (dom.notesInput) dom.notesInput.value = found.notes || '';
         } else {
-          dom.recipeModalTitle.textContent = 'Add Air Fryer Recipe';
-          dom.recipeIdInput.value = '';
-          if (activeCategory !== 'All') {
+          if (dom.recipeModalTitle) dom.recipeModalTitle.textContent = 'Add Air Fryer Recipe';
+          if (dom.recipeIdInput) dom.recipeIdInput.value = '';
+          if (dom.categoryInput && activeCategory !== 'All') {
             dom.categoryInput.value = activeCategory;
           }
         }
 
         dom.recipeModal.classList.remove('hidden');
-        dom.titleInput.focus();
+        if (dom.titleInput) dom.titleInput.focus();
       }
 
       function closeRecipeForm() {
-        dom.recipeModal.classList.add('hidden');
+        if (dom.recipeModal) dom.recipeModal.classList.add('hidden');
       }
 
       async function handleSaveRecipe(event) {
         event.preventDefault();
-        dom.recipeFormError.classList.add('hidden');
+        if (dom.recipeFormError) dom.recipeFormError.classList.add('hidden');
 
-        const existingId = dom.recipeIdInput.value.trim();
-        const title = dom.titleInput.value.trim();
-        const category = dom.categoryInput.value;
-        const tempC = Number(dom.tempCInput.value);
-        const minutes = Number(dom.minutesInput.value);
-        const shakeNote = dom.shakeNoteInput.value.trim();
-        const ingredients = parseLines(dom.ingredientsInput.value);
-        const steps = parseLines(dom.stepsInput.value);
-        const notes = dom.notesInput.value.trim();
+        const existingId = dom.recipeIdInput ? dom.recipeIdInput.value.trim() : '';
+        const title = dom.titleInput ? dom.titleInput.value.trim() : '';
+        const category = dom.categoryInput ? dom.categoryInput.value : 'Quick Bites';
+        const rawTemp = dom.tempInput ? dom.tempInput.value.trim() : '';
+        const minutes = dom.minutesInput ? Number(dom.minutesInput.value) : NaN;
+        const shakeNote = dom.shakeNoteInput ? dom.shakeNoteInput.value.trim() : '';
+        const ingredients = parseLines(dom.ingredientsInput ? dom.ingredientsInput.value : '');
+        const steps = parseLines(dom.stepsInput ? dom.stepsInput.value : '');
+        const notes = dom.notesInput ? dom.notesInput.value.trim() : '';
 
         if (!title) {
           showFormError('Please enter a recipe title.');
-          dom.titleInput.focus();
+          if (dom.titleInput) dom.titleInput.focus();
           return;
         }
-        if (!Number.isFinite(tempC) || tempC < 40 || tempC > 260) {
-          showFormError('Please enter a temperature in °C between 40°C and 260°C.');
-          dom.tempCInput.focus();
+        if (!rawTemp) {
+          showFormError('Please enter a temperature.');
+          if (dom.tempInput) dom.tempInput.focus();
           return;
         }
         if (!Number.isFinite(minutes) || minutes < 1 || minutes > 180) {
           showFormError('Please enter a cooking time between 1 and 180 minutes.');
-          dom.minutesInput.focus();
+          if (dom.minutesInput) dom.minutesInput.focus();
           return;
         }
         if (ingredients.length === 0) {
           showFormError('Please enter at least one ingredient.');
-          dom.ingredientsInput.focus();
+          if (dom.ingredientsInput) dom.ingredientsInput.focus();
           return;
         }
         if (steps.length === 0) {
           showFormError('Please enter at least one cooking step.');
-          dom.stepsInput.focus();
+          if (dom.stepsInput) dom.stepsInput.focus();
           return;
         }
 
@@ -1970,7 +2552,7 @@
           id: existingId || `recipe-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
           title,
           category,
-          tempC: Math.round(tempC),
+          temperature: formatTemperatureDisplay(rawTemp),
           minutes: Math.round(minutes),
           shakeNote,
           ingredients,
@@ -1978,6 +2560,7 @@
           notes
         };
 
+        const isNewRecipe = !existingId;
         let statusToast = '';
         if (existingId) {
           const idx = recipes.findIndex((r) => r.id === existingId);
@@ -1993,25 +2576,26 @@
         }
 
         closeRecipeForm();
-        await persistRecipesAfterMutation(statusToast);
+        await persistRecipesAfterMutation(statusToast, { attemptAutoPush: isNewRecipe });
 
         if (activeCookId === record.id) {
           openCookMode(record.id);
         }
       }
 
-      // Single delete & multi-step CLEAR wipe
       function openDeleteModal(recipeId) {
         const recipe = recipes.find((r) => r.id === recipeId);
-        if (!recipe) return;
+        if (!recipe || !dom.deleteModal) return;
         pendingDeleteId = recipeId;
-        dom.deleteModalMessage.textContent = `Remove "${recipe.title}" from your recipes?`;
+        if (dom.deleteModalMessage) {
+          dom.deleteModalMessage.textContent = `Remove "${recipe.title}" from your recipes?`;
+        }
         dom.deleteModal.classList.remove('hidden');
       }
 
       function closeDeleteModal() {
         pendingDeleteId = null;
-        dom.deleteModal.classList.add('hidden');
+        if (dom.deleteModal) dom.deleteModal.classList.add('hidden');
       }
 
       async function confirmDeleteRecipe() {
@@ -2041,24 +2625,26 @@
           showToast('There are no recipes to clear.');
           return;
         }
-        dom.clearPhraseInput.value = '';
-        dom.clearFinalWipeBtn.disabled = true;
+        if (!dom.clearAllModal) return;
+        if (dom.clearPhraseInput) dom.clearPhraseInput.value = '';
+        if (dom.clearFinalWipeBtn) dom.clearFinalWipeBtn.disabled = true;
         dom.clearAllModal.classList.remove('hidden');
-        dom.clearPhraseInput.focus();
+        if (dom.clearPhraseInput) dom.clearPhraseInput.focus();
       }
 
       function closeClearAllModal() {
-        dom.clearPhraseInput.value = '';
-        dom.clearFinalWipeBtn.disabled = true;
-        dom.clearAllModal.classList.add('hidden');
+        if (dom.clearPhraseInput) dom.clearPhraseInput.value = '';
+        if (dom.clearFinalWipeBtn) dom.clearFinalWipeBtn.disabled = true;
+        if (dom.clearAllModal) dom.clearAllModal.classList.add('hidden');
       }
 
       function syncClearPhraseGate() {
+        if (!dom.clearPhraseInput || !dom.clearFinalWipeBtn) return;
         dom.clearFinalWipeBtn.disabled = dom.clearPhraseInput.value.trim() !== 'CLEAR';
       }
 
       async function executeFinalWipe() {
-        if (dom.clearPhraseInput.value.trim() !== 'CLEAR') return;
+        if (!dom.clearPhraseInput || dom.clearPhraseInput.value.trim() !== 'CLEAR') return;
         closeClearAllModal();
         recipes = [];
         activeCategory = 'All';
@@ -2066,8 +2652,8 @@
         await persistRecipesAfterMutation('Cleared all recipes.');
       }
 
-      // Calm Cook Mode (no timer, Prev/Next stepping)
       function refreshIngredientCheckStates() {
+        if (!dom.cookIngredients || !dom.cookIngCount) return;
         const boxes = dom.cookIngredients.querySelectorAll('input[type="checkbox"]');
         let checked = 0;
 
@@ -2085,6 +2671,7 @@
       }
 
       function openCookMode(recipeId) {
+        if (!dom.cookModal) return;
         const pool = getVisibleRecipes().length > 0 ? getVisibleRecipes() : recipes;
         const idx = pool.findIndex((r) => r.id === recipeId);
         const recipe = idx !== -1 ? pool[idx] : recipes.find((r) => r.id === recipeId);
@@ -2092,220 +2679,259 @@
 
         activeCookId = recipe.id;
 
-        dom.cookCategory.textContent = recipe.category;
-        dom.cookTitle.textContent = recipe.title;
-        dom.cookTempBadge.textContent = `${recipe.tempC}°C`;
-        dom.cookTimeBadge.textContent = `${recipe.minutes} min`;
+        if (dom.cookCategory) dom.cookCategory.textContent = recipe.category;
+        if (dom.cookTitle) dom.cookTitle.textContent = recipe.title;
+        if (dom.cookTempBadge) dom.cookTempBadge.textContent = recipe.temperature;
+        if (dom.cookTimeBadge) dom.cookTimeBadge.textContent = `${recipe.minutes} min`;
 
-        if (recipe.shakeNote) {
-          dom.cookShakeBadge.textContent = recipe.shakeNote;
-          dom.cookShakeBadge.classList.remove('hidden');
-        } else {
-          dom.cookShakeBadge.textContent = '';
-          dom.cookShakeBadge.classList.add('hidden');
+        if (dom.cookShakeBadge) {
+          if (recipe.shakeNote) {
+            dom.cookShakeBadge.textContent = recipe.shakeNote;
+            dom.cookShakeBadge.classList.remove('hidden');
+          } else {
+            dom.cookShakeBadge.textContent = '';
+            dom.cookShakeBadge.classList.add('hidden');
+          }
         }
 
-        dom.cookIngredients.innerHTML = '';
-        recipe.ingredients.forEach((ing, i) => {
-          const li = document.createElement('li');
-          const id = `cook-ing-${recipe.id}-${i}`;
-          li.innerHTML = `
-            <label for="${escapeHtml(id)}" class="flex items-start gap-3 cursor-pointer select-none">
-              <input
-                type="checkbox"
-                id="${escapeHtml(id)}"
-                class="mt-1 w-4 h-4 rounded cursor-pointer shrink-0"
-                style="accent-color: var(--accent);"
-              />
-              <span class="leading-snug">${escapeHtml(ing)}</span>
-            </label>
-          `;
-          li.querySelector('input').addEventListener('change', refreshIngredientCheckStates);
-          dom.cookIngredients.appendChild(li);
-        });
-        refreshIngredientCheckStates();
+        if (dom.cookIngredients) {
+          dom.cookIngredients.innerHTML = '';
+          recipe.ingredients.forEach((ing, i) => {
+            const li = document.createElement('li');
+            const id = `cook-ing-${recipe.id}-${i}`;
+            li.innerHTML = `
+              <label for="${escapeHtml(id)}" class="cook-ing-label cursor-pointer select-none">
+                <input type="checkbox" id="${escapeHtml(id)}" class="cursor-pointer" />
+                <span class="wrap-copy" style="min-width:0;line-height:1.4;">${escapeHtml(ing)}</span>
+              </label>
+            `;
+            const cb = li.querySelector('input');
+            if (cb) cb.addEventListener('change', refreshIngredientCheckStates);
+            dom.cookIngredients.appendChild(li);
+          });
+          refreshIngredientCheckStates();
+        }
 
-        dom.cookSteps.innerHTML = '';
-        recipe.steps.forEach((step, i) => {
-          const li = document.createElement('li');
-          li.className = 'flex items-start gap-3.5';
-          li.innerHTML = `
-            <span
-              class="w-7 h-7 rounded-full font-bold text-sm flex items-center justify-center shrink-0 mt-0.5"
-              style="background-color: var(--accent-soft); color: var(--accent);"
-            >
-              ${i + 1}
-            </span>
-            <span class="flex-1">${escapeHtml(step)}</span>
-          `;
-          dom.cookSteps.appendChild(li);
-        });
+        if (dom.cookSteps) {
+          dom.cookSteps.innerHTML = '';
+          recipe.steps.forEach((step, i) => {
+            const li = document.createElement('li');
+            li.className = 'cook-step-item';
+            li.innerHTML = `
+              <span class="cook-step-num">${i + 1}</span>
+              <span class="wrap-copy" style="flex:1;min-width:0;">${escapeHtml(step)}</span>
+            `;
+            dom.cookSteps.appendChild(li);
+          });
+        }
 
-        if (recipe.notes) {
-          dom.cookNotes.textContent = recipe.notes;
-          dom.cookNotesCard.classList.remove('hidden');
-        } else {
-          dom.cookNotesCard.classList.add('hidden');
+        if (dom.cookNotesCard && dom.cookNotes) {
+          if (recipe.notes) {
+            dom.cookNotes.textContent = recipe.notes;
+            dom.cookNotesCard.classList.remove('hidden');
+          } else {
+            dom.cookNotesCard.classList.add('hidden');
+          }
         }
 
         const curIdx = pool.findIndex((r) => r.id === recipe.id);
         const hasPrev = curIdx > 0;
         const hasNext = curIdx !== -1 && curIdx < pool.length - 1;
 
-        dom.cookPrevBtn.disabled = !hasPrev;
-        dom.cookNextBtn.disabled = !hasNext;
-        dom.cookPositionLabel.textContent =
-          curIdx !== -1 ? `${curIdx + 1} of ${pool.length}` : '';
+        if (dom.cookPrevBtn) {
+          dom.cookPrevBtn.disabled = !hasPrev;
+          dom.cookPrevBtn.onclick = () => {
+            if (hasPrev) openCookMode(pool[curIdx - 1].id);
+          };
+        }
+        if (dom.cookNextBtn) {
+          dom.cookNextBtn.disabled = !hasNext;
+          dom.cookNextBtn.onclick = () => {
+            if (hasNext) openCookMode(pool[curIdx + 1].id);
+          };
+        }
+        if (dom.cookPositionLabel) {
+          dom.cookPositionLabel.textContent =
+            curIdx !== -1 ? `${curIdx + 1} of ${pool.length}` : '';
+        }
 
-        dom.cookPrevBtn.onclick = () => {
-          if (hasPrev) openCookMode(pool[curIdx - 1].id);
-        };
-        dom.cookNextBtn.onclick = () => {
-          if (hasNext) openCookMode(pool[curIdx + 1].id);
-        };
+        if (dom.cookEditBtn) {
+          dom.cookEditBtn.onclick = () => {
+            const targetId = recipe.id;
+            closeCookMode();
+            openRecipeForm(targetId);
+          };
+        }
 
-        dom.cookEditBtn.onclick = () => {
-          const targetId = recipe.id;
-          closeCookMode();
-          openRecipeForm(targetId);
-        };
-
-        dom.cookDeleteBtn.onclick = () => {
-          openDeleteModal(recipe.id);
-        };
+        if (dom.cookDeleteBtn) {
+          dom.cookDeleteBtn.onclick = () => {
+            openDeleteModal(recipe.id);
+          };
+        }
 
         dom.cookModal.classList.remove('hidden');
       }
 
       function closeCookMode() {
         activeCookId = null;
-        dom.cookModal.classList.add('hidden');
+        if (dom.cookModal) dom.cookModal.classList.add('hidden');
       }
 
-      // GitHub Sync Modal
       function openGitHubModal() {
+        if (!dom.githubModal) return;
         clearGhFeedback();
         populateGhModalInputs();
         dom.githubModal.classList.remove('hidden');
       }
 
       function closeGitHubModal() {
-        dom.githubModal.classList.add('hidden');
+        if (dom.githubModal) dom.githubModal.classList.add('hidden');
       }
 
-      // Event bindings & boot
       function bindEvents() {
-        dom.themeLightBtn.addEventListener('click', () => setTheme('light'));
-        dom.themeDarkBtn.addEventListener('click', () => setTheme('dark'));
-        dom.themeAutoBtn.addEventListener('click', () => setTheme('auto'));
+        if (dom.themeLightBtn) dom.themeLightBtn.addEventListener('click', () => setTheme('light'));
+        if (dom.themeDarkBtn) dom.themeDarkBtn.addEventListener('click', () => setTheme('dark'));
+        if (dom.themeAutoBtn) dom.themeAutoBtn.addEventListener('click', () => setTheme('auto'));
 
-        autoDarkMedia.addEventListener('change', () => {
-          if (themeMode === 'auto') applyTheme();
-        });
+        if (autoDarkMedia && typeof autoDarkMedia.addEventListener === 'function') {
+          autoDarkMedia.addEventListener('change', () => {
+            if (themeMode === 'auto') applyTheme();
+          });
+        }
 
         const triggerRefresh = () => pullRecipesFromGitHub({ silent: false });
-        dom.refreshBtn.addEventListener('click', triggerRefresh);
-        dom.emptyRefreshBtn.addEventListener('click', triggerRefresh);
+        if (dom.refreshBtn) dom.refreshBtn.addEventListener('click', triggerRefresh);
+        if (dom.emptyRefreshBtn) dom.emptyRefreshBtn.addEventListener('click', triggerRefresh);
 
-        dom.openGitHubBtn.addEventListener('click', openGitHubModal);
-        dom.closeGitHubModalBtn.addEventListener('click', closeGitHubModal);
+        if (dom.openGitHubBtn) dom.openGitHubBtn.addEventListener('click', openGitHubModal);
+        if (dom.closeGitHubModalBtn) dom.closeGitHubModalBtn.addEventListener('click', closeGitHubModal);
 
-        dom.toggleTokenVisibilityBtn.addEventListener('click', () => {
-          const isPwd = dom.ghTokenInput.type === 'password';
-          dom.ghTokenInput.type = isPwd ? 'text' : 'password';
-          dom.toggleTokenVisibilityBtn.textContent = isPwd ? 'Hide' : 'Show';
-        });
+        if (dom.toggleTokenVisibilityBtn) {
+          dom.toggleTokenVisibilityBtn.addEventListener('click', () => {
+            if (!dom.ghTokenInput) return;
+            const isPwd = dom.ghTokenInput.type === 'password';
+            dom.ghTokenInput.type = isPwd ? 'text' : 'password';
+            dom.toggleTokenVisibilityBtn.textContent = isPwd ? 'Hide' : 'Show';
+          });
+        }
 
-        dom.clearTokenBtn.addEventListener('click', () => {
-          dom.ghTokenInput.value = '';
-          ghConfig.token = '';
-          saveGhConfig();
-          setGhFeedback('Cleared Personal Access Token from this browser.', false);
-          showToast('Cleared GitHub token.');
-        });
+        if (dom.clearTokenBtn) {
+          dom.clearTokenBtn.addEventListener('click', () => {
+            if (dom.ghTokenInput) dom.ghTokenInput.value = '';
+            ghConfig.token = '';
+            saveGhConfig();
+            setGhFeedback('Cleared Personal Access Token from this browser.', false);
+            showToast('Cleared GitHub token.');
+          });
+        }
 
-        dom.saveGitHubConfigBtn.addEventListener('click', () => {
-          readFormIntoGhConfig();
-          saveGhConfig();
-          populateGhModalInputs();
-          setGhFeedback('Saved GitHub sync settings.', false);
-          showToast('Saved GitHub settings.');
-        });
+        if (dom.saveGitHubConfigBtn) {
+          dom.saveGitHubConfigBtn.addEventListener('click', () => {
+            readFormIntoGhConfig();
+            saveGhConfig();
+            populateGhModalInputs();
+            setGhFeedback('Saved GitHub sync settings.', false);
+            showToast('Saved GitHub settings.');
+          });
+        }
 
-        dom.pullFromGitHubBtn.addEventListener('click', () => pullRecipesFromGitHub({ silent: false }));
-        dom.pushToGitHubBtn.addEventListener('click', () => pushRecipesToGitHub({ silent: false }));
-        dom.quickPushBtn.addEventListener('click', () => {
-          if (!ghConfig.owner || !ghConfig.repo || !ghConfig.token) {
-            openGitHubModal();
-            setGhFeedback('Enter your GitHub Owner, Repo, and Token first to push recipes.', true);
-            return;
-          }
-          pushRecipesToGitHub({ silent: false });
-        });
+        if (dom.pullFromGitHubBtn) {
+          dom.pullFromGitHubBtn.addEventListener('click', () => pullRecipesFromGitHub({ silent: false }));
+        }
+        if (dom.pushToGitHubBtn) {
+          dom.pushToGitHubBtn.addEventListener('click', () => pushRecipesToGitHub({ silent: false }));
+        }
+        if (dom.quickPushBtn) {
+          dom.quickPushBtn.addEventListener('click', () => {
+            if (!ghConfig.owner || !ghConfig.repo || !ghConfig.token) {
+              openGitHubModal();
+              setGhFeedback('Enter your GitHub Owner, Repo, and Token first to push recipes.', true);
+              return;
+            }
+            pushRecipesToGitHub({ silent: false });
+          });
+        }
 
-        dom.addRecipeBtn.addEventListener('click', () => openRecipeForm(null));
-        dom.emptyAddBtn.addEventListener('click', () => openRecipeForm(null));
-        dom.toastDismissBtn.addEventListener('click', hideToast);
+        if (dom.addRecipeBtn) dom.addRecipeBtn.addEventListener('click', () => openRecipeForm(null));
+        if (dom.emptyAddBtn) dom.emptyAddBtn.addEventListener('click', () => openRecipeForm(null));
+        if (dom.toastDismissBtn) dom.toastDismissBtn.addEventListener('click', hideToast);
 
-        dom.searchInput.addEventListener('input', (e) => {
-          searchQuery = e.target.value || '';
-          renderRecipeCards();
-        });
+        if (dom.searchInput) {
+          dom.searchInput.addEventListener('input', (e) => {
+            searchQuery = e.target.value || '';
+            renderRecipeCards();
+          });
+        }
 
-        dom.closeRecipeModalBtn.addEventListener('click', closeRecipeForm);
-        dom.cancelRecipeModalBtn.addEventListener('click', closeRecipeForm);
-        dom.recipeForm.addEventListener('submit', handleSaveRecipe);
+        if (dom.closeRecipeModalBtn) dom.closeRecipeModalBtn.addEventListener('click', closeRecipeForm);
+        if (dom.cancelRecipeModalBtn) dom.cancelRecipeModalBtn.addEventListener('click', closeRecipeForm);
+        if (dom.recipeForm) dom.recipeForm.addEventListener('submit', handleSaveRecipe);
 
-        dom.cookExitBtn.addEventListener('click', closeCookMode);
+        if (dom.cookExitBtn) dom.cookExitBtn.addEventListener('click', closeCookMode);
 
-        dom.deleteCancelBtn.addEventListener('click', closeDeleteModal);
-        dom.deleteConfirmBtn.addEventListener('click', confirmDeleteRecipe);
+        if (dom.deleteCancelBtn) dom.deleteCancelBtn.addEventListener('click', closeDeleteModal);
+        if (dom.deleteConfirmBtn) dom.deleteConfirmBtn.addEventListener('click', confirmDeleteRecipe);
 
-        dom.clearAllStep1Btn.addEventListener('click', openClearAllStep2);
-        dom.clearCancelBtn.addEventListener('click', closeClearAllModal);
-        dom.clearPhraseInput.addEventListener('input', syncClearPhraseGate);
-        dom.clearFinalWipeBtn.addEventListener('click', executeFinalWipe);
+        if (dom.clearAllStep1Btn) dom.clearAllStep1Btn.addEventListener('click', openClearAllStep2);
+        if (dom.clearCancelBtn) dom.clearCancelBtn.addEventListener('click', closeClearAllModal);
+        if (dom.clearPhraseInput) dom.clearPhraseInput.addEventListener('input', syncClearPhraseGate);
+        if (dom.clearFinalWipeBtn) dom.clearFinalWipeBtn.addEventListener('click', executeFinalWipe);
 
-        dom.clearAllModal.addEventListener('click', (e) => {
-          if (e.target === dom.clearAllModal) closeClearAllModal();
-        });
-        dom.deleteModal.addEventListener('click', (e) => {
-          if (e.target === dom.deleteModal) closeDeleteModal();
-        });
-        dom.cookModal.addEventListener('click', (e) => {
-          if (e.target === dom.cookModal) closeCookMode();
-        });
-        dom.recipeModal.addEventListener('click', (e) => {
-          if (e.target === dom.recipeModal) closeRecipeForm();
-        });
-        dom.githubModal.addEventListener('click', (e) => {
-          if (e.target === dom.githubModal) closeGitHubModal();
-        });
+        if (dom.clearAllModal) {
+          dom.clearAllModal.addEventListener('click', (e) => {
+            if (e.target === dom.clearAllModal) closeClearAllModal();
+          });
+        }
+        if (dom.deleteModal) {
+          dom.deleteModal.addEventListener('click', (e) => {
+            if (e.target === dom.deleteModal) closeDeleteModal();
+          });
+        }
+        if (dom.cookModal) {
+          dom.cookModal.addEventListener('click', (e) => {
+            if (e.target === dom.cookModal) closeCookMode();
+          });
+        }
+        if (dom.recipeModal) {
+          dom.recipeModal.addEventListener('click', (e) => {
+            if (e.target === dom.recipeModal) closeRecipeForm();
+          });
+        }
+        if (dom.githubModal) {
+          dom.githubModal.addEventListener('click', (e) => {
+            if (e.target === dom.githubModal) closeGitHubModal();
+          });
+        }
 
         document.addEventListener('keydown', (e) => {
           if (e.key !== 'Escape') return;
-          if (!dom.clearAllModal.classList.contains('hidden')) {
+          if (dom.clearAllModal && !dom.clearAllModal.classList.contains('hidden')) {
             closeClearAllModal();
-          } else if (!dom.deleteModal.classList.contains('hidden')) {
+          } else if (dom.deleteModal && !dom.deleteModal.classList.contains('hidden')) {
             closeDeleteModal();
-          } else if (!dom.cookModal.classList.contains('hidden')) {
+          } else if (dom.cookModal && !dom.cookModal.classList.contains('hidden')) {
             closeCookMode();
-          } else if (!dom.recipeModal.classList.contains('hidden')) {
+          } else if (dom.recipeModal && !dom.recipeModal.classList.contains('hidden')) {
             closeRecipeForm();
-          } else if (!dom.githubModal.classList.contains('hidden')) {
+          } else if (dom.githubModal && !dom.githubModal.classList.contains('hidden')) {
             closeGitHubModal();
           }
         });
       }
 
-      loadLocalCacheAndConfig();
-      saveGhConfig();
-      applyTheme();
-      bindEvents();
-      renderAll();
+      try {
+        initBrandLogoAndFavicon();
+        loadLocalCacheAndConfig();
+        saveGhConfig();
+        applyTheme();
+        bindEvents();
+        renderAll();
 
-      if (ghConfig.autoPullOnLoad && ghConfig.owner && ghConfig.repo) {
-        pullRecipesFromGitHub({ silent: true });
+        if (ghConfig.autoPullOnLoad && ghConfig.owner && ghConfig.repo) {
+          pullRecipesFromGitHub({ silent: true });
+        }
+      } catch (err) {
+        console.error('Initialization error:', err);
       }
     })();
   </script>
