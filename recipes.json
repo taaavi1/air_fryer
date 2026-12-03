@@ -1,14 +1,20 @@
 {
-  "updatedAt": "2026-12-03T20:29:53.513Z",
+  "updatedAt": "2026-12-03T20:50:28.356Z",
   "recipes": [
     {
       "id": "recipe-1796328299631-n05f",
       "title": "wqdqw",
       "category": "Quick Bites",
-      "icon": "",
+      "icon": "QUICK BITES, FAST, SWEET, VEGGIE",
       "temperature": "222",
       "minutes": 1,
       "shakeNote": "e2",
+      "labels": [
+        "QUICK BITES",
+        "FAST",
+        "SWEET",
+        "VEGGIE"
+      ],
       "ingredients": [
         "d2"
       ],
@@ -22,6 +28,7 @@
       "title": "asi",
       "category": "Mains",
       "icon": "",
+      "labels": [],
       "temperature": "123",
       "minutes": 12,
       "shakeNote": "21e",
@@ -38,6 +45,7 @@
       "title": "teredqw",
       "category": "Quick Bites",
       "icon": "",
+      "labels": [],
       "temperature": "55°C",
       "minutes": 15,
       "shakeNote": "as",
