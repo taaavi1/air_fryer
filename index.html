@@ -4,14 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>air fryer recipes</title>
-  <!-- Favicon using repo logo with inline tvv basket fallback -->
+  <!-- Favicon using inline air fryer basket SVG -->
   <link
     id="appFavicon"
     rel="icon"
     type="image/svg+xml"
     href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 84'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='14' y1='10' x2='104' y2='78' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%23FF9500'/%3E%3Cstop offset='55%25' stop-color='%23FF6600'/%3E%3Cstop offset='100%25' stop-color='%23FF3D00'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M12 10C10.4 10 9.4 11.7 10.2 13.1L56.5 76.4C58.1 78.6 61.4 78.6 63 76.4L109.3 13.1C110.1 11.7 109.1 10 107.5 10H12Z' fill='url(%23g)'/%3E%3Cpath d='M25.5 21.5L51.5 57.5C52.6 59 50.8 60.8 49.4 59.6L22.6 24.4C21.5 23 23.8 20.1 25.5 21.5Z' fill='%23ffffff'/%3E%3Cpath d='M41.5 21.5C40.1 21.5 39.3 23.1 40.1 24.3L53.2 42.3C54.1 43.5 56 43.2 56.5 41.8L60 23.2C60.3 22.1 59.5 21.5 58.4 21.5H41.5Z' fill='%23ffffff'/%3E%3Cpath d='M61.5 21.5C60.4 21.5 59.6 22.1 59.9 23.2L63.4 41.8C63.9 43.2 65.8 43.5 66.7 42.3L79.8 24.3C80.6 23.1 79.8 21.5 78.4 21.5H61.5Z' fill='%23ffffff'/%3E%3Cpath d='M94 21.5L68 57.5C66.9 59 68.7 60.8 70.1 59.6L96.9 24.4C98 23 95.7 20.1 94 21.5Z' fill='%23ffffff'/%3E%3C/svg%3E"
   />
-  <!-- Tailwind CSS & Editorial/UI fonts -->
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -80,6 +79,10 @@
         radial-gradient(circle at 90% 4%, var(--accent-soft), transparent 38%),
         radial-gradient(circle at 12% 18%, var(--paprika-soft), transparent 34%);
       transition: background-color 200ms ease, color 200ms ease;
+    }
+
+    body.modal-open {
+      overflow: hidden;
     }
 
     .hidden {
@@ -167,14 +170,14 @@
     .brand-row {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
       min-width: 0;
     }
 
     .logo-frame {
-      width: 64px;
-      height: 64px;
-      border-radius: 18px;
+      width: 72px;
+      height: 72px;
+      border-radius: 20px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -197,13 +200,13 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
       min-width: 0;
     }
 
     .brand-title {
       margin: 0;
-      font-size: 24px;
+      font-size: 22px;
       font-weight: 700;
       line-height: 1.15;
       letter-spacing: -0.02em;
@@ -211,7 +214,7 @@
 
     @media (min-width: 640px) {
       .brand-title {
-        font-size: 28px;
+        font-size: 26px;
       }
     }
 
@@ -221,7 +224,7 @@
       gap: 6px;
       border-radius: 999px;
       padding: 4px 12px;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 600;
       border: 1px solid var(--border-soft);
       background-color: var(--bg-elevated);
@@ -326,7 +329,7 @@
       justify-content: center;
       gap: 8px;
       border-radius: 12px;
-      padding: 11px 16px;
+      padding: 10px 15px;
       font-size: 14px;
       font-weight: 600;
       font-family: inherit;
@@ -352,7 +355,7 @@
       justify-content: center;
       gap: 8px;
       border-radius: 12px;
-      padding: 11px 16px;
+      padding: 10px 15px;
       font-size: 14px;
       font-weight: 600;
       font-family: inherit;
@@ -462,8 +465,8 @@
 
     .field-surface {
       width: 100%;
-      border-radius: 12px;
-      padding: 12px 14px;
+      border-radius: 14px;
+      padding: 12px 16px;
       font-size: 15px;
       font-family: inherit;
       background-color: var(--bg-surface);
@@ -675,7 +678,7 @@
       font-size: 15px;
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 6px;
       min-width: 0;
     }
 
@@ -763,6 +766,7 @@
       justify-content: center;
       padding: 0;
       overflow-y: auto;
+      overscroll-behavior: contain;
     }
 
     @media (min-width: 640px) {
@@ -777,6 +781,7 @@
       max-width: 672px;
       max-height: 92vh;
       overflow-y: auto;
+      overscroll-behavior: contain;
       border-radius: 24px 24px 0 0;
       border: 1px solid var(--border-soft);
       background-color: var(--bg-page);
@@ -893,8 +898,8 @@
 
     .field-label {
       display: block;
-      margin-bottom: 7px;
-      font-size: 12px;
+      margin-bottom: 6px;
+      font-size: 11px;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.06em;
@@ -1043,6 +1048,32 @@
       font-weight: 700;
       border: 1px solid var(--border-soft);
       background-color: var(--bg-surface);
+    }
+
+    .timer-widget {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-radius: 18px;
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-surface);
+      padding: 14px 18px;
+    }
+
+    .timer-readout {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+    }
+
+    .timer-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
     }
 
     .cook-shake-badge {
@@ -1207,16 +1238,18 @@
             </svg>
           </div>
 
-          <div class="brand-title-wrap">
-            <h1 class="font-editorial brand-title wrap-copy">air fryer recipes</h1>
-            <span id="syncStatusBadge" class="sync-badge">
-              <span id="syncStatusDot" class="sync-dot"></span>
-              <span id="syncStatusText">Local Cache</span>
-            </span>
+          <div style="min-width:0;">
+            <div class="brand-title-wrap">
+              <h1 class="font-editorial brand-title wrap-copy">Air Fryer Recipes</h1>
+              <span id="syncStatusBadge" class="sync-badge">
+                <span id="syncStatusDot" class="sync-dot"></span>
+                <span id="syncStatusText">Local Cache</span>
+              </span>
+            </div>
           </div>
         </div>
 
-        <div class="header-controls">
+        <div class="header-controls" style="align-items:center;">
           <div class="theme-group" role="group" aria-label="Theme mode">
             <button type="button" id="themeLightBtn" class="theme-btn cursor-pointer">Light</button>
             <button type="button" id="themeDarkBtn" class="theme-btn cursor-pointer">Dark</button>
@@ -1272,7 +1305,6 @@
           </div>
 
           <div class="action-row">
-            <button type="button" id="refreshFilterBtn" class="btn-secondary-warm cursor-pointer">Refresh</button>
             <button type="button" id="quickPushBtn" class="btn-secondary-warm cursor-pointer">Push</button>
             <button type="button" id="clearAllStep1Btn" class="btn-danger-ghost cursor-pointer">Clear All</button>
           </div>
@@ -1283,6 +1315,7 @@
 
       <section aria-label="Recipes" style="display:flex;flex-direction:column;gap:14px;min-width:0;">
         <p id="recipeCountText" class="count-label"></p>
+
         <div id="recipeGrid" class="recipe-grid"></div>
 
         <div id="emptyState" class="hidden empty-state">
@@ -1501,6 +1534,18 @@
             <span id="cookTimeBadge" class="cook-time-badge"></span>
             <span id="cookShakeBadge" class="hidden cook-shake-badge wrap-copy"></span>
           </div>
+
+          <div class="timer-widget">
+            <div>
+              <div class="field-label" style="margin:0 0 2px;">Basket Timer</div>
+              <div id="cookTimerDisplay" class="font-mono timer-readout">15:00</div>
+            </div>
+            <div class="timer-controls">
+              <button type="button" id="cookTimerToggleBtn" class="btn-primary-warm cursor-pointer">Start</button>
+              <button type="button" id="cookTimerAddMinBtn" class="btn-secondary-warm cursor-pointer">+1 min</button>
+              <button type="button" id="cookTimerResetBtn" class="btn-secondary-warm cursor-pointer">Reset</button>
+            </div>
+          </div>
         </div>
 
         <div class="cook-grid">
@@ -1559,7 +1604,7 @@
         </div>
         <h2 id="clearAllModalTitle" class="font-editorial modal-title wrap-copy">Wipe all saved recipes?</h2>
         <p class="wrap-copy" style="margin:0;font-size:14px;line-height:1.5;color:var(--text-muted);">
-          This removes every recipe from your local cache (and from GitHub when you Push afterward). Type <strong style="color:var(--text-main);">CLEAR</strong> below to unlock final confirmation.
+          This removes every recipe from your local cache (and from GitHub if you Push afterward). Type <strong style="color:var(--text-main);">CLEAR</strong> below to unlock final confirmation.
         </p>
         <div style="min-width:0;">
           <label for="clearPhraseInput" class="field-label">Type CLEAR to unlock</label>
@@ -1580,18 +1625,15 @@
       const RECIPES_CACHE_KEY = 'air_fryer_tvv_recipes_v2';
       const THEME_STORAGE_KEY = 'air_fryer_tvv_theme_v2';
       const GH_CONFIG_KEY = 'air_fryer_tvv_gh_v2';
+      const GH_PULL_COOLDOWN_MS = 60000;
       const CATEGORIES = ['All', 'Quick Bites', 'Snacks', 'Mains', 'Sides', 'Desserts'];
       const LOGO_CANDIDATES = ['./logo.png', './logo.svg', 'logo.png', 'logo.svg'];
 
-      const FIXED_REPO = {
+      const DEFAULT_GH_CONFIG = {
         owner: 'taaavi1',
         repo: 'air_fryer',
         path: 'recipes.json',
-        branch: 'main'
-      };
-
-      const DEFAULT_GH_CONFIG = {
-        ...FIXED_REPO,
+        branch: 'main',
         token: '',
         commitMessage: 'Update air fryer recipes',
         autoPullOnLoad: true,
@@ -1609,7 +1651,12 @@
       let isSyncing = false;
       let selectedFormLabels = [];
       let ghConfig = { ...DEFAULT_GH_CONFIG };
+      let lastAutoPullAttemptAt = 0;
       const autoDarkMedia = window.matchMedia('(prefers-color-scheme: dark)');
+
+      let timerSecondsRemaining = 0;
+      let timerDefaultMinutes = 12;
+      let timerIntervalId = null;
 
       const dom = {
         brandLogoImg: document.getElementById('brandLogoImg'),
@@ -1633,7 +1680,6 @@
         toastDismissBtn: document.getElementById('toastDismissBtn'),
 
         searchInput: document.getElementById('searchInput'),
-        refreshFilterBtn: document.getElementById('refreshFilterBtn'),
         quickPushBtn: document.getElementById('quickPushBtn'),
         clearAllStep1Btn: document.getElementById('clearAllStep1Btn'),
         categoryPills: document.getElementById('categoryPills'),
@@ -1686,6 +1732,10 @@
         cookTempBadge: document.getElementById('cookTempBadge'),
         cookTimeBadge: document.getElementById('cookTimeBadge'),
         cookShakeBadge: document.getElementById('cookShakeBadge'),
+        cookTimerDisplay: document.getElementById('cookTimerDisplay'),
+        cookTimerToggleBtn: document.getElementById('cookTimerToggleBtn'),
+        cookTimerAddMinBtn: document.getElementById('cookTimerAddMinBtn'),
+        cookTimerResetBtn: document.getElementById('cookTimerResetBtn'),
         cookIngCount: document.getElementById('cookIngCount'),
         cookIngredients: document.getElementById('cookIngredients'),
         cookSteps: document.getElementById('cookSteps'),
@@ -1706,6 +1756,16 @@
         clearFinalWipeBtn: document.getElementById('clearFinalWipeBtn')
       };
 
+      const MODAL_IDS = ['githubModal', 'recipeModal', 'cookModal', 'deleteModal', 'clearAllModal'];
+
+      function syncBodyScrollLock() {
+        const anyOpen = MODAL_IDS.some((id) => {
+          const el = document.getElementById(id);
+          return el && !el.classList.contains('hidden');
+        });
+        document.body.classList.toggle('modal-open', anyOpen);
+      }
+
       function escapeHtml(value) {
         return String(value ?? '')
           .replace(/&/g, '&amp;')
@@ -1715,50 +1775,28 @@
           .replace(/'/g, '&#39;');
       }
 
-      // Formats raw temperature input consistently with degree/unit and thermometer emoji
-      function formatTemperatureDisplay(rawTemp) {
-        const cleaned = String(rawTemp ?? '').trim();
-        if (!cleaned) return '🌡️ 190°C';
-        if (cleaned.startsWith('🌡️') || cleaned.startsWith('🔥')) return cleaned;
-
-        const hasF = /\bf\b|°f|fahrenheit/i.test(cleaned);
-        const hasC = /\bc\b|°c|celsius/i.test(cleaned);
-        const numMatch = cleaned.match(/-?\d+(?:\.\d+)?/);
-
-        if (numMatch) {
-          const num = numMatch[0];
-          const unit = hasF ? '°F' : '°C';
-          return `🌡️ ${num}${unit}`;
-        }
-
-        if (!hasC && !hasF) {
-          return `🌡️ ${cleaned}°C`;
-        }
-        return `🌡️ ${cleaned}`;
+      function sanitizeToken(rawToken) {
+        return String(rawToken || '')
+          .trim()
+          .replace(/^["']+|["']+$/g, '')
+          .replace(/\s+/g, '');
       }
 
       function getRecipeFoodLabels(recipe) {
         if (recipe) {
           if (Array.isArray(recipe.labels) && recipe.labels.length) {
-            return recipe.labels.map((item) => String(item || '').trim()).filter(Boolean);
+            return recipe.labels
+              .map((item) => String(item || '').trim())
+              .filter(Boolean);
           }
           if (typeof recipe.icon === 'string' && recipe.icon.trim()) {
-            return recipe.icon.split(/[,\n]+/).map((item) => item.trim()).filter(Boolean);
+            return recipe.icon
+              .split(/[,\n]+/)
+              .map((item) => item.trim())
+              .filter(Boolean);
           }
         }
-        const text = `${recipe.title || ''} ${recipe.category || ''} ${(recipe.ingredients || []).join(' ')}`.toLowerCase();
-        if (/(fries|fry|potato|patato|wedge|hash brown|chip)/i.test(text)) return ['FRIES'];
-        if (/(egg|omelet|omelette|frittata|shakshuka|yolk)/i.test(text)) return ['EGG'];
-        if (/(bacon|ham|pork|rib|sausage|chorizo)/i.test(text)) return ['PORK'];
-        if (/(chicken|wing|drumstick|thigh|tender|nugget|poultry)/i.test(text)) return ['POULTRY'];
-        if (/(steak|beef|burger|meat|brisket|lamb|meatball|kofta)/i.test(text)) return ['MEAT'];
-        if (/(salmon|fish|shrimp|prawn|cod|tuna|seafood|calamari)/i.test(text)) return ['SEAFOOD'];
-        if (/(pizza|calzone|flatbread|margherita)/i.test(text)) return ['PIZZA'];
-        if (/(taco|quesadilla|nachos|burrito|fajita)/i.test(text)) return ['TACO'];
-        if (/(cookie|brownie|cake|donut|doughnut|churro|pastry|tart|sweet|dessert)/i.test(text)) return ['SWEET'];
-        if (/(broccoli|brussels|cauliflower|carrot|veggie|vegetable|asparagus|zucchini|mushroom|pepper)/i.test(text)) return ['VEGGIE'];
-        if (/(tofu|tempeh|falafel|chickpea)/i.test(text)) return ['PLANT'];
-        return [String(recipe.category || 'BITE').toUpperCase()];
+        return [String((recipe && recipe.category) || 'BITE').toUpperCase()];
       }
 
       function showToast(msg) {
@@ -1791,7 +1829,6 @@
 
       function setRefreshingState(active) {
         if (dom.refreshBtn) dom.refreshBtn.disabled = active;
-        if (dom.refreshFilterBtn) dom.refreshFilterBtn.disabled = active;
         if (dom.emptyRefreshBtn) dom.emptyRefreshBtn.disabled = active;
         if (dom.refreshBtnText) dom.refreshBtnText.textContent = active ? 'Refreshing...' : 'Refresh';
         if (dom.refreshIcon) dom.refreshIcon.classList.toggle('spin-refresh', active);
@@ -1873,6 +1910,16 @@
         applyTheme();
       }
 
+      function formatTemperatureDisplay(rawTemp) {
+        const cleaned = String(rawTemp ?? '').trim();
+        if (!cleaned) return '🌡️ 190°C';
+        const hasUnit = /([°]?\s*[cf])\b/i.test(cleaned);
+        const withUnit = hasUnit ? cleaned : `${cleaned}°C`;
+        return /^[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u.test(withUnit)
+          ? withUnit
+          : `🌡️ ${withUnit}`;
+      }
+
       function normalizeRecipe(raw, fallbackId) {
         if (!raw || typeof raw !== 'object') return null;
         const title = typeof raw.title === 'string' ? raw.title.trim() : '';
@@ -1910,7 +1957,9 @@
           : typeof raw.icon === 'string' && raw.icon.trim()
           ? raw.icon.split(/[,\n]+/)
           : [];
-        const labels = rawLabels.map((lbl) => String(lbl || '').trim()).filter(Boolean);
+        const labels = rawLabels
+          .map((lbl) => String(lbl || '').trim())
+          .filter(Boolean);
 
         const ingredients = Array.isArray(raw.ingredients)
           ? raw.ingredients.map((s) => String(s).trim()).filter(Boolean)
@@ -1963,7 +2012,11 @@
           ghConfig = { ...DEFAULT_GH_CONFIG };
         }
 
-        ghConfig = { ...ghConfig, ...FIXED_REPO };
+        ghConfig.owner = (ghConfig.owner || 'taaavi1').trim() || 'taaavi1';
+        ghConfig.repo = (ghConfig.repo || 'air_fryer').trim() || 'air_fryer';
+        ghConfig.path = ((ghConfig.path || 'recipes.json').trim() || 'recipes.json').replace(/^\/+/, '');
+        ghConfig.branch = (ghConfig.branch || 'main').trim() || 'main';
+        ghConfig.token = sanitizeToken(ghConfig.token);
         if (typeof ghConfig.autoPullOnLoad !== 'boolean') ghConfig.autoPullOnLoad = true;
         if (typeof ghConfig.autoPushOnSave !== 'boolean') ghConfig.autoPushOnSave = true;
 
@@ -1983,7 +2036,6 @@
       }
 
       function saveGhConfig() {
-        ghConfig = { ...ghConfig, ...FIXED_REPO };
         try {
           localStorage.setItem(GH_CONFIG_KEY, JSON.stringify(ghConfig));
         } catch (_) {}
@@ -2009,11 +2061,14 @@
       }
 
       function readFormIntoGhConfig() {
-        ghConfig = { ...ghConfig, ...FIXED_REPO };
-        // Strip accidental whitespace or wrapping quotes from pasted GitHub tokens
-        const rawToken = dom.ghTokenInput ? dom.ghTokenInput.value : '';
-        ghConfig.token = String(rawToken || '').trim().replace(/^["']+|["']+$/g, '');
+        ghConfig.owner = 'taaavi1';
+        ghConfig.repo = 'air_fryer';
+        ghConfig.path = 'recipes.json';
+        ghConfig.branch = 'main';
+        ghConfig.token = sanitizeToken(dom.ghTokenInput ? dom.ghTokenInput.value : '');
         ghConfig.commitMessage = (dom.ghCommitMsgInput ? dom.ghCommitMsgInput.value.trim() : '') || 'Update air fryer recipes';
+        ghConfig.autoPullOnLoad = true;
+        ghConfig.autoPushOnSave = true;
       }
 
       function populateGhModalInputs() {
@@ -2040,8 +2095,38 @@
         dom.ghFeedbackBox.classList.add('hidden');
       }
 
+      function validateGhConfig({ requireToken = false } = {}) {
+        if (!ghConfig.owner || !ghConfig.repo || !ghConfig.path) {
+          return 'Missing GitHub repository or file path.';
+        }
+        if (requireToken && !ghConfig.token) {
+          return 'Please enter a GitHub Personal Access Token to push changes.';
+        }
+        return '';
+      }
+
       function buildContentsUrl() {
-        return `https://api.github.com/repos/${encodeURIComponent(FIXED_REPO.owner)}/${encodeURIComponent(FIXED_REPO.repo)}/contents/${encodeURIComponent(FIXED_REPO.path)}`;
+        const owner = encodeURIComponent(ghConfig.owner);
+        const repo = encodeURIComponent(ghConfig.repo);
+        const encodedPath = ghConfig.path
+          .split('/')
+          .filter(Boolean)
+          .map(encodeURIComponent)
+          .join('/');
+        return `https://api.github.com/repos/${owner}/${repo}/contents/${encodedPath}`;
+      }
+
+      // Builds raw.githubusercontent.com URL as a rate-limit-friendly fallback for public files
+      function buildRawContentUrl() {
+        const owner = encodeURIComponent(ghConfig.owner);
+        const repo = encodeURIComponent(ghConfig.repo);
+        const branch = encodeURIComponent(ghConfig.branch || 'main');
+        const encodedPath = ghConfig.path
+          .split('/')
+          .filter(Boolean)
+          .map(encodeURIComponent)
+          .join('/');
+        return `https://raw.githubusercontent.com/${owner}/${repo}/${branch}/${encodedPath}`;
       }
 
       function buildGhHeaders(includeAuth = false) {
@@ -2049,25 +2134,54 @@
           Accept: 'application/vnd.github+json',
           'X-GitHub-Api-Version': '2022-11-28'
         };
-        const cleanToken = String(ghConfig.token || '').trim().replace(/^["']+|["']+$/g, '');
-        if (includeAuth && cleanToken) {
-          headers.Authorization = `Bearer ${cleanToken}`;
+        if (includeAuth && ghConfig.token) {
+          headers.Authorization = `Bearer ${ghConfig.token}`;
         }
         return headers;
       }
 
-      async function pullRecipesFromGitHub({ silent = false } = {}) {
-        if (typeof fetch !== 'function' || isSyncing) return false;
+      function extractRecipeListFromPayload(parsedJson) {
+        if (Array.isArray(parsedJson)) return parsedJson;
+        if (parsedJson && Array.isArray(parsedJson.recipes)) return parsedJson.recipes;
+        return null;
+      }
+
+      // Fetches recipes using authenticated GitHub API when token exists, with raw fallback on rate limit
+      async function pullRecipesFromGitHub({ silent = false, force = false } = {}) {
+        if (typeof fetch !== 'function') return false;
+        const validationError = validateGhConfig({ requireToken: false });
+        if (validationError) {
+          if (!silent) {
+            setGhFeedback(validationError, true);
+            showToast(validationError);
+          }
+          return false;
+        }
+
+        const now = Date.now();
+        if (silent && !force && now - lastAutoPullAttemptAt < GH_PULL_COOLDOWN_MS) {
+          if (recipes.length > 0) {
+            setSyncStatus('Local Cache', 'neutral');
+          }
+          return false;
+        }
+
+        if (isSyncing) return false;
         isSyncing = true;
+        if (silent) {
+          lastAutoPullAttemptAt = now;
+        }
         setRefreshingState(true);
         setSyncStatus('Pulling...', 'busy');
         if (!silent) clearGhFeedback();
 
         try {
-          const url = `${buildContentsUrl()}?ref=${encodeURIComponent(FIXED_REPO.branch)}&_t=${Date.now()}`;
+          const hasToken = Boolean(ghConfig.token && ghConfig.token.trim());
+          const branchParam = encodeURIComponent(ghConfig.branch || 'main');
+          const url = `${buildContentsUrl()}?ref=${branchParam}&_t=${Date.now()}`;
           const res = await fetch(url, {
             method: 'GET',
-            headers: buildGhHeaders(Boolean(ghConfig.token)),
+            headers: buildGhHeaders(hasToken),
             cache: 'no-store'
           });
 
@@ -2077,12 +2191,43 @@
             saveGhConfig();
             populateGhModalInputs();
             setSyncStatus('File Not Yet on GitHub', 'neutral');
-            const msg = `"${FIXED_REPO.path}" not found on ${FIXED_REPO.branch}. Add a recipe to push it.`;
+            const msg = `"${ghConfig.path}" not found on ${ghConfig.branch}. Add a recipe to push it.`;
             if (!silent) {
               setGhFeedback(msg, false);
               showToast(msg);
             }
             return true;
+          }
+
+          if (res.status === 403 && !hasToken) {
+            const rawUrl = `${buildRawContentUrl()}?_t=${Date.now()}`;
+            const rawRes = await fetch(rawUrl, { method: 'GET', cache: 'no-store' });
+            if (rawRes.ok) {
+              const rawText = await rawRes.text();
+              const parsedRaw = JSON.parse(rawText);
+              const rawList = extractRecipeListFromPayload(parsedRaw);
+              if (!rawList) {
+                throw new Error('JSON file must contain an array of recipes.');
+              }
+
+              recipes = rawList
+                .map((item, idx) => normalizeRecipe(item, `gh-${idx}-${Date.now()}`))
+                .filter(Boolean);
+
+              ghConfig.lastSyncAt = new Date().toLocaleString();
+              saveGhConfig();
+              writeLocalCache();
+              populateGhModalInputs();
+              renderAll();
+
+              setSyncStatus('Synced (Raw Fallback)', 'ok');
+              const rawMsg = `Pulled ${recipes.length} recipe${recipes.length === 1 ? '' : 's'} via raw fallback (API rate limit reached).`;
+              if (!silent) {
+                setGhFeedback(rawMsg, false);
+                showToast(rawMsg);
+              }
+              return true;
+            }
           }
 
           if (!res.ok) {
@@ -2097,12 +2242,7 @@
           const data = await res.json();
           const decodedText = base64ToUtf8(data.content || '');
           const parsedJson = JSON.parse(decodedText);
-
-          const rawList = Array.isArray(parsedJson)
-            ? parsedJson
-            : parsedJson && Array.isArray(parsedJson.recipes)
-            ? parsedJson.recipes
-            : null;
+          const rawList = extractRecipeListFromPayload(parsedJson);
 
           if (!rawList) {
             throw new Error('JSON file must contain an array of recipes.');
@@ -2120,16 +2260,21 @@
           renderAll();
 
           setSyncStatus('Synced with GitHub', 'ok');
-          const msg = `Pulled ${recipes.length} recipe${recipes.length === 1 ? '' : 's'} from ${FIXED_REPO.owner}/${FIXED_REPO.repo}/${FIXED_REPO.path}.`;
+          const msg = `Pulled ${recipes.length} recipe${recipes.length === 1 ? '' : 's'} from ${ghConfig.owner}/${ghConfig.repo}/${ghConfig.path}.`;
           if (!silent) {
             setGhFeedback(msg, false);
             showToast(msg);
           }
           return true;
         } catch (err) {
-          console.error('Pull error:', err);
-          setSyncStatus('Sync Error (Cached)', 'error');
-          const errMsg = `Pull failed: ${err && err.message ? err.message : 'Check repo or network.'}`;
+          const isRateLimit = /rate limit exceeded/i.test(String(err && err.message ? err.message : ''));
+          if (isRateLimit && recipes.length > 0) {
+            setSyncStatus('Rate Limited (Cached)', 'neutral');
+          } else {
+            console.error('Pull error:', err);
+            setSyncStatus('Sync Error (Cached)', 'error');
+          }
+          const errMsg = `Pull failed: ${err && err.message ? err.message : 'Check repo or path.'}`;
           if (!silent) {
             setGhFeedback(errMsg, true);
             showToast(errMsg);
@@ -2143,17 +2288,16 @@
 
       async function pushRecipesToGitHub({ silent = false } = {}) {
         if (typeof fetch !== 'function') return false;
-        const cleanToken = String(ghConfig.token || '').trim().replace(/^["']+|["']+$/g, '');
-        ghConfig.token = cleanToken;
-
-        if (!cleanToken) {
-          const msg = 'Please enter a GitHub Personal Access Token to push changes.';
+        ghConfig.token = sanitizeToken(ghConfig.token);
+        const validationError = validateGhConfig({ requireToken: true });
+        if (validationError) {
           if (!silent) {
-            setGhFeedback(msg, true);
-            showToast(msg);
+            setGhFeedback(validationError, true);
+            showToast(validationError);
           }
           return false;
         }
+
         if (isSyncing) return false;
         isSyncing = true;
         setSyncStatus('Pushing...', 'busy');
@@ -2161,16 +2305,17 @@
 
         try {
           const url = buildContentsUrl();
+
           if (!ghConfig.sha) {
             try {
-              const checkUrl = `${url}?ref=${encodeURIComponent(FIXED_REPO.branch)}&_t=${Date.now()}`;
+              const checkUrl = `${url}?ref=${encodeURIComponent(ghConfig.branch || 'main')}&_t=${Date.now()}`;
               const checkRes = await fetch(checkUrl, {
                 method: 'GET',
                 headers: buildGhHeaders(true),
                 cache: 'no-store'
               });
               if (checkRes.status === 401) {
-                throw new Error('Bad credentials (401). Check that your GitHub token is valid, not expired, and has repository write access.');
+                throw new Error(handleInvalidTokenError(401));
               }
               if (checkRes.ok) {
                 const existingFile = await checkRes.json();
@@ -2179,7 +2324,7 @@
                 }
               }
             } catch (checkErr) {
-              if (checkErr && /Bad credentials|401/i.test(checkErr.message)) {
+              if (checkErr && String(checkErr.message || '').includes('401')) {
                 throw checkErr;
               }
             }
@@ -2192,7 +2337,7 @@
           const body = {
             message: ghConfig.commitMessage || 'Update air fryer recipes',
             content: utf8ToBase64(JSON.stringify(payloadObj, null, 2)),
-            branch: FIXED_REPO.branch
+            branch: ghConfig.branch || 'main'
           };
           if (ghConfig.sha) {
             body.sha = ghConfig.sha;
@@ -2208,14 +2353,15 @@
           });
 
           if (!putRes.ok) {
+            if (putRes.status === 401) {
+              throw new Error(handleInvalidTokenError(401));
+            }
             let errMsg = `GitHub PUT failed (${putRes.status}).`;
             try {
               const errJson = await putRes.json();
               if (errJson && errJson.message) errMsg = errJson.message;
             } catch (_) {}
-            if (putRes.status === 401 || /bad credentials/i.test(errMsg)) {
-              errMsg = 'Bad credentials (401): your GitHub token is invalid, expired, or revoked. Enter a valid token in GitHub Sync.';
-            } else if (putRes.status === 409) {
+            if (putRes.status === 409) {
               ghConfig.sha = '';
               saveGhConfig();
             }
@@ -2232,7 +2378,7 @@
           populateGhModalInputs();
 
           setSyncStatus('Synced with GitHub', 'ok');
-          const msg = `Pushed ${recipes.length} recipe${recipes.length === 1 ? '' : 's'} to ${FIXED_REPO.owner}/${FIXED_REPO.repo}/${FIXED_REPO.path}.`;
+          const msg = `Pushed ${recipes.length} recipe${recipes.length === 1 ? '' : 's'} to ${ghConfig.owner}/${ghConfig.repo}/${ghConfig.path}.`;
           if (!silent) {
             setGhFeedback(msg, false);
             showToast(msg);
@@ -2240,7 +2386,7 @@
           return true;
         } catch (err) {
           console.error('Push error:', err);
-          setSyncStatus('Auth / Push Error (Cached)', 'error');
+          setSyncStatus('Push Error (Cached)', 'error');
           const msg = `Push failed: ${err && err.message ? err.message : 'Check token permissions.'}`;
           if (!silent) {
             setGhFeedback(msg, true);
@@ -2257,18 +2403,23 @@
         renderAll();
         if (toastText) showToast(toastText);
 
-        const shouldPush = attemptAutoPush || (ghConfig.autoPushOnSave && ghConfig.token);
+        const shouldPush =
+          attemptAutoPush || (ghConfig.autoPushOnSave && ghConfig.owner && ghConfig.repo && ghConfig.token);
+
         if (shouldPush) {
           if (!ghConfig.token) {
             setSyncStatus('Token Needed to Push', 'neutral');
+            showToast(`${toastText || 'Saved locally.'} Add a token in GitHub Sync to auto-push.`);
             return;
           }
           const pushed = await pushRecipesToGitHub({ silent: false });
           if (pushed) {
             await pullRecipesFromGitHub({ silent: true });
           }
-        } else {
+        } else if (ghConfig.owner && ghConfig.repo) {
           setSyncStatus('Unsynced Local Changes', 'neutral');
+        } else {
+          setSyncStatus('Local Cache', 'neutral');
         }
       }
 
@@ -2302,7 +2453,10 @@
         dom.categoryPills.innerHTML = '';
 
         CATEGORIES.forEach((cat) => {
-          const count = cat === 'All' ? recipes.length : recipes.filter((r) => r.category === cat).length;
+          const count =
+            cat === 'All'
+              ? recipes.length
+              : recipes.filter((r) => r.category === cat).length;
           const isSelected = activeCategory === cat;
 
           const btn = document.createElement('button');
@@ -2331,9 +2485,7 @@
           dom.emptyState.classList.remove('hidden');
           if (dom.emptyTitle) dom.emptyTitle.textContent = 'Your air fryer book is empty';
           if (dom.emptyDesc) {
-            dom.emptyDesc.textContent = ghConfig.token
-              ? 'Tap Add Recipe to create your first recipe, or tap Refresh to pull from GitHub.'
-              : 'Tap Refresh to pull recipes from GitHub, or add a token in GitHub Sync to edit and push.';
+            dom.emptyDesc.textContent = 'Tap Refresh to pull recipes from GitHub or add a new recipe with a GitHub token.';
           }
           return;
         }
@@ -2343,13 +2495,18 @@
           dom.recipeGrid.classList.add('hidden');
           dom.emptyState.classList.remove('hidden');
           if (dom.emptyTitle) dom.emptyTitle.textContent = 'No recipes match that filter';
-          if (dom.emptyDesc) dom.emptyDesc.textContent = 'Try clearing your search or selecting All.';
+          if (dom.emptyDesc) {
+            dom.emptyDesc.textContent = 'Try clearing your search or selecting All.';
+          }
           return;
         }
 
         dom.emptyState.classList.add('hidden');
         dom.recipeGrid.classList.remove('hidden');
-        dom.recipeCountText.textContent = visible.length === 1 ? '1 recipe' : `${visible.length} recipes`;
+        dom.recipeCountText.textContent =
+          visible.length === 1 ? '1 recipe' : `${visible.length} recipes`;
+
+        const hasToken = Boolean(ghConfig && ghConfig.token && ghConfig.token.trim());
 
         visible.forEach((recipe) => {
           const card = document.createElement('article');
@@ -2364,7 +2521,7 @@
             <div style="display:flex;flex-direction:column;gap:14px;min-width:0;">
               <div class="card-top">
                 <span class="cat-tag wrap-copy">${escapeHtml(recipe.category)}</span>
-                <div class="card-actions ${ghConfig.token && ghConfig.token.trim() ? '' : 'hidden'}">
+                <div class="card-actions ${hasToken ? '' : 'hidden'}">
                   <button type="button" class="card-mini-btn cursor-pointer">Edit</button>
                   <button type="button" class="card-mini-btn danger cursor-pointer">Delete</button>
                 </div>
@@ -2384,7 +2541,7 @@
 
               <div class="meta-badges">
                 <span class="temp-pill wrap-copy">${escapeHtml(recipe.temperature)}</span>
-                <span class="time-pill">${recipe.minutes} min</span>
+                <span class="time-pill">⏱️ ${recipe.minutes} min</span>
                 <span class="cat-tag">${recipe.ingredients.length} ing &middot; ${recipe.steps.length} steps</span>
                 ${
                   recipe.shakeNote
@@ -2456,11 +2613,13 @@
         renderRecipeCards();
       }
 
-      // Preserves leading quantities like "2 potatoes" while stripping list markers
-      function parseLines(text) {
+      function parseLines(text, { stripLeadingNumbers = false } = {}) {
+        const pattern = stripLeadingNumbers
+          ? /^(?:[-*•]+|\d+[.)])\s+/
+          : /^[-*•]+\s+/;
         return String(text || '')
           .split(/\r?\n/)
-          .map((line) => line.replace(/^\s*(?:[-*•]\s+|\d+[.)]\s+)/, '').trim())
+          .map((line) => line.replace(pattern, '').trim())
           .filter(Boolean);
       }
 
@@ -2471,7 +2630,9 @@
       }
 
       function renderLabelPresetPicker() {
-        const chips = dom.labelPresetPicker ? dom.labelPresetPicker.querySelectorAll('.label-preset-chip') : [];
+        const chips = dom.labelPresetPicker
+          ? dom.labelPresetPicker.querySelectorAll('.label-preset-chip')
+          : [];
         chips.forEach((chip) => {
           const lbl = chip.getAttribute('data-label') || '';
           const active = selectedFormLabels.includes(lbl);
@@ -2539,11 +2700,13 @@
 
         renderLabelPresetPicker();
         dom.recipeModal.classList.remove('hidden');
+        syncBodyScrollLock();
         if (dom.titleInput) dom.titleInput.focus();
       }
 
       function closeRecipeForm() {
         if (dom.recipeModal) dom.recipeModal.classList.add('hidden');
+        syncBodyScrollLock();
       }
 
       async function handleSaveRecipe(event) {
@@ -2557,8 +2720,8 @@
         const minutes = dom.minutesInput ? Number(dom.minutesInput.value) : NaN;
         const shakeNote = dom.shakeNoteInput ? dom.shakeNoteInput.value.trim() : '';
         const labels = selectedFormLabels.slice();
-        const ingredients = parseLines(dom.ingredientsInput ? dom.ingredientsInput.value : '');
-        const steps = parseLines(dom.stepsInput ? dom.stepsInput.value : '');
+        const ingredients = parseLines(dom.ingredientsInput ? dom.ingredientsInput.value : '', { stripLeadingNumbers: false });
+        const steps = parseLines(dom.stepsInput ? dom.stepsInput.value : '', { stripLeadingNumbers: true });
         const notes = dom.notesInput ? dom.notesInput.value.trim() : '';
 
         if (!title) {
@@ -2636,11 +2799,13 @@
           dom.deleteModalMessage.textContent = `Remove "${recipe.title}" from your recipes?`;
         }
         dom.deleteModal.classList.remove('hidden');
+        syncBodyScrollLock();
       }
 
       function closeDeleteModal() {
         pendingDeleteId = null;
         if (dom.deleteModal) dom.deleteModal.classList.add('hidden');
+        syncBodyScrollLock();
       }
 
       async function confirmDeleteRecipe() {
@@ -2660,7 +2825,9 @@
           }
         }
 
-        await persistRecipesAfterMutation(target ? `Deleted "${target.title}".` : 'Deleted recipe.');
+        await persistRecipesAfterMutation(
+          target ? `Deleted "${target.title}".` : 'Deleted recipe.'
+        );
       }
 
       function openClearAllStep2() {
@@ -2676,6 +2843,7 @@
         if (dom.clearPhraseInput) dom.clearPhraseInput.value = '';
         if (dom.clearFinalWipeBtn) dom.clearFinalWipeBtn.disabled = true;
         dom.clearAllModal.classList.remove('hidden');
+        syncBodyScrollLock();
         if (dom.clearPhraseInput) dom.clearPhraseInput.focus();
       }
 
@@ -2683,6 +2851,7 @@
         if (dom.clearPhraseInput) dom.clearPhraseInput.value = '';
         if (dom.clearFinalWipeBtn) dom.clearFinalWipeBtn.disabled = true;
         if (dom.clearAllModal) dom.clearAllModal.classList.add('hidden');
+        syncBodyScrollLock();
       }
 
       function syncClearPhraseGate() {
@@ -2697,6 +2866,64 @@
         activeCategory = 'All';
         closeCookMode();
         await persistRecipesAfterMutation('Cleared all recipes.');
+      }
+
+      function stopCookTimer() {
+        if (timerIntervalId !== null) {
+          clearInterval(timerIntervalId);
+          timerIntervalId = null;
+        }
+        if (dom.cookTimerToggleBtn) {
+          dom.cookTimerToggleBtn.textContent = 'Start';
+        }
+      }
+
+      function formatTimerClock(totalSec) {
+        const safe = Math.max(0, Math.floor(totalSec));
+        const mins = Math.floor(safe / 60);
+        const secs = safe % 60;
+        return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+      }
+
+      function updateCookTimerDisplay() {
+        if (dom.cookTimerDisplay) {
+          dom.cookTimerDisplay.textContent = formatTimerClock(timerSecondsRemaining);
+        }
+      }
+
+      function resetCookTimer(minutes) {
+        stopCookTimer();
+        timerDefaultMinutes = Math.max(1, Number(minutes) || 12);
+        timerSecondsRemaining = timerDefaultMinutes * 60;
+        updateCookTimerDisplay();
+      }
+
+      function toggleCookTimer() {
+        if (timerIntervalId !== null) {
+          stopCookTimer();
+          return;
+        }
+        if (timerSecondsRemaining <= 0) {
+          timerSecondsRemaining = timerDefaultMinutes * 60;
+        }
+        if (dom.cookTimerToggleBtn) {
+          dom.cookTimerToggleBtn.textContent = 'Pause';
+        }
+        timerIntervalId = setInterval(() => {
+          timerSecondsRemaining -= 1;
+          updateCookTimerDisplay();
+          if (timerSecondsRemaining <= 0) {
+            timerSecondsRemaining = 0;
+            updateCookTimerDisplay();
+            stopCookTimer();
+            showToast('Air fryer timer finished! Check your basket.');
+          }
+        }, 1000);
+      }
+
+      function addMinuteToCookTimer() {
+        timerSecondsRemaining += 60;
+        updateCookTimerDisplay();
       }
 
       function refreshIngredientCheckStates() {
@@ -2725,11 +2952,12 @@
         if (!recipe) return;
 
         activeCookId = recipe.id;
+        resetCookTimer(recipe.minutes);
 
         if (dom.cookCategory) dom.cookCategory.textContent = recipe.category;
         if (dom.cookTitle) dom.cookTitle.textContent = recipe.title;
         if (dom.cookTempBadge) dom.cookTempBadge.textContent = recipe.temperature;
-        if (dom.cookTimeBadge) dom.cookTimeBadge.textContent = `${recipe.minutes} min`;
+        if (dom.cookTimeBadge) dom.cookTimeBadge.textContent = `⏱️ ${recipe.minutes} min`;
 
         if (dom.cookShakeBadge) {
           if (recipe.shakeNote) {
@@ -2798,7 +3026,8 @@
           };
         }
         if (dom.cookPositionLabel) {
-          dom.cookPositionLabel.textContent = curIdx !== -1 ? `${curIdx + 1} of ${pool.length}` : '';
+          dom.cookPositionLabel.textContent =
+            curIdx !== -1 ? `${curIdx + 1} of ${pool.length}` : '';
         }
 
         if (dom.cookEditBtn) {
@@ -2816,11 +3045,14 @@
         }
 
         dom.cookModal.classList.remove('hidden');
+        syncBodyScrollLock();
       }
 
       function closeCookMode() {
+        stopCookTimer();
         activeCookId = null;
         if (dom.cookModal) dom.cookModal.classList.add('hidden');
+        syncBodyScrollLock();
       }
 
       function openGitHubModal() {
@@ -2828,10 +3060,12 @@
         clearGhFeedback();
         populateGhModalInputs();
         dom.githubModal.classList.remove('hidden');
+        syncBodyScrollLock();
       }
 
       function closeGitHubModal() {
         if (dom.githubModal) dom.githubModal.classList.add('hidden');
+        syncBodyScrollLock();
       }
 
       function bindEvents() {
@@ -2845,9 +3079,8 @@
           });
         }
 
-        const triggerRefresh = () => pullRecipesFromGitHub({ silent: false });
+        const triggerRefresh = () => pullRecipesFromGitHub({ silent: false, force: true });
         if (dom.refreshBtn) dom.refreshBtn.addEventListener('click', triggerRefresh);
-        if (dom.refreshFilterBtn) dom.refreshFilterBtn.addEventListener('click', triggerRefresh);
         if (dom.emptyRefreshBtn) dom.emptyRefreshBtn.addEventListener('click', triggerRefresh);
 
         if (dom.openGitHubBtn) dom.openGitHubBtn.addEventListener('click', openGitHubModal);
@@ -2887,14 +3120,14 @@
         }
 
         if (dom.pullFromGitHubBtn) {
-          dom.pullFromGitHubBtn.addEventListener('click', () => pullRecipesFromGitHub({ silent: false }));
+          dom.pullFromGitHubBtn.addEventListener('click', () => pullRecipesFromGitHub({ silent: false, force: true }));
         }
         if (dom.pushToGitHubBtn) {
           dom.pushToGitHubBtn.addEventListener('click', () => pushRecipesToGitHub({ silent: false }));
         }
         if (dom.quickPushBtn) {
           dom.quickPushBtn.addEventListener('click', () => {
-            if (!ghConfig.token) {
+            if (!ghConfig.owner || !ghConfig.repo || !ghConfig.token) {
               openGitHubModal();
               setGhFeedback('Enter your GitHub Token first to push recipes.', true);
               return;
@@ -2928,6 +3161,9 @@
           dom.deselectAllLabelsBtn.addEventListener('click', deselectAllLabels);
         }
 
+        if (dom.cookTimerToggleBtn) dom.cookTimerToggleBtn.addEventListener('click', toggleCookTimer);
+        if (dom.cookTimerAddMinBtn) dom.cookTimerAddMinBtn.addEventListener('click', addMinuteToCookTimer);
+        if (dom.cookTimerResetBtn) dom.cookTimerResetBtn.addEventListener('click', () => resetCookTimer(timerDefaultMinutes));
         if (dom.cookExitBtn) dom.cookExitBtn.addEventListener('click', closeCookMode);
 
         if (dom.deleteCancelBtn) dom.deleteCancelBtn.addEventListener('click', closeDeleteModal);
@@ -2988,7 +3224,7 @@
         bindEvents();
         renderAll();
 
-        if (ghConfig.autoPullOnLoad) {
+        if (ghConfig.autoPullOnLoad && ghConfig.owner && ghConfig.repo) {
           pullRecipesFromGitHub({ silent: true });
         }
       } catch (err) {
