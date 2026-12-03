@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>air fryer</title>
+  <title>air fryer recipes</title>
   <!-- Favicon using repo logo with inline tvv basket fallback -->
   <link
     id="appFavicon"
@@ -13,19 +13,6 @@
   />
   <!-- Tailwind CSS & Editorial/UI fonts -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
-            editorial: ['Fraunces', 'Georgia', 'serif']
-          }
-        }
-      }
-    };
-  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -103,7 +90,6 @@
       font-family: 'Fraunces', Georgia, serif;
     }
 
-    /* Ensures long ingredient, step, and tweak descriptions wrap cleanly */
     .wrap-copy {
       overflow-wrap: anywhere;
       word-break: break-word;
@@ -152,7 +138,6 @@
       }
     }
 
-    /* Header */
     .site-header {
       position: sticky;
       top: 0;
@@ -218,7 +203,7 @@
 
     .brand-title {
       margin: 0;
-      font-size: 22px;
+      font-size: 24px;
       font-weight: 700;
       line-height: 1.15;
       letter-spacing: -0.02em;
@@ -226,7 +211,7 @@
 
     @media (min-width: 640px) {
       .brand-title {
-        font-size: 26px;
+        font-size: 28px;
       }
     }
 
@@ -235,8 +220,8 @@
       align-items: center;
       gap: 6px;
       border-radius: 999px;
-      padding: 3px 10px;
-      font-size: 12px;
+      padding: 4px 12px;
+      font-size: 13px;
       font-weight: 600;
       border: 1px solid var(--border-soft);
       background-color: var(--bg-elevated);
@@ -290,8 +275,8 @@
     .theme-btn {
       border: 0;
       border-radius: 8px;
-      padding: 7px 10px;
-      font-size: 12px;
+      padding: 8px 12px;
+      font-size: 13px;
       font-weight: 600;
       font-family: inherit;
       background: transparent;
@@ -313,11 +298,11 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 8px;
       border: 0;
       border-radius: 12px;
-      padding: 10px 16px;
-      font-size: 13px;
+      padding: 11px 16px;
+      font-size: 14px;
       font-weight: 600;
       font-family: inherit;
       background-color: var(--accent);
@@ -339,10 +324,10 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 8px;
       border-radius: 12px;
-      padding: 10px 14px;
-      font-size: 13px;
+      padding: 11px 16px;
+      font-size: 14px;
       font-weight: 600;
       font-family: inherit;
       background-color: var(--bg-elevated);
@@ -365,10 +350,10 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 8px;
       border-radius: 12px;
-      padding: 10px 14px;
-      font-size: 13px;
+      padding: 11px 16px;
+      font-size: 14px;
       font-weight: 600;
       font-family: inherit;
       border: 1px solid transparent;
@@ -405,7 +390,6 @@
       cursor: not-allowed;
     }
 
-    /* Toast */
     .toast-box {
       margin-top: 16px;
       border-radius: 16px;
@@ -433,7 +417,6 @@
       flex-shrink: 0;
     }
 
-    /* Main */
     .main-content {
       flex: 1;
       padding-top: 24px;
@@ -481,7 +464,7 @@
       width: 100%;
       border-radius: 12px;
       padding: 12px 14px;
-      font-size: 14px;
+      font-size: 15px;
       font-family: inherit;
       background-color: var(--bg-surface);
       border: 1px solid var(--border-soft);
@@ -490,7 +473,7 @@
     }
 
     .search-input {
-      padding-left: 40px;
+      padding-left: 42px;
     }
 
     .field-surface:focus {
@@ -524,7 +507,7 @@
     .pill-btn {
       flex-shrink: 0;
       border-radius: 999px;
-      padding: 8px 16px;
+      padding: 9px 16px;
       font-size: 13px;
       font-weight: 600;
       font-family: inherit;
@@ -547,7 +530,6 @@
       color: var(--text-muted);
     }
 
-    /* Recipe Grid & Cards */
     .recipe-grid {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
@@ -639,7 +621,7 @@
 
     .card-title {
       margin: 0;
-      font-size: 20px;
+      font-size: 21px;
       font-weight: 700;
       line-height: 1.3;
     }
@@ -649,7 +631,7 @@
       flex-wrap: wrap;
       align-items: center;
       gap: 8px;
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 700;
       min-width: 0;
     }
@@ -690,10 +672,10 @@
       margin: 0;
       padding: 0;
       list-style: none;
-      font-size: 14px;
+      font-size: 15px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 7px;
       min-width: 0;
     }
 
@@ -714,8 +696,8 @@
       border-radius: 16px;
       border: 1px solid var(--border-soft);
       background-color: var(--bg-elevated);
-      padding: 10px 14px;
-      font-size: 12px;
+      padding: 11px 14px;
+      font-size: 13px;
       color: var(--text-muted);
       min-width: 0;
     }
@@ -728,7 +710,6 @@
       width: 100%;
     }
 
-    /* Empty State */
     .empty-state {
       border-radius: 24px;
       border: 1px dashed var(--border-strong);
@@ -772,7 +753,6 @@
       color: var(--text-muted);
     }
 
-    /* Modals */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -913,8 +893,8 @@
 
     .field-label {
       display: block;
-      margin-bottom: 6px;
-      font-size: 11px;
+      margin-bottom: 7px;
+      font-size: 12px;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.06em;
@@ -944,26 +924,6 @@
       font-weight: 600;
       font-family: inherit;
       text-decoration: underline;
-    }
-
-    .checkbox-card {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      border-radius: 16px;
-      border: 1px solid var(--border-soft);
-      background-color: var(--bg-surface);
-      padding: 14px;
-      font-size: 14px;
-      min-width: 0;
-    }
-
-    .checkbox-card input[type="checkbox"] {
-      margin-top: 2px;
-      width: 16px;
-      height: 16px;
-      flex-shrink: 0;
-      accent-color: var(--accent);
     }
 
     .meta-strip {
@@ -1026,7 +986,6 @@
       font-weight: 500;
     }
 
-    /* Cook Mode */
     .cook-pill {
       display: inline-flex;
       align-items: center;
@@ -1229,14 +1188,9 @@
     <!-- Sticky Top Header -->
     <header class="site-header">
       <div class="container-inner header-inner">
-        <!-- Logo + "airfryer" next to logo -->
         <div class="brand-row">
           <div class="logo-frame">
-            <img
-              id="brandLogoImg"
-              src="./logo.png"
-              alt="tvv air fryer logo"
-            />
+            <img id="brandLogoImg" src="./logo.png" alt="air fryer logo" />
             <svg id="brandLogoFallbackSvg" class="hidden" viewBox="0 0 120 84" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
               <defs>
                 <linearGradient id="tvvGrad" x1="14" y1="10" x2="104" y2="78" gradientUnits="userSpaceOnUse">
@@ -1262,7 +1216,6 @@
           </div>
         </div>
 
-        <!-- Controls: Theme + Refresh + GitHub Sync + Add Recipe -->
         <div class="header-controls">
           <div class="theme-group" role="group" aria-label="Theme mode">
             <button type="button" id="themeLightBtn" class="theme-btn cursor-pointer">Light</button>
@@ -1330,7 +1283,6 @@
 
       <section aria-label="Recipes" style="display:flex;flex-direction:column;gap:14px;min-width:0;">
         <p id="recipeCountText" class="count-label"></p>
-
         <div id="recipeGrid" class="recipe-grid"></div>
 
         <div id="emptyState" class="hidden empty-state">
@@ -1525,7 +1477,7 @@
     </div>
   </div>
 
-  <!-- Cook Mode Modal (No Countdown Timer, Prev / Next & Exit) -->
+  <!-- Cook Mode Modal -->
   <div id="cookModal" class="hidden modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="cookTitle">
     <div class="modal-panel wide">
       <div class="modal-header">
@@ -1598,7 +1550,7 @@
     </div>
   </div>
 
-  <!-- Multi-step Clear All Modal (Click Clear All -> Type CLEAR -> Confirm Wipe) -->
+  <!-- Multi-step Clear All Modal -->
   <div id="clearAllModal" class="hidden modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="clearAllModalTitle">
     <div class="modal-panel narrow">
       <div class="modal-body">
@@ -1607,7 +1559,7 @@
         </div>
         <h2 id="clearAllModalTitle" class="font-editorial modal-title wrap-copy">Wipe all saved recipes?</h2>
         <p class="wrap-copy" style="margin:0;font-size:14px;line-height:1.5;color:var(--text-muted);">
-          This removes every recipe from your local cache (and from GitHub if Auto-push is enabled or you Push afterward). Type <strong style="color:var(--text-main);">CLEAR</strong> below to unlock final confirmation.
+          This removes every recipe from your local cache (and from GitHub when you Push afterward). Type <strong style="color:var(--text-main);">CLEAR</strong> below to unlock final confirmation.
         </p>
         <div style="min-width:0;">
           <label for="clearPhraseInput" class="field-label">Type CLEAR to unlock</label>
@@ -1631,11 +1583,15 @@
       const CATEGORIES = ['All', 'Quick Bites', 'Snacks', 'Mains', 'Sides', 'Desserts'];
       const LOGO_CANDIDATES = ['./logo.png', './logo.svg', 'logo.png', 'logo.svg'];
 
-      const DEFAULT_GH_CONFIG = {
+      const FIXED_REPO = {
         owner: 'taaavi1',
         repo: 'air_fryer',
         path: 'recipes.json',
-        branch: 'main',
+        branch: 'main'
+      };
+
+      const DEFAULT_GH_CONFIG = {
+        ...FIXED_REPO,
         token: '',
         commitMessage: 'Update air fryer recipes',
         autoPullOnLoad: true,
@@ -1759,19 +1715,35 @@
           .replace(/'/g, '&#39;');
       }
 
-      // Picks short labels from custom input or auto-detects from recipe details
+      // Formats raw temperature input consistently with degree/unit and thermometer emoji
+      function formatTemperatureDisplay(rawTemp) {
+        const cleaned = String(rawTemp ?? '').trim();
+        if (!cleaned) return '🌡️ 190°C';
+        if (cleaned.startsWith('🌡️') || cleaned.startsWith('🔥')) return cleaned;
+
+        const hasF = /\bf\b|°f|fahrenheit/i.test(cleaned);
+        const hasC = /\bc\b|°c|celsius/i.test(cleaned);
+        const numMatch = cleaned.match(/-?\d+(?:\.\d+)?/);
+
+        if (numMatch) {
+          const num = numMatch[0];
+          const unit = hasF ? '°F' : '°C';
+          return `🌡️ ${num}${unit}`;
+        }
+
+        if (!hasC && !hasF) {
+          return `🌡️ ${cleaned}°C`;
+        }
+        return `🌡️ ${cleaned}`;
+      }
+
       function getRecipeFoodLabels(recipe) {
         if (recipe) {
           if (Array.isArray(recipe.labels) && recipe.labels.length) {
-            return recipe.labels
-              .map((item) => String(item || '').trim())
-              .filter(Boolean);
+            return recipe.labels.map((item) => String(item || '').trim()).filter(Boolean);
           }
           if (typeof recipe.icon === 'string' && recipe.icon.trim()) {
-            return recipe.icon
-              .split(/[,\n]+/)
-              .map((item) => item.trim())
-              .filter(Boolean);
+            return recipe.icon.split(/[,\n]+/).map((item) => item.trim()).filter(Boolean);
           }
         }
         const text = `${recipe.title || ''} ${recipe.category || ''} ${(recipe.ingredients || []).join(' ')}`.toLowerCase();
@@ -1825,7 +1797,6 @@
         if (dom.refreshIcon) dom.refreshIcon.classList.toggle('spin-refresh', active);
       }
 
-      // Loads repo logo (logo.png / logo.svg) for header & browser tab favicon with SVG fallback
       function initBrandLogoAndFavicon() {
         let idx = 0;
 
@@ -1902,17 +1873,12 @@
         applyTheme();
       }
 
-      function formatTemperatureDisplay(rawTemp) {
-        const cleaned = String(rawTemp ?? '').trim();
-        return cleaned || '190°C';
-      }
-
       function normalizeRecipe(raw, fallbackId) {
         if (!raw || typeof raw !== 'object') return null;
         const title = typeof raw.title === 'string' ? raw.title.trim() : '';
         if (!title) return null;
 
-        let temperature = '190°C';
+        let temperature = '🌡️ 190°C';
         if (raw.temperature !== undefined && raw.temperature !== null && String(raw.temperature).trim() !== '') {
           temperature = formatTemperatureDisplay(raw.temperature);
         } else if (raw.temp !== undefined && raw.temp !== null && String(raw.temp).trim() !== '') {
@@ -1944,9 +1910,7 @@
           : typeof raw.icon === 'string' && raw.icon.trim()
           ? raw.icon.split(/[,\n]+/)
           : [];
-        const labels = rawLabels
-          .map((lbl) => String(lbl || '').trim())
-          .filter(Boolean);
+        const labels = rawLabels.map((lbl) => String(lbl || '').trim()).filter(Boolean);
 
         const ingredients = Array.isArray(raw.ingredients)
           ? raw.ingredients.map((s) => String(s).trim()).filter(Boolean)
@@ -1999,10 +1963,7 @@
           ghConfig = { ...DEFAULT_GH_CONFIG };
         }
 
-        if (!ghConfig.owner) ghConfig.owner = 'taaavi1';
-        if (!ghConfig.repo) ghConfig.repo = 'air_fryer';
-        if (!ghConfig.path) ghConfig.path = 'recipes.json';
-        if (!ghConfig.branch) ghConfig.branch = 'main';
+        ghConfig = { ...ghConfig, ...FIXED_REPO };
         if (typeof ghConfig.autoPullOnLoad !== 'boolean') ghConfig.autoPullOnLoad = true;
         if (typeof ghConfig.autoPushOnSave !== 'boolean') ghConfig.autoPushOnSave = true;
 
@@ -2022,6 +1983,7 @@
       }
 
       function saveGhConfig() {
+        ghConfig = { ...ghConfig, ...FIXED_REPO };
         try {
           localStorage.setItem(GH_CONFIG_KEY, JSON.stringify(ghConfig));
         } catch (_) {}
@@ -2047,25 +2009,14 @@
       }
 
       function readFormIntoGhConfig() {
-        ghConfig.owner = (dom.ghOwnerInput ? dom.ghOwnerInput.value.trim() : '') || 'taaavi1';
-        ghConfig.repo = (dom.ghRepoInput ? dom.ghRepoInput.value.trim() : '') || 'air_fryer';
-        ghConfig.path = ((dom.ghPathInput ? dom.ghPathInput.value.trim() : '') || 'recipes.json').replace(/^\/+/, '');
-        ghConfig.branch = (dom.ghBranchInput ? dom.ghBranchInput.value.trim() : '') || 'main';
+        ghConfig = { ...ghConfig, ...FIXED_REPO };
         ghConfig.token = dom.ghTokenInput ? dom.ghTokenInput.value.trim() : '';
         ghConfig.commitMessage = (dom.ghCommitMsgInput ? dom.ghCommitMsgInput.value.trim() : '') || 'Update air fryer recipes';
-        ghConfig.autoPullOnLoad = dom.ghAutoPullInput ? Boolean(dom.ghAutoPullInput.checked) : true;
-        ghConfig.autoPushOnSave = dom.ghAutoPushInput ? Boolean(dom.ghAutoPushInput.checked) : true;
       }
 
       function populateGhModalInputs() {
-        if (dom.ghOwnerInput) dom.ghOwnerInput.value = ghConfig.owner;
-        if (dom.ghRepoInput) dom.ghRepoInput.value = ghConfig.repo;
-        if (dom.ghPathInput) dom.ghPathInput.value = ghConfig.path || 'recipes.json';
-        if (dom.ghBranchInput) dom.ghBranchInput.value = ghConfig.branch || 'main';
         if (dom.ghTokenInput) dom.ghTokenInput.value = ghConfig.token;
         if (dom.ghCommitMsgInput) dom.ghCommitMsgInput.value = ghConfig.commitMessage || 'Update air fryer recipes';
-        if (dom.ghAutoPullInput) dom.ghAutoPullInput.checked = Boolean(ghConfig.autoPullOnLoad);
-        if (dom.ghAutoPushInput) dom.ghAutoPushInput.checked = Boolean(ghConfig.autoPushOnSave);
         if (dom.ghShaDisplay) dom.ghShaDisplay.textContent = ghConfig.sha ? ghConfig.sha.slice(0, 12) : 'none';
         if (dom.ghLastSyncDisplay) {
           dom.ghLastSyncDisplay.textContent = ghConfig.lastSyncAt
@@ -2087,25 +2038,8 @@
         dom.ghFeedbackBox.classList.add('hidden');
       }
 
-      function validateGhConfig({ requireToken = false } = {}) {
-        if (!ghConfig.owner || !ghConfig.repo || !ghConfig.path) {
-          return 'Please enter GitHub Owner, Repository, and File Path.';
-        }
-        if (requireToken && !ghConfig.token) {
-          return 'Please enter a GitHub Personal Access Token to push changes.';
-        }
-        return '';
-      }
-
       function buildContentsUrl() {
-        const owner = encodeURIComponent(ghConfig.owner);
-        const repo = encodeURIComponent(ghConfig.repo);
-        const encodedPath = ghConfig.path
-          .split('/')
-          .filter(Boolean)
-          .map(encodeURIComponent)
-          .join('/');
-        return `https://api.github.com/repos/${owner}/${repo}/contents/${encodedPath}`;
+        return `https://api.github.com/repos/${encodeURIComponent(FIXED_REPO.owner)}/${encodeURIComponent(FIXED_REPO.repo)}/contents/${encodeURIComponent(FIXED_REPO.path)}`;
       }
 
       function buildGhHeaders(includeAuth = false) {
@@ -2120,25 +2054,14 @@
       }
 
       async function pullRecipesFromGitHub({ silent = false } = {}) {
-        if (typeof fetch !== 'function') return false;
-        const validationError = validateGhConfig({ requireToken: false });
-        if (validationError) {
-          if (!silent) {
-            setGhFeedback(validationError, true);
-            showToast(validationError);
-          }
-          return false;
-        }
-
-        if (isSyncing) return false;
+        if (typeof fetch !== 'function' || isSyncing) return false;
         isSyncing = true;
         setRefreshingState(true);
         setSyncStatus('Pulling...', 'busy');
         if (!silent) clearGhFeedback();
 
         try {
-          const branchParam = encodeURIComponent(ghConfig.branch || 'main');
-          const url = `${buildContentsUrl()}?ref=${branchParam}&_t=${Date.now()}`;
+          const url = `${buildContentsUrl()}?ref=${encodeURIComponent(FIXED_REPO.branch)}&_t=${Date.now()}`;
           const res = await fetch(url, {
             method: 'GET',
             headers: buildGhHeaders(Boolean(ghConfig.token)),
@@ -2151,7 +2074,7 @@
             saveGhConfig();
             populateGhModalInputs();
             setSyncStatus('File Not Yet on GitHub', 'neutral');
-            const msg = `"${ghConfig.path}" not found on ${ghConfig.branch}. Add a recipe to push it.`;
+            const msg = `"${FIXED_REPO.path}" not found on ${FIXED_REPO.branch}. Add a recipe to push it.`;
             if (!silent) {
               setGhFeedback(msg, false);
               showToast(msg);
@@ -2194,7 +2117,7 @@
           renderAll();
 
           setSyncStatus('Synced with GitHub', 'ok');
-          const msg = `Pulled ${recipes.length} recipe${recipes.length === 1 ? '' : 's'} from ${ghConfig.owner}/${ghConfig.repo}/${ghConfig.path}.`;
+          const msg = `Pulled ${recipes.length} recipe${recipes.length === 1 ? '' : 's'} from ${FIXED_REPO.owner}/${FIXED_REPO.repo}/${FIXED_REPO.path}.`;
           if (!silent) {
             setGhFeedback(msg, false);
             showToast(msg);
@@ -2203,7 +2126,7 @@
         } catch (err) {
           console.error('Pull error:', err);
           setSyncStatus('Sync Error (Cached)', 'error');
-          const errMsg = `Pull failed: ${err && err.message ? err.message : 'Check repo or path.'}`;
+          const errMsg = `Pull failed: ${err && err.message ? err.message : 'Check repo or network.'}`;
           if (!silent) {
             setGhFeedback(errMsg, true);
             showToast(errMsg);
@@ -2217,15 +2140,14 @@
 
       async function pushRecipesToGitHub({ silent = false } = {}) {
         if (typeof fetch !== 'function') return false;
-        const validationError = validateGhConfig({ requireToken: true });
-        if (validationError) {
+        if (!ghConfig.token) {
+          const msg = 'Please enter a GitHub Personal Access Token to push changes.';
           if (!silent) {
-            setGhFeedback(validationError, true);
-            showToast(validationError);
+            setGhFeedback(msg, true);
+            showToast(msg);
           }
           return false;
         }
-
         if (isSyncing) return false;
         isSyncing = true;
         setSyncStatus('Pushing...', 'busy');
@@ -2233,10 +2155,9 @@
 
         try {
           const url = buildContentsUrl();
-
           if (!ghConfig.sha) {
             try {
-              const checkUrl = `${url}?ref=${encodeURIComponent(ghConfig.branch || 'main')}&_t=${Date.now()}`;
+              const checkUrl = `${url}?ref=${encodeURIComponent(FIXED_REPO.branch)}&_t=${Date.now()}`;
               const checkRes = await fetch(checkUrl, {
                 method: 'GET',
                 headers: buildGhHeaders(true),
@@ -2258,7 +2179,7 @@
           const body = {
             message: ghConfig.commitMessage || 'Update air fryer recipes',
             content: utf8ToBase64(JSON.stringify(payloadObj, null, 2)),
-            branch: ghConfig.branch || 'main'
+            branch: FIXED_REPO.branch
           };
           if (ghConfig.sha) {
             body.sha = ghConfig.sha;
@@ -2296,7 +2217,7 @@
           populateGhModalInputs();
 
           setSyncStatus('Synced with GitHub', 'ok');
-          const msg = `Pushed ${recipes.length} recipe${recipes.length === 1 ? '' : 's'} to ${ghConfig.owner}/${ghConfig.repo}/${ghConfig.path}.`;
+          const msg = `Pushed ${recipes.length} recipe${recipes.length === 1 ? '' : 's'} to ${FIXED_REPO.owner}/${FIXED_REPO.repo}/${FIXED_REPO.path}.`;
           if (!silent) {
             setGhFeedback(msg, false);
             showToast(msg);
@@ -2321,23 +2242,18 @@
         renderAll();
         if (toastText) showToast(toastText);
 
-        const shouldPush =
-          attemptAutoPush || (ghConfig.autoPushOnSave && ghConfig.owner && ghConfig.repo && ghConfig.token);
-
+        const shouldPush = attemptAutoPush || (ghConfig.autoPushOnSave && ghConfig.token);
         if (shouldPush) {
           if (!ghConfig.token) {
             setSyncStatus('Token Needed to Push', 'neutral');
-            showToast(`${toastText || 'Saved locally.'} Add a token in GitHub Sync to auto-push.`);
             return;
           }
           const pushed = await pushRecipesToGitHub({ silent: false });
           if (pushed) {
             await pullRecipesFromGitHub({ silent: true });
           }
-        } else if (ghConfig.owner && ghConfig.repo) {
-          setSyncStatus('Unsynced Local Changes', 'neutral');
         } else {
-          setSyncStatus('Local Cache', 'neutral');
+          setSyncStatus('Unsynced Local Changes', 'neutral');
         }
       }
 
@@ -2371,10 +2287,7 @@
         dom.categoryPills.innerHTML = '';
 
         CATEGORIES.forEach((cat) => {
-          const count =
-            cat === 'All'
-              ? recipes.length
-              : recipes.filter((r) => r.category === cat).length;
+          const count = cat === 'All' ? recipes.length : recipes.filter((r) => r.category === cat).length;
           const isSelected = activeCategory === cat;
 
           const btn = document.createElement('button');
@@ -2403,7 +2316,9 @@
           dom.emptyState.classList.remove('hidden');
           if (dom.emptyTitle) dom.emptyTitle.textContent = 'Your air fryer book is empty';
           if (dom.emptyDesc) {
-            dom.emptyDesc.textContent = 'Tap Add Recipe to create your first recipe, or tap Refresh to pull from GitHub.';
+            dom.emptyDesc.textContent = ghConfig.token
+              ? 'Tap Add Recipe to create your first recipe, or tap Refresh to pull from GitHub.'
+              : 'Tap Refresh to pull recipes from GitHub, or add a token in GitHub Sync to edit and push.';
           }
           return;
         }
@@ -2413,16 +2328,13 @@
           dom.recipeGrid.classList.add('hidden');
           dom.emptyState.classList.remove('hidden');
           if (dom.emptyTitle) dom.emptyTitle.textContent = 'No recipes match that filter';
-          if (dom.emptyDesc) {
-            dom.emptyDesc.textContent = 'Try clearing your search or selecting All.';
-          }
+          if (dom.emptyDesc) dom.emptyDesc.textContent = 'Try clearing your search or selecting All.';
           return;
         }
 
         dom.emptyState.classList.add('hidden');
         dom.recipeGrid.classList.remove('hidden');
-        dom.recipeCountText.textContent =
-          visible.length === 1 ? '1 recipe' : `${visible.length} recipes`;
+        dom.recipeCountText.textContent = visible.length === 1 ? '1 recipe' : `${visible.length} recipes`;
 
         visible.forEach((recipe) => {
           const card = document.createElement('article');
@@ -2529,10 +2441,11 @@
         renderRecipeCards();
       }
 
+      // Preserves leading quantities like "2 potatoes" while stripping list markers
       function parseLines(text) {
         return String(text || '')
           .split(/\r?\n/)
-          .map((line) => line.replace(/^[-*•\d.)]+\s*/, '').trim())
+          .map((line) => line.replace(/^\s*(?:[-*•]\s+|\d+[.)]\s+)/, '').trim())
           .filter(Boolean);
       }
 
@@ -2542,11 +2455,8 @@
         dom.recipeFormError.classList.remove('hidden');
       }
 
-      // Renders active states for preset label buttons
       function renderLabelPresetPicker() {
-        const chips = dom.labelPresetPicker
-          ? dom.labelPresetPicker.querySelectorAll('.label-preset-chip')
-          : [];
+        const chips = dom.labelPresetPicker ? dom.labelPresetPicker.querySelectorAll('.label-preset-chip') : [];
         chips.forEach((chip) => {
           const lbl = chip.getAttribute('data-label') || '';
           const active = selectedFormLabels.includes(lbl);
@@ -2558,7 +2468,6 @@
         }
       }
 
-      // Toggles a preset label chip with no maximum limit
       function togglePresetLabel(lbl) {
         if (!lbl) return;
         const idx = selectedFormLabels.indexOf(lbl);
@@ -2570,7 +2479,6 @@
         renderLabelPresetPicker();
       }
 
-      // Clears all currently selected labels in the recipe form
       function deselectAllLabels() {
         selectedFormLabels = [];
         renderLabelPresetPicker();
@@ -2737,9 +2645,7 @@
           }
         }
 
-        await persistRecipesAfterMutation(
-          target ? `Deleted "${target.title}".` : 'Deleted recipe.'
-        );
+        await persistRecipesAfterMutation(target ? `Deleted "${target.title}".` : 'Deleted recipe.');
       }
 
       function openClearAllStep2() {
@@ -2806,7 +2712,6 @@
         activeCookId = recipe.id;
 
         if (dom.cookCategory) dom.cookCategory.textContent = recipe.category;
-        if (dom.cookIcon) dom.cookIcon.textContent = getRecipeFoodLabels(recipe).join(' · ');
         if (dom.cookTitle) dom.cookTitle.textContent = recipe.title;
         if (dom.cookTempBadge) dom.cookTempBadge.textContent = recipe.temperature;
         if (dom.cookTimeBadge) dom.cookTimeBadge.textContent = `${recipe.minutes} min`;
@@ -2878,8 +2783,7 @@
           };
         }
         if (dom.cookPositionLabel) {
-          dom.cookPositionLabel.textContent =
-            curIdx !== -1 ? `${curIdx + 1} of ${pool.length}` : '';
+          dom.cookPositionLabel.textContent = curIdx !== -1 ? `${curIdx + 1} of ${pool.length}` : '';
         }
 
         if (dom.cookEditBtn) {
@@ -2975,9 +2879,9 @@
         }
         if (dom.quickPushBtn) {
           dom.quickPushBtn.addEventListener('click', () => {
-            if (!ghConfig.owner || !ghConfig.repo || !ghConfig.token) {
+            if (!ghConfig.token) {
               openGitHubModal();
-              setGhFeedback('Enter your GitHub Owner, Repo, and Token first to push recipes.', true);
+              setGhFeedback('Enter your GitHub Token first to push recipes.', true);
               return;
             }
             pushRecipesToGitHub({ silent: false });
@@ -3069,7 +2973,7 @@
         bindEvents();
         renderAll();
 
-        if (ghConfig.autoPullOnLoad && ghConfig.owner && ghConfig.repo) {
+        if (ghConfig.autoPullOnLoad) {
           pullRecipesFromGitHub({ silent: true });
         }
       } catch (err) {
