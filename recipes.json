@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03T20:56:05.015Z",
+  "updatedAt": "2026-12-03T20:56:10.735Z",
   "recipes": [
     {
       "id": "recipe-1796328299631-n05f",
@@ -30,14 +30,14 @@
       "title": "Mustikamarinaadis grill-liha",
       "category": "Mains",
       "icon": "MAINS, SWEET, MEAT",
-      "temperature": "180",
-      "minutes": 18,
-      "shakeNote": "",
       "labels": [
         "MAINS",
         "SWEET",
         "MEAT"
       ],
+      "temperature": "180",
+      "minutes": 18,
+      "shakeNote": "",
       "ingredients": [
         "pakk Mustikamarinaadis grill-liha"
       ],
@@ -45,28 +45,6 @@
         "pane õhufritüür"
       ],
       "notes": ""
-    },
-    {
-      "id": "recipe-1796327456287-cqaw",
-      "title": "teredqw",
-      "category": "Quick Bites",
-      "icon": "",
-      "labels": [],
-      "temperature": "55°C",
-      "minutes": 15,
-      "shakeNote": "as",
-      "ingredients": [
-        "asdasdd2asdasdd2asdasdd2asdasdd2asdasdd2asdasdd2asdasdd2asdasdd2asdasdd2asdasdd2asdasdd2asdasdd2asdasdd2asdasdd2asdasdd2asdasdd2asdasdd",
-        "rf",
-        "f21"
-      ],
-      "steps": [
-        "sdqw",
-        "qwf",
-        "asdasdd2asdasdd2asdasdd2asdasdd2asdasdd2asdasdd2asdasdd2asdasdd2asdasdd2asdasdd2asdasdd2asdasdd2asdasdd2asdasdd2asdasdd2asdasdd2asdasdd\\",
-        "fw"
-      ],
-      "notes": "2"
     }
   ]
 }
