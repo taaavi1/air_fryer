@@ -2010,7 +2010,9 @@
 
       function readFormIntoGhConfig() {
         ghConfig = { ...ghConfig, ...FIXED_REPO };
-        ghConfig.token = dom.ghTokenInput ? dom.ghTokenInput.value.trim() : '';
+        // Strip accidental whitespace or wrapping quotes from pasted GitHub tokens
+        const rawToken = dom.ghTokenInput ? dom.ghTokenInput.value : '';
+        ghConfig.token = String(rawToken || '').trim().replace(/^["']+|["']+$/g, '');
         ghConfig.commitMessage = (dom.ghCommitMsgInput ? dom.ghCommitMsgInput.value.trim() : '') || 'Update air fryer recipes';
       }
 
@@ -2047,8 +2049,9 @@
           Accept: 'application/vnd.github+json',
           'X-GitHub-Api-Version': '2022-11-28'
         };
-        if (includeAuth && ghConfig.token) {
-          headers.Authorization = `Bearer ${ghConfig.token}`;
+        const cleanToken = String(ghConfig.token || '').trim().replace(/^["']+|["']+$/g, '');
+        if (includeAuth && cleanToken) {
+          headers.Authorization = `Bearer ${cleanToken}`;
         }
         return headers;
       }
@@ -2140,7 +2143,10 @@
 
       async function pushRecipesToGitHub({ silent = false } = {}) {
         if (typeof fetch !== 'function') return false;
-        if (!ghConfig.token) {
+        const cleanToken = String(ghConfig.token || '').trim().replace(/^["']+|["']+$/g, '');
+        ghConfig.token = cleanToken;
+
+        if (!cleanToken) {
           const msg = 'Please enter a GitHub Personal Access Token to push changes.';
           if (!silent) {
             setGhFeedback(msg, true);
@@ -2163,13 +2169,20 @@
                 headers: buildGhHeaders(true),
                 cache: 'no-store'
               });
+              if (checkRes.status === 401) {
+                throw new Error('Bad credentials (401). Check that your GitHub token is valid, not expired, and has repository write access.');
+              }
               if (checkRes.ok) {
                 const existingFile = await checkRes.json();
                 if (existingFile && typeof existingFile.sha === 'string') {
                   ghConfig.sha = existingFile.sha;
                 }
               }
-            } catch (_) {}
+            } catch (checkErr) {
+              if (checkErr && /Bad credentials|401/i.test(checkErr.message)) {
+                throw checkErr;
+              }
+            }
           }
 
           const payloadObj = {
@@ -2200,7 +2213,9 @@
               const errJson = await putRes.json();
               if (errJson && errJson.message) errMsg = errJson.message;
             } catch (_) {}
-            if (putRes.status === 409) {
+            if (putRes.status === 401 || /bad credentials/i.test(errMsg)) {
+              errMsg = 'Bad credentials (401): your GitHub token is invalid, expired, or revoked. Enter a valid token in GitHub Sync.';
+            } else if (putRes.status === 409) {
               ghConfig.sha = '';
               saveGhConfig();
             }
@@ -2225,7 +2240,7 @@
           return true;
         } catch (err) {
           console.error('Push error:', err);
-          setSyncStatus('Push Error (Cached)', 'error');
+          setSyncStatus('Auth / Push Error (Cached)', 'error');
           const msg = `Push failed: ${err && err.message ? err.message : 'Check token permissions.'}`;
           if (!silent) {
             setGhFeedback(msg, true);
