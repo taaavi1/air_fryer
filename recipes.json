@@ -1,20 +1,20 @@
 {
-  "updatedAt": "2026-12-03T20:56:10.735Z",
+  "updatedAt": "2026-12-03T20:57:38.341Z",
   "recipes": [
     {
       "id": "recipe-1796328299631-n05f",
       "title": "Friikad",
       "category": "Sides",
       "icon": "QUICK BITES, FRIES, CRISPY, SNACK",
+      "temperature": "195",
+      "minutes": 22,
+      "shakeNote": "Kas iga 11m tagant",
       "labels": [
         "QUICK BITES",
         "FRIES",
         "CRISPY",
         "SNACK"
       ],
-      "temperature": "195",
-      "minutes": 22,
-      "shakeNote": "Kas iga 11m tagant",
       "ingredients": [
         "g viilutatud kartulit",
         "supilusikatäis õli",
