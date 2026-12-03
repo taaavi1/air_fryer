@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03T20:04:59.631Z",
+  "updatedAt": "2026-12-03T20:05:15.454Z",
   "recipes": [
     {
       "id": "recipe-1796328299631-n05f",
@@ -19,7 +19,7 @@
     {
       "id": "recipe-1796328266655-ehok",
       "title": "asi",
-      "category": "Quick Bites",
+      "category": "Mains",
       "temperature": "123",
       "minutes": 12,
       "shakeNote": "21e",
