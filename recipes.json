@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-03T20:58:39.973Z",
+  "updatedAt": "2026-12-03T21:03:42.070Z",
   "recipes": [
     {
       "id": "recipe-1796328299631-n05f",
       "title": "Friikad",
       "category": "Sides",
       "icon": "QUICK BITES, FRIES, CRISPY, SNACK",
-      "temperature": "195",
+      "temperature": "🌡️ 195°C",
       "minutes": 22,
       "shakeNote": "SHAKE iga 11m tagant",
       "labels": [
@@ -16,9 +16,9 @@
         "SNACK"
       ],
       "ingredients": [
-        "g viilutatud kartulit",
-        "supilusikatäis õli",
-        "/2 supilusikatäis soola"
+        "1g viilutatud kartulit",
+        "1 supilusikatäis õli",
+        "1/2 supilusikatäis soola"
       ],
       "steps": [
         "sega õli ja sool korralikutl kartulitega"
@@ -35,7 +35,7 @@
         "SWEET",
         "MEAT"
       ],
-      "temperature": "180",
+      "temperature": "🌡️ 180°C",
       "minutes": 18,
       "shakeNote": "",
       "ingredients": [
