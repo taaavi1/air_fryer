@@ -1,20 +1,20 @@
 {
-  "updatedAt": "2026-12-03T20:54:36.285Z",
+  "updatedAt": "2026-12-03T20:56:05.015Z",
   "recipes": [
     {
       "id": "recipe-1796328299631-n05f",
       "title": "Friikad",
       "category": "Sides",
       "icon": "QUICK BITES, FRIES, CRISPY, SNACK",
-      "temperature": "195",
-      "minutes": 22,
-      "shakeNote": "Kas iga 11m tagant",
       "labels": [
         "QUICK BITES",
         "FRIES",
         "CRISPY",
         "SNACK"
       ],
+      "temperature": "195",
+      "minutes": 22,
+      "shakeNote": "Kas iga 11m tagant",
       "ingredients": [
         "g viilutatud kartulit",
         "supilusikatäis õli",
@@ -27,20 +27,24 @@
     },
     {
       "id": "recipe-1796328266655-ehok",
-      "title": "asi",
+      "title": "Mustikamarinaadis grill-liha",
       "category": "Mains",
-      "icon": "",
-      "labels": [],
-      "temperature": "123",
-      "minutes": 12,
-      "shakeNote": "21e",
+      "icon": "MAINS, SWEET, MEAT",
+      "temperature": "180",
+      "minutes": 18,
+      "shakeNote": "",
+      "labels": [
+        "MAINS",
+        "SWEET",
+        "MEAT"
+      ],
       "ingredients": [
-        "das 21"
+        "pakk Mustikamarinaadis grill-liha"
       ],
       "steps": [
-        "asd 12"
+        "pane õhufritüür"
       ],
-      "notes": "21"
+      "notes": ""
     },
     {
       "id": "recipe-1796327456287-cqaw",
