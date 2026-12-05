@@ -1,13 +1,14 @@
 {
-  "updatedAt": "2026-12-03T21:18:23.802Z",
+  "updatedAt": "2026-12-05T17:32:15.172Z",
   "recipes": [
     {
       "id": "recipe-1796328299631-n05f",
       "title": "Friikad",
       "category": "Sides",
       "icon": "QUICK BITES, FRIES, CRISPY, SNACK",
-      "temperature": "🌡️ 195°C",
+      "temperature": "195°C",
       "minutes": 20,
+      "basketAction": "SHAKE",
       "shakeNote": "SHAKE",
       "labels": [
         "QUICK BITES",
@@ -21,6 +22,8 @@
         "1/2 supilusikatäis soola"
       ],
       "steps": [
+        "viiluta kartulid",
+        "15m kuumas vees",
         "sega õli ja sool korralikutl kartulitega",
         "SHAKE poole peal"
       ],
@@ -36,8 +39,9 @@
         "SWEET",
         "MEAT"
       ],
-      "temperature": "🌡️ 180°C",
+      "temperature": "180°C",
       "minutes": 18,
+      "basketAction": "",
       "shakeNote": "",
       "ingredients": [
         "1 pakk Mustikamarinaadis grill-liha"
