@@ -1676,7 +1676,6 @@
       let activeCookId = null;
       let pendingDeleteId = null;
       let isSyncing = false;
-      let selectedFormLabels = [];
       let ghConfig = { ...DEFAULT_GH_CONFIG };
       let lastAutoPullAttemptAt = 0;
       const autoDarkMedia = window.matchMedia('(prefers-color-scheme: dark)');
@@ -1742,9 +1741,6 @@
         tempInput: document.getElementById('tempInput'),
         minutesInput: document.getElementById('minutesInput'),
         basketActionSelect: document.getElementById('basketActionSelect'),
-        labelPresetPicker: document.getElementById('labelPresetPicker'),
-        selectedLabelsSummary: document.getElementById('selectedLabelsSummary'),
-        deselectAllLabelsBtn: document.getElementById('deselectAllLabelsBtn'),
         ingredientsInput: document.getElementById('ingredientsInput'),
         stepsInput: document.getElementById('stepsInput'),
         notesInput: document.getElementById('notesInput'),
@@ -1843,23 +1839,6 @@
           .trim()
           .replace(/^["']+|["']+$/g, '')
           .replace(/\s+/g, '');
-      }
-
-      function getRecipeFoodLabels(recipe) {
-        if (recipe) {
-          if (Array.isArray(recipe.labels) && recipe.labels.length) {
-            return recipe.labels
-              .map((item) => String(item || '').trim())
-              .filter(Boolean);
-          }
-          if (typeof recipe.icon === 'string' && recipe.icon.trim()) {
-            return recipe.icon
-              .split(/[,\n]+/)
-              .map((item) => item.trim())
-              .filter(Boolean);
-          }
-        }
-        return [String((recipe && recipe.category) || 'BITE').toUpperCase()];
       }
 
       function showToast(msg) {
@@ -2006,17 +1985,6 @@
 
         const basketAction = getBasketAction(raw);
 
-        const rawLabels = Array.isArray(raw.labels)
-          ? raw.labels
-          : typeof raw.labels === 'string'
-          ? raw.labels.split(/[,\n]+/)
-          : typeof raw.icon === 'string' && raw.icon.trim()
-          ? raw.icon.split(/[,\n]+/)
-          : [];
-        const labels = rawLabels
-          .map((lbl) => String(lbl || '').trim())
-          .filter(Boolean);
-
         const ingredients = Array.isArray(raw.ingredients)
           ? raw.ingredients.map((s) => String(s).trim()).filter(Boolean)
           : [];
@@ -2028,12 +1996,9 @@
           id: typeof raw.id === 'string' && raw.id.trim() ? raw.id.trim() : fallbackId,
           title,
           category,
-          icon: labels.join(', '),
-          labels,
           temperature,
           minutes,
           basketAction,
-          shakeNote: basketAction,
           ingredients: ingredients.length ? ingredients : ['Ingredients not listed'],
           steps: steps.length ? steps : ['Air fry until done to your liking.'],
           notes: typeof raw.notes === 'string' ? raw.notes.trim() : ''
@@ -2490,10 +2455,9 @@
           const hay = [
             r.title,
             r.category,
-            ...(r.labels || []),
             r.temperature,
             `${r.minutes} min`,
-            r.shakeNote,
+            r.basketAction,
             r.notes,
             ...r.ingredients,
             ...r.steps
@@ -2571,7 +2535,6 @@
 
           const previewIngs = recipe.ingredients.slice(0, 3);
           const extraIngs = Math.max(0, recipe.ingredients.length - 3);
-          const foodLabels = getRecipeFoodLabels(recipe);
           const stepsList = Array.isArray(recipe.steps) ? recipe.steps : [];
           const basketAction = getBasketAction(recipe);
 
@@ -2586,14 +2549,6 @@
               </div>
 
               <div style="display:flex;flex-direction:column;gap:8px;min-width:0;">
-                <div style="display:flex;flex-wrap:wrap;gap:6px;">
-                  ${foodLabels
-                    .map(
-                      (lbl) =>
-                        `<span class="cat-tag wrap-copy" style="font-size:10px;letter-spacing:0.06em;text-transform:uppercase;">${escapeHtml(lbl)}</span>`
-                    )
-                    .join('')}
-                </div>
                 <h2 class="font-editorial card-title wrap-copy" style="min-width:0;">${escapeHtml(recipe.title)}</h2>
               </div>
 
@@ -2690,37 +2645,6 @@
         dom.recipeFormError.classList.remove('hidden');
       }
 
-      function renderLabelPresetPicker() {
-        const chips = dom.labelPresetPicker
-          ? dom.labelPresetPicker.querySelectorAll('.label-preset-chip')
-          : [];
-        chips.forEach((chip) => {
-          const lbl = chip.getAttribute('data-label') || '';
-          const active = selectedFormLabels.includes(lbl);
-          chip.classList.toggle('is-active', active);
-          chip.setAttribute('aria-pressed', String(active));
-        });
-        if (dom.selectedLabelsSummary) {
-          dom.selectedLabelsSummary.textContent = `${selectedFormLabels.length} selected`;
-        }
-      }
-
-      function togglePresetLabel(lbl) {
-        if (!lbl) return;
-        const idx = selectedFormLabels.indexOf(lbl);
-        if (idx !== -1) {
-          selectedFormLabels.splice(idx, 1);
-        } else {
-          selectedFormLabels.push(lbl);
-        }
-        renderLabelPresetPicker();
-      }
-
-      function deselectAllLabels() {
-        selectedFormLabels = [];
-        renderLabelPresetPicker();
-      }
-
       function openRecipeForm(recipeId = null) {
         if (!ghConfig.token || !ghConfig.token.trim()) {
           showToast('Add a GitHub token first in GitHub Sync before adding or editing recipes.');
@@ -2748,7 +2672,6 @@
           if (dom.basketActionSelect) {
             dom.basketActionSelect.value = getBasketAction(found);
           }
-          selectedFormLabels = getRecipeFoodLabels(found);
           if (dom.ingredientsInput) dom.ingredientsInput.value = found.ingredients.join('\n');
           if (dom.stepsInput) dom.stepsInput.value = found.steps.join('\n');
           if (dom.notesInput) dom.notesInput.value = found.notes || '';
@@ -2756,13 +2679,11 @@
           if (dom.recipeModalTitle) dom.recipeModalTitle.textContent = 'Add Air Fryer Recipe';
           if (dom.recipeIdInput) dom.recipeIdInput.value = '';
           if (dom.basketActionSelect) dom.basketActionSelect.value = '';
-          selectedFormLabels = [];
           if (dom.categoryInput && activeCategory !== 'All') {
             dom.categoryInput.value = activeCategory;
           }
         }
 
-        renderLabelPresetPicker();
         dom.recipeModal.classList.remove('hidden');
         syncBodyScrollLock();
         if (dom.titleInput) dom.titleInput.focus();
@@ -2783,7 +2704,6 @@
         const rawTemp = dom.tempInput ? dom.tempInput.value.trim() : '';
         const minutes = dom.minutesInput ? Number(dom.minutesInput.value) : NaN;
         const basketAction = dom.basketActionSelect ? dom.basketActionSelect.value.trim().toUpperCase() : '';
-        const labels = selectedFormLabels.slice();
         const ingredients = parseLines(dom.ingredientsInput ? dom.ingredientsInput.value : '', { stripLeadingNumbers: false });
         const steps = parseLines(dom.stepsInput ? dom.stepsInput.value : '', { stripLeadingNumbers: true });
         const notes = dom.notesInput ? dom.notesInput.value.trim() : '';
@@ -2818,12 +2738,9 @@
           id: existingId || `recipe-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
           title,
           category,
-          icon: labels.join(', '),
           temperature: formatTemperatureDisplay(rawTemp),
           minutes: Math.round(minutes),
           basketAction: basketAction === 'SHAKE' || basketAction === 'FLIP' ? basketAction : '',
-          shakeNote: basketAction === 'SHAKE' || basketAction === 'FLIP' ? basketAction : '',
-          labels,
           ingredients,
           steps,
           notes
@@ -3219,16 +3136,6 @@
         if (dom.closeRecipeModalBtn) dom.closeRecipeModalBtn.addEventListener('click', closeRecipeForm);
         if (dom.cancelRecipeModalBtn) dom.cancelRecipeModalBtn.addEventListener('click', closeRecipeForm);
         if (dom.recipeForm) dom.recipeForm.addEventListener('submit', handleSaveRecipe);
-        if (dom.labelPresetPicker) {
-          dom.labelPresetPicker.querySelectorAll('.label-preset-chip').forEach((chip) => {
-            chip.addEventListener('click', () => {
-              togglePresetLabel(chip.getAttribute('data-label') || '');
-            });
-          });
-        }
-        if (dom.deselectAllLabelsBtn) {
-          dom.deselectAllLabelsBtn.addEventListener('click', deselectAllLabels);
-        }
 
         if (dom.cookTimerToggleBtn) dom.cookTimerToggleBtn.addEventListener('click', toggleCookTimer);
         if (dom.cookTimerAddMinBtn) dom.cookTimerAddMinBtn.addEventListener('click', addMinuteToCookTimer);
