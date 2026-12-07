@@ -1,16 +1,18 @@
 {
-  "updatedAt": "2026-12-07T09:34:24.363Z",
+  "updatedAt": "2026-12-07T09:34:28.904Z",
   "recipes": [
     {
       "id": "recipe-1796636064362-08gc",
-      "title": "võiku",
+      "title": "Võiku",
       "category": "Quick Bites",
-      "icon": "",
+      "icon": "QUICK BITES",
       "temperature": "180°C",
       "minutes": 8,
       "basketAction": "",
       "shakeNote": "",
-      "labels": [],
+      "labels": [
+        "QUICK BITES"
+      ],
       "ingredients": [
         "Võiku materjal"
       ],
