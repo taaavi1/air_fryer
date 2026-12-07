@@ -1,18 +1,13 @@
 {
-  "updatedAt": "2026-12-07T09:37:46.744Z",
+  "updatedAt": "2026-12-07T09:49:21.784Z",
   "recipes": [
     {
       "id": "recipe-1796636064362-08gc",
       "title": "Võiku",
       "category": "Quick Bites",
-      "icon": "QUICK BITES",
       "temperature": "180°C",
       "minutes": 8,
       "basketAction": "",
-      "shakeNote": "",
-      "labels": [
-        "QUICK BITES"
-      ],
       "ingredients": [
         "Võiku materjal"
       ],
@@ -26,17 +21,9 @@
       "id": "recipe-1796328299631-n05f",
       "title": "Friikad",
       "category": "Sides",
-      "icon": "QUICK BITES, FRIES, CRISPY, SNACK",
-      "labels": [
-        "QUICK BITES",
-        "FRIES",
-        "CRISPY",
-        "SNACK"
-      ],
       "temperature": "195°C",
       "minutes": 20,
       "basketAction": "SHAKE",
-      "shakeNote": "SHAKE",
       "ingredients": [
         "550g viilutatud kartulit",
         "1 supilusikatäis õli",
@@ -54,16 +41,9 @@
       "id": "recipe-1796328266655-ehok",
       "title": "Mustikamarinaadis grill-liha",
       "category": "Mains",
-      "icon": "MAINS, SWEET, MEAT",
-      "labels": [
-        "MAINS",
-        "SWEET",
-        "MEAT"
-      ],
       "temperature": "180°C",
       "minutes": 18,
       "basketAction": "",
-      "shakeNote": "",
       "ingredients": [
         "1 pakk Mustikamarinaadis grill-liha"
       ],
