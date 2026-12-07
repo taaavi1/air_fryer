@@ -1,21 +1,40 @@
 {
-  "updatedAt": "2026-12-05T17:33:21.129Z",
+  "updatedAt": "2026-12-07T09:34:24.363Z",
   "recipes": [
+    {
+      "id": "recipe-1796636064362-08gc",
+      "title": "võiku",
+      "category": "Quick Bites",
+      "icon": "",
+      "temperature": "180°C",
+      "minutes": 8,
+      "basketAction": "",
+      "shakeNote": "",
+      "labels": [],
+      "ingredients": [
+        "Võiku materjal"
+      ],
+      "steps": [
+        "Pane võiku ilma pealmise viiluta.",
+        "Kui pool ajast on möödunud, aseta pealmine viil peale"
+      ],
+      "notes": ""
+    },
     {
       "id": "recipe-1796328299631-n05f",
       "title": "Friikad",
       "category": "Sides",
       "icon": "QUICK BITES, FRIES, CRISPY, SNACK",
-      "temperature": "195°C",
-      "minutes": 20,
-      "basketAction": "SHAKE",
-      "shakeNote": "SHAKE",
       "labels": [
         "QUICK BITES",
         "FRIES",
         "CRISPY",
         "SNACK"
       ],
+      "temperature": "195°C",
+      "minutes": 20,
+      "basketAction": "SHAKE",
+      "shakeNote": "SHAKE",
       "ingredients": [
         "550g viilutatud kartulit",
         "1 supilusikatäis õli",
